@@ -1,0 +1,57 @@
+{
+  "passed": 14,
+  "results": [
+    {
+      "name": "overlay: 10 players (blue 1-5 / red 6-10), data-player slots",
+      "detail": "1,2,3,4,5,6,7,8,9,10"
+    },
+    {
+      "name": "overlay: team config via SSE/poll updates",
+      "detail": "{\"tagB\":\"GEN\",\"tagR\":\"HLE\",\"score\":\"1 : 0\",\"rule\":\"FEARLESS\"}"
+    },
+    {
+      "name": "overlay: replay draft shown with 5 bans + 5 picks per side",
+      "detail": "{\"phase\":\"BAN PHASE 1\",\"timer\":\"27\",\"picks\":5,\"bans\":5}"
+    },
+    {
+      "name": "replay: pause holds state and next steps once"
+    },
+    {
+      "name": "replay: stop clears draft to IDLE"
+    },
+    {
+      "name": "bars -> overlay: player 1..10 HP bars + fonts",
+      "detail": "{\"p1hp\":\"50%\",\"p3hp\":\"83%\",\"p6mana\":\"0%\",\"p6Cls\":\"bars unknown-mana no-mana\"}"
+    },
+    {
+      "name": "control room: config save reaches overlay"
+    },
+    {
+      "name": "control room: replay start button drives draft panel"
+    },
+    {
+      "name": "replay reaches pick phase with champions",
+      "detail": "blue=Kog'Maw,,,, red=Yuumi,,,,"
+    },
+    {
+      "name": "overlay: fearless chip displays used champion"
+    },
+    {
+      "name": "overlay: active pick highlighted",
+      "detail": "pick red active"
+    },
+    {
+      "name": "video page: plays viper-seg-3.mp4 and streams bars to /api/bars",
+      "detail": "Đã đọc 10/10 ô · 0.2s · POST /api/bars OK"
+    },
+    {
+      "name": "video -> api -> overlay: HP widths driven by video bars",
+      "detail": "100%,100%,95%,90%,100%"
+    },
+    {
+      "name": "no page/console errors"
+    }
+  ],
+  "errors": [],
+  "at": "2026-12-24T16:11:59.878Z"
+}

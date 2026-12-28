@@ -1,0 +1,297 @@
+[
+  {
+    "slug": "t1",
+    "name": "T1",
+    "code": "T1",
+    "shortName": "T1",
+    "aliases": [
+      "T1",
+      "SK Telecom T1",
+      "SKT T1"
+    ],
+    "formerNames": [],
+    "file": "t1.png",
+    "note": "Image from lolesports team profile (T1 2019 full logo).",
+    "id": "98767991853197861",
+    "lolesportsSlug": "t1",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+    "inCurrentLckSplit": true,
+    "altFile": null,
+    "rawFile": "team-logos/_raw/t1__main__539px-T1_2019_full_allmode.png",
+    "altImageUrl": null,
+    "altRawFile": null,
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "geng",
+    "name": "Gen.G Esports",
+    "code": "GEN",
+    "shortName": "Gen.G",
+    "aliases": [
+      "Gen.G",
+      "Gen.G Esports",
+      "GEN",
+      "Generation Gaming"
+    ],
+    "formerNames": [
+      "Samsung Galaxy",
+      "KSV eSports"
+    ],
+    "file": "geng.png",
+    "note": "Gold full-colour Gen.G logo from lolesports team profile (dark-background variant; no light variant published).",
+    "id": "100205573495116443",
+    "lolesportsSlug": "geng",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+    "inCurrentLckSplit": true,
+    "altFile": null,
+    "rawFile": "team-logos/_raw/geng__main__GENGLOGO_GOLD.png",
+    "altImageUrl": null,
+    "altRawFile": null,
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "hanwha-life-esports",
+    "name": "Hanwha Life Esports",
+    "code": "HLE",
+    "shortName": "Hanwha Life",
+    "aliases": [
+      "HLE",
+      "Hanwha Life Esports",
+      "Hanwha Life",
+      "ROX Tigers"
+    ],
+    "formerNames": [
+      "ROX Tigers",
+      "GE Tigers",
+      "Huya Tigers"
+    ],
+    "file": "hanwha-life-esports.png",
+    "altFile": "hanwha-life-esports-alt.png",
+    "note": "Main = dark-background logo; -alt = light-background colour variant.",
+    "id": "100205573496804586",
+    "lolesportsSlug": "hanwha-life-esports",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+    "inCurrentLckSplit": true,
+    "rawFile": "team-logos/_raw/hanwha-life-esports__main__hle-2021-worlds.png",
+    "altImageUrl": "https://static.lolesports.com/teams/hle-2021-color-on-light2.png",
+    "altRawFile": "team-logos/_raw/hanwha-life-esports__alt__hle-2021-color-on-light2.png",
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "dwg-kia",
+    "name": "Dplus KIA",
+    "code": "DK",
+    "shortName": "Dplus KIA",
+    "aliases": [
+      "DK",
+      "Dplus KIA",
+      "Dplus",
+      "DWG KIA",
+      "DAMWON Gaming"
+    ],
+    "formerNames": [
+      "DWG KIA",
+      "DAMWON Gaming"
+    ],
+    "file": "dplus-kia.png",
+    "altFile": "dplus-kia-alt.png",
+    "note": "Main = dark-background logo; -alt = light-background variant.",
+    "id": "100725845018863243",
+    "lolesportsSlug": "dwg-kia",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1673260049703_DPlusKIALOGO11.png",
+    "inCurrentLckSplit": true,
+    "rawFile": "team-logos/_raw/dwg-kia__main__DPlusKIALOGO11.png",
+    "altImageUrl": "https://static.lolesports.com/teams/1673260049704_DPlusKIALOGO2.png",
+    "altRawFile": "team-logos/_raw/dwg-kia__alt__DPlusKIALOGO2.png",
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "kt-rolster",
+    "name": "kt Rolster",
+    "code": "KT",
+    "shortName": "KT Rolster",
+    "aliases": [
+      "KT",
+      "kt Rolster",
+      "KT Rolster"
+    ],
+    "formerNames": [
+      "KT Rolster Arrows",
+      "KT Rolster Bullets"
+    ],
+    "file": "kt-rolster.png",
+    "altFile": "kt-rolster-alt.png",
+    "note": "Main = dark-background logo (kt_darkbackground.png); -alt = white-background variant.",
+    "id": "99566404579461230",
+    "lolesportsSlug": "kt-rolster",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/kt_darkbackground.png",
+    "inCurrentLckSplit": true,
+    "rawFile": "team-logos/_raw/kt-rolster__main__kt_darkbackground.png",
+    "altImageUrl": "https://static.lolesports.com/teams/kt_whitebackground.png",
+    "altRawFile": "team-logos/_raw/kt-rolster__alt__kt_whitebackground.png",
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "drx",
+    "name": "KIWOOM DRX",
+    "code": "KRX",
+    "shortName": "DRX",
+    "aliases": [
+      "DRX",
+      "KIWOOM DRX",
+      "Kiwoom DRX",
+      "KRX"
+    ],
+    "formerNames": [
+      "DRX",
+      "KING-ZONE DragonX",
+      "Longzhu Gaming"
+    ],
+    "file": "kiwoom-drx.png",
+    "altFile": "kiwoom-drx-alt.png",
+    "note": "2026 name is KIWOOM DRX (code KRX). Main = white-on-dark horizontal logo; -alt = colour horizontal logo. Horizontal wordmark-style asset as published by lolesports.",
+    "id": "99566404585387054",
+    "lolesportsSlug": "drx",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1774247803537_horizontal_EN_Wh.png",
+    "inCurrentLckSplit": true,
+    "rawFile": "team-logos/_raw/drx__main__horizontal_EN_Wh.png",
+    "altImageUrl": "https://static.lolesports.com/teams/1774247803537_horizontal_EN_C.png",
+    "altRawFile": "team-logos/_raw/drx__alt__horizontal_EN_C.png",
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "fearx",
+    "name": "BNK FEARX",
+    "code": "BFX",
+    "shortName": "BNK FearX",
+    "aliases": [
+      "BFX",
+      "BNK FEARX",
+      "BNK FearX",
+      "FearX",
+      "Liiv SANDBOX"
+    ],
+    "formerNames": [
+      "FearX",
+      "Liiv SANDBOX",
+      "SANDBOX Gaming"
+    ],
+    "file": "bnk-fearx.png",
+    "note": "Full-colour logo for dark backgrounds as published by lolesports.",
+    "id": "100725845022060229",
+    "lolesportsSlug": "fearx",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1734691810721_BFXfullcolorfordarkbg.png",
+    "inCurrentLckSplit": true,
+    "altFile": null,
+    "rawFile": "team-logos/_raw/fearx__main__BFXfullcolorfordarkbg.png",
+    "altImageUrl": null,
+    "altRawFile": null,
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "nongshim-redforce",
+    "name": "NONGSHIM RED FORCE",
+    "code": "NS",
+    "shortName": "Nongshim RedForce",
+    "aliases": [
+      "NS",
+      "NONGSHIM RED FORCE",
+      "Nongshim RedForce",
+      "Nongshim Red Force",
+      "Team Dynamics"
+    ],
+    "formerNames": [
+      "Team Dynamics"
+    ],
+    "file": "nongshim-redforce.png",
+    "altFile": "nongshim-redforce-alt.png",
+    "note": "Main = dark-background logo; -alt = light-background logo.",
+    "id": "102747101565183056",
+    "lolesportsSlug": "nongshim-redforce",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/NSFullonDark.png",
+    "inCurrentLckSplit": true,
+    "rawFile": "team-logos/_raw/nongshim-redforce__main__NSFullonDark.png",
+    "altImageUrl": "https://static.lolesports.com/teams/NSFullonLight.png",
+    "altRawFile": "team-logos/_raw/nongshim-redforce__alt__NSFullonLight.png",
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "fredit-brion",
+    "name": "HANJIN BRION",
+    "code": "BRO",
+    "shortName": "Hanjin BRION",
+    "aliases": [
+      "BRO",
+      "HANJIN BRION",
+      "Hanjin BRION",
+      "OKSavingsBank BRION",
+      "OK Savings Bank BRION",
+      "BRION",
+      "Fredit BRION"
+    ],
+    "formerNames": [
+      "OKSavingsBank BRION",
+      "Fredit BRION"
+    ],
+    "file": "hanjin-brion.png",
+    "note": "2026 name is HANJIN BRION (formerly OKSavingsBank BRION / Fredit BRION; user-requested \"OKSavingsBank BRION\"). Logo asset is the current lolesports profile image.",
+    "id": "105505619546859895",
+    "lolesportsSlug": "fredit-brion",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1716454325887_Nowyprojekt.png",
+    "inCurrentLckSplit": true,
+    "altFile": null,
+    "rawFile": "team-logos/_raw/fredit-brion__main__Nowyprojekt.png",
+    "altImageUrl": "https://static.lolesports.com/teams/1716454325888_Nowyprojekt.png",
+    "altRawFile": "team-logos/_raw/fredit-brion__alt__Nowyprojekt.png",
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  },
+  {
+    "slug": "kwangdong-freecs",
+    "name": "DN SOOPers",
+    "code": "DNS",
+    "shortName": "DN SOOPers",
+    "aliases": [
+      "DNS",
+      "DN SOOPers",
+      "DN Freecs",
+      "Kwangdong Freecs",
+      "KDF"
+    ],
+    "formerNames": [
+      "DN Freecs",
+      "Kwangdong Freecs",
+      "Afreeca Freecs"
+    ],
+    "file": "dn-soopers.png",
+    "note": "2026 name is DN SOOPers (formerly DN Freecs / Kwangdong Freecs; user-requested \"DN Freecs\"). Source asset is WebP; converted to PNG for the HUD.",
+    "id": "99566404581868574",
+    "lolesportsSlug": "kwangdong-freecs",
+    "apiTeamUrl": "https://esports-api.lolesports.com/persisted/gw/getTeams?hl=en-US",
+    "sourcePage": "https://lolesports.com/en-US/teams",
+    "imageUrl": "https://static.lolesports.com/teams/1767340467921_DN_SOOPerslogo_profile.webp",
+    "inCurrentLckSplit": true,
+    "altFile": null,
+    "rawFile": "team-logos/_raw/kwangdong-freecs__main__DN_SOOPerslogo_profile.webp",
+    "altImageUrl": "https://static.lolesports.com/teams/1767340467922_DN_SOOPerslogo_profile.webp",
+    "altRawFile": "team-logos/_raw/kwangdong-freecs__alt__DN_SOOPerslogo_profile.webp",
+    "licenceCaveat": "Team logo is a trademark/copyright of the team organisation and/or its sponsors. Retrieved from the official lolesports team data solely for non-commercial fan/educational identification in this private HUD project. No licence is granted; do not redistribute as product assets or imply endorsement. Confirm terms with the team/Riot before any public or commercial use."
+  }
+]

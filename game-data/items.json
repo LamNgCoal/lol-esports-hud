@@ -1,0 +1,6021 @@
+{
+  "patch": "16.24.1",
+  "source": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json",
+  "count": 859,
+  "iconsBase": "icons/items/",
+  "items": [
+    {
+      "id": 1001,
+      "name": "Boots",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/1001.png"
+    },
+    {
+      "id": 1004,
+      "name": "Faerie Charm",
+      "goldTotal": 200,
+      "purchasable": true,
+      "icon": "icons/items/1004.png"
+    },
+    {
+      "id": 1006,
+      "name": "Rejuvenation Bead",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/1006.png"
+    },
+    {
+      "id": 1011,
+      "name": "Giant's Belt",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/1011.png"
+    },
+    {
+      "id": 1018,
+      "name": "Cloak of Agility",
+      "goldTotal": 600,
+      "purchasable": true,
+      "icon": "icons/items/1018.png"
+    },
+    {
+      "id": 1026,
+      "name": "Blasting Wand",
+      "goldTotal": 850,
+      "purchasable": true,
+      "icon": "icons/items/1026.png"
+    },
+    {
+      "id": 1027,
+      "name": "Sapphire Crystal",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/1027.png"
+    },
+    {
+      "id": 1028,
+      "name": "Ruby Crystal",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/1028.png"
+    },
+    {
+      "id": 1029,
+      "name": "Cloth Armor",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/1029.png"
+    },
+    {
+      "id": 1031,
+      "name": "Chain Vest",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/1031.png"
+    },
+    {
+      "id": 1033,
+      "name": "Null-Magic Mantle",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/1033.png"
+    },
+    {
+      "id": 1035,
+      "name": "Emberknife",
+      "goldTotal": 350,
+      "purchasable": false,
+      "icon": "icons/items/1035.png"
+    },
+    {
+      "id": 1036,
+      "name": "Long Sword",
+      "goldTotal": 350,
+      "purchasable": true,
+      "icon": "icons/items/1036.png"
+    },
+    {
+      "id": 1037,
+      "name": "Pickaxe",
+      "goldTotal": 875,
+      "purchasable": true,
+      "icon": "icons/items/1037.png"
+    },
+    {
+      "id": 1038,
+      "name": "B. F. Sword",
+      "goldTotal": 1300,
+      "purchasable": true,
+      "icon": "icons/items/1038.png"
+    },
+    {
+      "id": 1039,
+      "name": "Hailblade",
+      "goldTotal": 350,
+      "purchasable": false,
+      "icon": "icons/items/1039.png"
+    },
+    {
+      "id": 1040,
+      "name": "Obsidian Edge",
+      "goldTotal": 350,
+      "purchasable": true,
+      "icon": "icons/items/1040.png"
+    },
+    {
+      "id": 1042,
+      "name": "Dagger",
+      "goldTotal": 250,
+      "purchasable": true,
+      "icon": "icons/items/1042.png"
+    },
+    {
+      "id": 1043,
+      "name": "Recurve Bow",
+      "goldTotal": 700,
+      "purchasable": true,
+      "icon": "icons/items/1043.png"
+    },
+    {
+      "id": 1052,
+      "name": "Amplifying Tome",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/1052.png"
+    },
+    {
+      "id": 1053,
+      "name": "Vampiric Scepter",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/1053.png"
+    },
+    {
+      "id": 1054,
+      "name": "Doran's Shield",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1054.png"
+    },
+    {
+      "id": 1055,
+      "name": "Doran's Blade",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1055.png"
+    },
+    {
+      "id": 1056,
+      "name": "Doran's Ring",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/1056.png"
+    },
+    {
+      "id": 1057,
+      "name": "Negatron Cloak",
+      "goldTotal": 850,
+      "purchasable": true,
+      "icon": "icons/items/1057.png"
+    },
+    {
+      "id": 1058,
+      "name": "Needlessly Large Rod",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/1058.png"
+    },
+    {
+      "id": 1082,
+      "name": "Dark Seal",
+      "goldTotal": 350,
+      "purchasable": true,
+      "icon": "icons/items/1082.png"
+    },
+    {
+      "id": 1083,
+      "name": "Cull",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1083.png"
+    },
+    {
+      "id": 1086,
+      "name": "Doran's Bow",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/1086.png"
+    },
+    {
+      "id": 1090,
+      "name": "Quest: Top",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/1090.png"
+    },
+    {
+      "id": 1091,
+      "name": "Quest: Mid",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/1091.png"
+    },
+    {
+      "id": 1092,
+      "name": "Quest: Bot",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/1092.png"
+    },
+    {
+      "id": 1093,
+      "name": "Quest: Support",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/1093.png"
+    },
+    {
+      "id": 1094,
+      "name": "Quest: Jungle",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/1094.png"
+    },
+    {
+      "id": 1101,
+      "name": "Scorchclaw Pup",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1101.png"
+    },
+    {
+      "id": 1102,
+      "name": "Gustwalker Hatchling",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1102.png"
+    },
+    {
+      "id": 1103,
+      "name": "Mosstomper Seedling",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1103.png"
+    },
+    {
+      "id": 1104,
+      "name": "Eye of the Herald",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1104.png"
+    },
+    {
+      "id": 1105,
+      "name": "Mosstomper Seedling",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1105.png"
+    },
+    {
+      "id": 1106,
+      "name": "Gustwalker Hatchling",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1106.png"
+    },
+    {
+      "id": 1107,
+      "name": "Scorchclaw Pup",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1107.png"
+    },
+    {
+      "id": 1111,
+      "name": "Jarvan I's",
+      "goldTotal": 300,
+      "purchasable": false,
+      "icon": "icons/items/1111.png"
+    },
+    {
+      "id": 1120,
+      "name": "Doran's Helm",
+      "goldTotal": 450,
+      "purchasable": true,
+      "icon": "icons/items/1120.png"
+    },
+    {
+      "id": 1200,
+      "name": "Top Lane Quest",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1200.png"
+    },
+    {
+      "id": 1201,
+      "name": "Mid Lane Quest",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1201.png"
+    },
+    {
+      "id": 1202,
+      "name": "Bot Lane Quest",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1202.png"
+    },
+    {
+      "id": 1203,
+      "name": "Support Quest",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1203.png"
+    },
+    {
+      "id": 1204,
+      "name": "Jungle Quest",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1204.png"
+    },
+    {
+      "id": 1205,
+      "name": "Jungle Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1205.png"
+    },
+    {
+      "id": 1206,
+      "name": "Mid Lane Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1206.png"
+    },
+    {
+      "id": 1207,
+      "name": "Bot Lane Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1207.png"
+    },
+    {
+      "id": 1208,
+      "name": "Support Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1208.png"
+    },
+    {
+      "id": 1209,
+      "name": "Jungle Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1209.png"
+    },
+    {
+      "id": 1210,
+      "name": "Jungle Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1210.png"
+    },
+    {
+      "id": 1211,
+      "name": "Jungle Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1211.png"
+    },
+    {
+      "id": 1220,
+      "name": "Unleashed Teleport (Top Lane Quest Reward)",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1220.png"
+    },
+    {
+      "id": 1221,
+      "name": "Top Lane Quest Reward",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1221.png"
+    },
+    {
+      "id": 1222,
+      "name": "Top Lane Quest",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1222.png"
+    },
+    {
+      "id": 1500,
+      "name": "Penetrating Bullets",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1500.png"
+    },
+    {
+      "id": 1501,
+      "name": "Fortification",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1501.png"
+    },
+    {
+      "id": 1502,
+      "name": "Reinforced Armor",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1502.png"
+    },
+    {
+      "id": 1503,
+      "name": "Warden's Eye",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1503.png"
+    },
+    {
+      "id": 1504,
+      "name": "Vanguard",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1504.png"
+    },
+    {
+      "id": 1505,
+      "name": "Reinforced Armor",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1505.png"
+    },
+    {
+      "id": 1506,
+      "name": "Reinforced Armor",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1506.png"
+    },
+    {
+      "id": 1507,
+      "name": "Overcharged",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1507.png"
+    },
+    {
+      "id": 1508,
+      "name": "Anti-tower Socks",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1508.png"
+    },
+    {
+      "id": 1509,
+      "name": "Gusto",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1509.png"
+    },
+    {
+      "id": 1510,
+      "name": "Phreakish Gusto",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1510.png"
+    },
+    {
+      "id": 1511,
+      "name": "Super Mech Armor",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1511.png"
+    },
+    {
+      "id": 1512,
+      "name": "Super Mech Power Field",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1512.png"
+    },
+    {
+      "id": 1515,
+      "name": "Turret Plating",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1515.png"
+    },
+    {
+      "id": 1516,
+      "name": "Structure Bounty",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1516.png"
+    },
+    {
+      "id": 1517,
+      "name": "Structure Bounty",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1517.png"
+    },
+    {
+      "id": 1518,
+      "name": "Structure Bounty",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1518.png"
+    },
+    {
+      "id": 1519,
+      "name": "Structure Bounty",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1519.png"
+    },
+    {
+      "id": 1520,
+      "name": "OvererchargedHA",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1520.png"
+    },
+    {
+      "id": 1521,
+      "name": "Fortification",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1521.png"
+    },
+    {
+      "id": 1522,
+      "name": "Tower Power-Up",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1522.png"
+    },
+    {
+      "id": 1523,
+      "name": "Overcharged",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1523.png"
+    },
+    {
+      "id": 1524,
+      "name": "Overgrowth",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/1524.png"
+    },
+    {
+      "id": 2001,
+      "name": "Recall",
+      "goldTotal": 60,
+      "purchasable": false,
+      "icon": "icons/items/2001.png"
+    },
+    {
+      "id": 2002,
+      "name": "Enhanced Recall",
+      "goldTotal": 60,
+      "purchasable": false,
+      "icon": "icons/items/2002.png"
+    },
+    {
+      "id": 2003,
+      "name": "Health Potion",
+      "goldTotal": 50,
+      "purchasable": true,
+      "icon": "icons/items/2003.png"
+    },
+    {
+      "id": 2007,
+      "name": "Disabled Recall",
+      "goldTotal": 60,
+      "purchasable": false,
+      "icon": "icons/items/2007.png"
+    },
+    {
+      "id": 2010,
+      "name": "Total Biscuit of Everlasting Will",
+      "goldTotal": 50,
+      "purchasable": false,
+      "icon": "icons/items/2010.png"
+    },
+    {
+      "id": 2015,
+      "name": "Kircheis Shard",
+      "goldTotal": 700,
+      "purchasable": false,
+      "icon": "icons/items/2015.png"
+    },
+    {
+      "id": 2019,
+      "name": "Steel Sigil",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/2019.png"
+    },
+    {
+      "id": 2020,
+      "name": "The Brutalizer",
+      "goldTotal": 1337,
+      "purchasable": true,
+      "icon": "icons/items/2020.png"
+    },
+    {
+      "id": 2021,
+      "name": "Tunneler",
+      "goldTotal": 1150,
+      "purchasable": true,
+      "icon": "icons/items/2021.png"
+    },
+    {
+      "id": 2022,
+      "name": "Glowing Mote",
+      "goldTotal": 250,
+      "purchasable": true,
+      "icon": "icons/items/2022.png"
+    },
+    {
+      "id": 2031,
+      "name": "Refillable Potion",
+      "goldTotal": 150,
+      "purchasable": true,
+      "icon": "icons/items/2031.png"
+    },
+    {
+      "id": 2033,
+      "name": "Corrupting Potion",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/2033.png"
+    },
+    {
+      "id": 2049,
+      "name": "Guardian's Amulet",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2049.png"
+    },
+    {
+      "id": 2050,
+      "name": "Guardian's Shroud",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2050.png"
+    },
+    {
+      "id": 2051,
+      "name": "Guardian's Horn",
+      "goldTotal": 950,
+      "purchasable": true,
+      "icon": "icons/items/2051.png"
+    },
+    {
+      "id": 2052,
+      "name": "Poro-Snax",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/2052.png"
+    },
+    {
+      "id": 2055,
+      "name": "Control Ward",
+      "goldTotal": 75,
+      "purchasable": true,
+      "icon": "icons/items/2055.png"
+    },
+    {
+      "id": 2056,
+      "name": "Stealth Ward",
+      "goldTotal": 40,
+      "purchasable": false,
+      "icon": "icons/items/2056.png"
+    },
+    {
+      "id": 2065,
+      "name": "Shurelya's Battlesong",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/2065.png"
+    },
+    {
+      "id": 2138,
+      "name": "Elixir of Iron",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2138.png"
+    },
+    {
+      "id": 2139,
+      "name": "Elixir of Sorcery",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2139.png"
+    },
+    {
+      "id": 2140,
+      "name": "Elixir of Wrath",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2140.png"
+    },
+    {
+      "id": 2141,
+      "name": "Cappa Juice",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/2141.png"
+    },
+    {
+      "id": 2142,
+      "name": "Juice of Power",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2142.png"
+    },
+    {
+      "id": 2143,
+      "name": "Juice of Vitality",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2143.png"
+    },
+    {
+      "id": 2144,
+      "name": "Juice of Haste",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/2144.png"
+    },
+    {
+      "id": 2145,
+      "name": "Lucky Dice",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/2145.png"
+    },
+    {
+      "id": 2146,
+      "name": "Enhanced Lucky Dice",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/2146.png"
+    },
+    {
+      "id": 2147,
+      "name": "Augment Level",
+      "goldTotal": 1250,
+      "purchasable": true,
+      "icon": "icons/items/2147.png"
+    },
+    {
+      "id": 2150,
+      "name": "Elixir of Skill",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/2150.png"
+    },
+    {
+      "id": 2151,
+      "name": "Elixir of Avarice",
+      "goldTotal": 50,
+      "purchasable": false,
+      "icon": "icons/items/2151.png"
+    },
+    {
+      "id": 2152,
+      "name": "Elixir of Force",
+      "goldTotal": 50,
+      "purchasable": false,
+      "icon": "icons/items/2152.png"
+    },
+    {
+      "id": 2161,
+      "name": "Bandle Juice of Power",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/2161.png"
+    },
+    {
+      "id": 2162,
+      "name": "Bandle Juice of Vitality",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/2162.png"
+    },
+    {
+      "id": 2163,
+      "name": "Bandle Juice of Haste",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/2163.png"
+    },
+    {
+      "id": 2403,
+      "name": "Minion Dematerializer",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/2403.png"
+    },
+    {
+      "id": 2420,
+      "name": "Seeker's Armguard",
+      "goldTotal": 1600,
+      "purchasable": true,
+      "icon": "icons/items/2420.png"
+    },
+    {
+      "id": 2421,
+      "name": "Shattered Armguard",
+      "goldTotal": 1600,
+      "purchasable": true,
+      "icon": "icons/items/2421.png"
+    },
+    {
+      "id": 2422,
+      "name": "Slightly Magical Footwear",
+      "goldTotal": 300,
+      "purchasable": false,
+      "icon": "icons/items/2422.png"
+    },
+    {
+      "id": 2501,
+      "name": "Overlord's Bloodmail",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/2501.png"
+    },
+    {
+      "id": 2502,
+      "name": "Unending Despair",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/2502.png"
+    },
+    {
+      "id": 2503,
+      "name": "Blackfire Torch",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/2503.png"
+    },
+    {
+      "id": 2504,
+      "name": "Kaenic Rookern",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/2504.png"
+    },
+    {
+      "id": 2508,
+      "name": "Fated Ashes",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/2508.png"
+    },
+    {
+      "id": 2510,
+      "name": "Dusk and Dawn",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/2510.png"
+    },
+    {
+      "id": 2512,
+      "name": "Fiendhunter Bolts",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/2512.png"
+    },
+    {
+      "id": 2517,
+      "name": "Endless Hunger",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/2517.png"
+    },
+    {
+      "id": 2520,
+      "name": "Bastionbreaker",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/2520.png"
+    },
+    {
+      "id": 2522,
+      "name": "Actualizer",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/2522.png"
+    },
+    {
+      "id": 2523,
+      "name": "Hexoptics C44",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/2523.png"
+    },
+    {
+      "id": 2524,
+      "name": "Bandlepipes",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/2524.png"
+    },
+    {
+      "id": 2525,
+      "name": "Protoplasm Harness",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/2525.png"
+    },
+    {
+      "id": 2526,
+      "name": "Whispering Circlet",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/2526.png"
+    },
+    {
+      "id": 2530,
+      "name": "Diadem of Songs",
+      "goldTotal": 2250,
+      "purchasable": false,
+      "icon": "icons/items/2530.png"
+    },
+    {
+      "id": 3001,
+      "name": "Evenshroud",
+      "goldTotal": 2300,
+      "purchasable": false,
+      "icon": "icons/items/3001.png"
+    },
+    {
+      "id": 3002,
+      "name": "Trailblazer",
+      "goldTotal": 2400,
+      "purchasable": false,
+      "icon": "icons/items/3002.png"
+    },
+    {
+      "id": 3003,
+      "name": "Archangel's Staff",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/3003.png"
+    },
+    {
+      "id": 3004,
+      "name": "Manamune",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/3004.png"
+    },
+    {
+      "id": 3005,
+      "name": "Ghostcrawlers",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/3005.png"
+    },
+    {
+      "id": 3006,
+      "name": "Berserker's Greaves",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3006.png"
+    },
+    {
+      "id": 3008,
+      "name": "Gluttonous Greaves",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3008.png"
+    },
+    {
+      "id": 3009,
+      "name": "Boots of Swiftness",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/3009.png"
+    },
+    {
+      "id": 3010,
+      "name": "Symbiotic Soles",
+      "goldTotal": 900,
+      "purchasable": false,
+      "icon": "icons/items/3010.png"
+    },
+    {
+      "id": 3011,
+      "name": "Chemtech Putrifier",
+      "goldTotal": 1900,
+      "purchasable": false,
+      "icon": "icons/items/3011.png"
+    },
+    {
+      "id": 3012,
+      "name": "Chalice of Blessing",
+      "goldTotal": 900,
+      "purchasable": false,
+      "icon": "icons/items/3012.png"
+    },
+    {
+      "id": 3013,
+      "name": "Synchronized Souls",
+      "goldTotal": 900,
+      "purchasable": false,
+      "icon": "icons/items/3013.png"
+    },
+    {
+      "id": 3020,
+      "name": "Sorcerer's Shoes",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3020.png"
+    },
+    {
+      "id": 3023,
+      "name": "Lifewell Pendant",
+      "goldTotal": 1050,
+      "purchasable": false,
+      "icon": "icons/items/3023.png"
+    },
+    {
+      "id": 3024,
+      "name": "Glacial Buckler",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/3024.png"
+    },
+    {
+      "id": 3026,
+      "name": "Guardian Angel",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/3026.png"
+    },
+    {
+      "id": 3031,
+      "name": "Infinity Edge",
+      "goldTotal": 3500,
+      "purchasable": true,
+      "icon": "icons/items/3031.png"
+    },
+    {
+      "id": 3032,
+      "name": "Yun Tal Wildarrows",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3032.png"
+    },
+    {
+      "id": 3033,
+      "name": "Mortal Reminder",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3033.png"
+    },
+    {
+      "id": 3035,
+      "name": "Last Whisper",
+      "goldTotal": 1450,
+      "purchasable": true,
+      "icon": "icons/items/3035.png"
+    },
+    {
+      "id": 3036,
+      "name": "Lord Dominik's Regards",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/3036.png"
+    },
+    {
+      "id": 3039,
+      "name": "Atma's Reckoning",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/3039.png"
+    },
+    {
+      "id": 3040,
+      "name": "Seraph's Embrace",
+      "goldTotal": 2900,
+      "purchasable": false,
+      "icon": "icons/items/3040.png"
+    },
+    {
+      "id": 3041,
+      "name": "Mejai's Soulstealer",
+      "goldTotal": 1500,
+      "purchasable": true,
+      "icon": "icons/items/3041.png"
+    },
+    {
+      "id": 3042,
+      "name": "Muramana",
+      "goldTotal": 2900,
+      "purchasable": false,
+      "icon": "icons/items/3042.png"
+    },
+    {
+      "id": 3044,
+      "name": "Phage",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3044.png"
+    },
+    {
+      "id": 3046,
+      "name": "Phantom Dancer",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/3046.png"
+    },
+    {
+      "id": 3047,
+      "name": "Plated Steelcaps",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/3047.png"
+    },
+    {
+      "id": 3050,
+      "name": "Zeke's Convergence",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/3050.png"
+    },
+    {
+      "id": 3051,
+      "name": "Hearthbound Axe",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/3051.png"
+    },
+    {
+      "id": 3053,
+      "name": "Sterak's Gage",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/3053.png"
+    },
+    {
+      "id": 3057,
+      "name": "Sheen",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/3057.png"
+    },
+    {
+      "id": 3065,
+      "name": "Spirit Visage",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/3065.png"
+    },
+    {
+      "id": 3066,
+      "name": "Winged Moonplate",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/3066.png"
+    },
+    {
+      "id": 3067,
+      "name": "Kindlegem",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/3067.png"
+    },
+    {
+      "id": 3068,
+      "name": "Sunfire Aegis",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/3068.png"
+    },
+    {
+      "id": 3070,
+      "name": "Tear of the Goddess",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/3070.png"
+    },
+    {
+      "id": 3071,
+      "name": "Black Cleaver",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3071.png"
+    },
+    {
+      "id": 3072,
+      "name": "Bloodthirster",
+      "goldTotal": 3400,
+      "purchasable": true,
+      "icon": "icons/items/3072.png"
+    },
+    {
+      "id": 3073,
+      "name": "Experimental Hexplate",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3073.png"
+    },
+    {
+      "id": 3074,
+      "name": "Ravenous Hydra",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/3074.png"
+    },
+    {
+      "id": 3075,
+      "name": "Thornmail",
+      "goldTotal": 2450,
+      "purchasable": true,
+      "icon": "icons/items/3075.png"
+    },
+    {
+      "id": 3076,
+      "name": "Bramble Vest",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/3076.png"
+    },
+    {
+      "id": 3077,
+      "name": "Tiamat",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/3077.png"
+    },
+    {
+      "id": 3078,
+      "name": "Trinity Force",
+      "goldTotal": 3333,
+      "purchasable": true,
+      "icon": "icons/items/3078.png"
+    },
+    {
+      "id": 3082,
+      "name": "Warden's Mail",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/3082.png"
+    },
+    {
+      "id": 3083,
+      "name": "Warmog's Armor",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/3083.png"
+    },
+    {
+      "id": 3084,
+      "name": "Heartsteel",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3084.png"
+    },
+    {
+      "id": 3085,
+      "name": "Runaan's Hurricane",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/3085.png"
+    },
+    {
+      "id": 3086,
+      "name": "Zeal",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/3086.png"
+    },
+    {
+      "id": 3087,
+      "name": "Statikk Shiv",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3087.png"
+    },
+    {
+      "id": 3089,
+      "name": "Rabadon's Deathcap",
+      "goldTotal": 3500,
+      "purchasable": true,
+      "icon": "icons/items/3089.png"
+    },
+    {
+      "id": 3091,
+      "name": "Wit's End",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/3091.png"
+    },
+    {
+      "id": 3094,
+      "name": "Rapid Firecannon",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/3094.png"
+    },
+    {
+      "id": 3095,
+      "name": "Stormrazor",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/3095.png"
+    },
+    {
+      "id": 3100,
+      "name": "Lich Bane",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/3100.png"
+    },
+    {
+      "id": 3102,
+      "name": "Banshee's Veil",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3102.png"
+    },
+    {
+      "id": 3105,
+      "name": "Aegis of the Legion",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3105.png"
+    },
+    {
+      "id": 3107,
+      "name": "Redemption",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/3107.png"
+    },
+    {
+      "id": 3108,
+      "name": "Fiendish Codex",
+      "goldTotal": 850,
+      "purchasable": true,
+      "icon": "icons/items/3108.png"
+    },
+    {
+      "id": 3109,
+      "name": "Knight's Vow",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/3109.png"
+    },
+    {
+      "id": 3110,
+      "name": "Frozen Heart",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/3110.png"
+    },
+    {
+      "id": 3111,
+      "name": "Mercury's Treads",
+      "goldTotal": 1250,
+      "purchasable": true,
+      "icon": "icons/items/3111.png"
+    },
+    {
+      "id": 3112,
+      "name": "Guardian's Orb",
+      "goldTotal": 950,
+      "purchasable": true,
+      "icon": "icons/items/3112.png"
+    },
+    {
+      "id": 3113,
+      "name": "Aether Wisp",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/3113.png"
+    },
+    {
+      "id": 3114,
+      "name": "Forbidden Idol",
+      "goldTotal": 600,
+      "purchasable": true,
+      "icon": "icons/items/3114.png"
+    },
+    {
+      "id": 3115,
+      "name": "Nashor's Tooth",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/3115.png"
+    },
+    {
+      "id": 3116,
+      "name": "Rylai's Crystal Scepter",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/3116.png"
+    },
+    {
+      "id": 3117,
+      "name": "Mobility Boots",
+      "goldTotal": 1000,
+      "purchasable": false,
+      "icon": "icons/items/3117.png"
+    },
+    {
+      "id": 3118,
+      "name": "Malignance",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/3118.png"
+    },
+    {
+      "id": 3119,
+      "name": "Winter's Approach",
+      "goldTotal": 2400,
+      "purchasable": true,
+      "icon": "icons/items/3119.png"
+    },
+    {
+      "id": 3121,
+      "name": "Fimbulwinter",
+      "goldTotal": 2400,
+      "purchasable": false,
+      "icon": "icons/items/3121.png"
+    },
+    {
+      "id": 3123,
+      "name": "Executioner's Calling",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/3123.png"
+    },
+    {
+      "id": 3124,
+      "name": "Guinsoo's Rageblade",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3124.png"
+    },
+    {
+      "id": 3128,
+      "name": "Deathfire Grasp",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/3128.png"
+    },
+    {
+      "id": 3131,
+      "name": "Sword of the Divine",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/3131.png"
+    },
+    {
+      "id": 3133,
+      "name": "Caulfield's Warhammer",
+      "goldTotal": 1050,
+      "purchasable": true,
+      "icon": "icons/items/3133.png"
+    },
+    {
+      "id": 3134,
+      "name": "Serrated Dirk",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/3134.png"
+    },
+    {
+      "id": 3135,
+      "name": "Void Staff",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3135.png"
+    },
+    {
+      "id": 3137,
+      "name": "Cryptbloom",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3137.png"
+    },
+    {
+      "id": 3139,
+      "name": "Mercurial Scimitar",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/3139.png"
+    },
+    {
+      "id": 3140,
+      "name": "Quicksilver Sash",
+      "goldTotal": 1300,
+      "purchasable": true,
+      "icon": "icons/items/3140.png"
+    },
+    {
+      "id": 3142,
+      "name": "Youmuu's Ghostblade",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/3142.png"
+    },
+    {
+      "id": 3143,
+      "name": "Randuin's Omen",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/3143.png"
+    },
+    {
+      "id": 3144,
+      "name": "Scout's Slingshot",
+      "goldTotal": 600,
+      "purchasable": true,
+      "icon": "icons/items/3144.png"
+    },
+    {
+      "id": 3145,
+      "name": "Hextech Alternator",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3145.png"
+    },
+    {
+      "id": 3146,
+      "name": "Hextech Gunblade",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3146.png"
+    },
+    {
+      "id": 3147,
+      "name": "Haunting Guise",
+      "goldTotal": 1300,
+      "purchasable": true,
+      "icon": "icons/items/3147.png"
+    },
+    {
+      "id": 3152,
+      "name": "Hextech Rocketbelt",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/3152.png"
+    },
+    {
+      "id": 3153,
+      "name": "Blade of The Ruined King",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/3153.png"
+    },
+    {
+      "id": 3155,
+      "name": "Hexdrinker",
+      "goldTotal": 1300,
+      "purchasable": true,
+      "icon": "icons/items/3155.png"
+    },
+    {
+      "id": 3156,
+      "name": "Maw of Malmortius",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/3156.png"
+    },
+    {
+      "id": 3157,
+      "name": "Zhonya's Hourglass",
+      "goldTotal": 3250,
+      "purchasable": true,
+      "icon": "icons/items/3157.png"
+    },
+    {
+      "id": 3158,
+      "name": "Ionian Boots of Lucidity",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/3158.png"
+    },
+    {
+      "id": 3161,
+      "name": "Spear of Shojin",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/3161.png"
+    },
+    {
+      "id": 3165,
+      "name": "Morellonomicon",
+      "goldTotal": 2850,
+      "purchasable": true,
+      "icon": "icons/items/3165.png"
+    },
+    {
+      "id": 3168,
+      "name": "Immortal Path",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3168.png"
+    },
+    {
+      "id": 3170,
+      "name": "Swiftmarch",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/3170.png"
+    },
+    {
+      "id": 3171,
+      "name": "Crimson Lucidity",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/3171.png"
+    },
+    {
+      "id": 3172,
+      "name": "Gunmetal Greaves",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3172.png"
+    },
+    {
+      "id": 3173,
+      "name": "Chainlaced Crushers",
+      "goldTotal": 1250,
+      "purchasable": true,
+      "icon": "icons/items/3173.png"
+    },
+    {
+      "id": 3174,
+      "name": "Armored Advance",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/3174.png"
+    },
+    {
+      "id": 3175,
+      "name": "Spellslinger's Shoes",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/3175.png"
+    },
+    {
+      "id": 3176,
+      "name": "Forever Forward",
+      "goldTotal": 900,
+      "purchasable": false,
+      "icon": "icons/items/3176.png"
+    },
+    {
+      "id": 3177,
+      "name": "Guardian's Blade",
+      "goldTotal": 950,
+      "purchasable": true,
+      "icon": "icons/items/3177.png"
+    },
+    {
+      "id": 3179,
+      "name": "Umbral Glaive",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/3179.png"
+    },
+    {
+      "id": 3181,
+      "name": "Hullbreaker",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3181.png"
+    },
+    {
+      "id": 3184,
+      "name": "Guardian's Hammer",
+      "goldTotal": 950,
+      "purchasable": true,
+      "icon": "icons/items/3184.png"
+    },
+    {
+      "id": 3190,
+      "name": "Locket of the Iron Solari",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/3190.png"
+    },
+    {
+      "id": 3193,
+      "name": "Gargoyle Stoneplate",
+      "goldTotal": 3150,
+      "purchasable": false,
+      "icon": "icons/items/3193.png"
+    },
+    {
+      "id": 3211,
+      "name": "Spectre's Cowl",
+      "goldTotal": 1250,
+      "purchasable": true,
+      "icon": "icons/items/3211.png"
+    },
+    {
+      "id": 3222,
+      "name": "Mikael's Blessing",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/3222.png"
+    },
+    {
+      "id": 3302,
+      "name": "Terminus",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3302.png"
+    },
+    {
+      "id": 3330,
+      "name": "Scarecrow Effigy",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/3330.png"
+    },
+    {
+      "id": 3340,
+      "name": "Stealth Ward",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/3340.png"
+    },
+    {
+      "id": 3348,
+      "name": "Arcane Sweeper",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3348.png"
+    },
+    {
+      "id": 3349,
+      "name": "Lucent Singularity",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3349.png"
+    },
+    {
+      "id": 3363,
+      "name": "Farsight Alteration",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/3363.png"
+    },
+    {
+      "id": 3364,
+      "name": "Oracle Lens",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/3364.png"
+    },
+    {
+      "id": 3398,
+      "name": "Small Party Favor",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3398.png"
+    },
+    {
+      "id": 3399,
+      "name": "Party Favor",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3399.png"
+    },
+    {
+      "id": 3400,
+      "name": "Your Cut",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3400.png"
+    },
+    {
+      "id": 3430,
+      "name": "Rite Of Ruin",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/3430.png"
+    },
+    {
+      "id": 3504,
+      "name": "Ardent Censer",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/3504.png"
+    },
+    {
+      "id": 3508,
+      "name": "Essence Reaver",
+      "goldTotal": 3050,
+      "purchasable": true,
+      "icon": "icons/items/3508.png"
+    },
+    {
+      "id": 3513,
+      "name": "Eye of the Herald",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3513.png"
+    },
+    {
+      "id": 3599,
+      "name": "Kalista's Black Spear",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/3599.png"
+    },
+    {
+      "id": 3600,
+      "name": "Kalista's Black Spear",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/3600.png"
+    },
+    {
+      "id": 3742,
+      "name": "Dead Man's Plate",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/3742.png"
+    },
+    {
+      "id": 3748,
+      "name": "Titanic Hydra",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/3748.png"
+    },
+    {
+      "id": 3801,
+      "name": "Crystalline Bracer",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/3801.png"
+    },
+    {
+      "id": 3802,
+      "name": "Lost Chapter",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/3802.png"
+    },
+    {
+      "id": 3803,
+      "name": "Catalyst of Aeons",
+      "goldTotal": 1300,
+      "purchasable": true,
+      "icon": "icons/items/3803.png"
+    },
+    {
+      "id": 3814,
+      "name": "Edge of Night",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/3814.png"
+    },
+    {
+      "id": 3850,
+      "name": "Spellthief's Edge",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3850.png"
+    },
+    {
+      "id": 3851,
+      "name": "Frostfang",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3851.png"
+    },
+    {
+      "id": 3853,
+      "name": "Shard of True Ice",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3853.png"
+    },
+    {
+      "id": 3854,
+      "name": "Steel Shoulderguards",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3854.png"
+    },
+    {
+      "id": 3855,
+      "name": "Runesteel Spaulders",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3855.png"
+    },
+    {
+      "id": 3857,
+      "name": "Pauldrons of Whiterock",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3857.png"
+    },
+    {
+      "id": 3858,
+      "name": "Relic Shield",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3858.png"
+    },
+    {
+      "id": 3859,
+      "name": "Targon's Buckler",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3859.png"
+    },
+    {
+      "id": 3860,
+      "name": "Bulwark of the Mountain",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3860.png"
+    },
+    {
+      "id": 3862,
+      "name": "Spectral Sickle",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3862.png"
+    },
+    {
+      "id": 3863,
+      "name": "Harrowing Crescent",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3863.png"
+    },
+    {
+      "id": 3864,
+      "name": "Black Mist Scythe",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3864.png"
+    },
+    {
+      "id": 3865,
+      "name": "World Atlas",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/3865.png"
+    },
+    {
+      "id": 3866,
+      "name": "Runic Compass",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3866.png"
+    },
+    {
+      "id": 3867,
+      "name": "Bounty of Worlds",
+      "goldTotal": 400,
+      "purchasable": false,
+      "icon": "icons/items/3867.png"
+    },
+    {
+      "id": 3869,
+      "name": "Celestial Opposition",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/3869.png"
+    },
+    {
+      "id": 3870,
+      "name": "Dream Maker",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/3870.png"
+    },
+    {
+      "id": 3871,
+      "name": "Zaz'Zak's Realmspike",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/3871.png"
+    },
+    {
+      "id": 3876,
+      "name": "Solstice Sleigh",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/3876.png"
+    },
+    {
+      "id": 3877,
+      "name": "Bloodsong",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/3877.png"
+    },
+    {
+      "id": 3901,
+      "name": "<rarityLegendary>Fire at Will</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3901.png"
+    },
+    {
+      "id": 3902,
+      "name": "<rarityLegendary>Death's Daughter</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3902.png"
+    },
+    {
+      "id": 3903,
+      "name": "<rarityLegendary>Raise Morale</rarityLegendary><br><subtitleLeft><silver>500 Silver Serpents</silver></subtitleLeft>",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/3903.png"
+    },
+    {
+      "id": 3916,
+      "name": "Oblivion Orb",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/3916.png"
+    },
+    {
+      "id": 4003,
+      "name": "Lifeline",
+      "goldTotal": 1600,
+      "purchasable": true,
+      "icon": "icons/items/4003.png"
+    },
+    {
+      "id": 4004,
+      "name": "Spectral Cutlass",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/4004.png"
+    },
+    {
+      "id": 4005,
+      "name": "Imperial Mandate",
+      "goldTotal": 2400,
+      "purchasable": true,
+      "icon": "icons/items/4005.png"
+    },
+    {
+      "id": 4010,
+      "name": "Bloodletter's Curse",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/4010.png"
+    },
+    {
+      "id": 4011,
+      "name": "Sword of Blossoming Dawn",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/4011.png"
+    },
+    {
+      "id": 4012,
+      "name": "Sin Eater",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/4012.png"
+    },
+    {
+      "id": 4013,
+      "name": "Lightning Braid",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/4013.png"
+    },
+    {
+      "id": 4014,
+      "name": "Frozen Mallet",
+      "goldTotal": 3000,
+      "purchasable": false,
+      "icon": "icons/items/4014.png"
+    },
+    {
+      "id": 4015,
+      "name": "Perplexity",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/4015.png"
+    },
+    {
+      "id": 4016,
+      "name": "Wordless Promise",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/4016.png"
+    },
+    {
+      "id": 4017,
+      "name": "Hellfire Hatchet",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/4017.png"
+    },
+    {
+      "id": 4401,
+      "name": "Force of Nature",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/4401.png"
+    },
+    {
+      "id": 4402,
+      "name": "Innervating Locket",
+      "goldTotal": 2950,
+      "purchasable": true,
+      "icon": "icons/items/4402.png"
+    },
+    {
+      "id": 4403,
+      "name": "The Golden Spatula",
+      "goldTotal": 7187,
+      "purchasable": true,
+      "icon": "icons/items/4403.png"
+    },
+    {
+      "id": 4628,
+      "name": "Horizon Focus",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/4628.png"
+    },
+    {
+      "id": 4629,
+      "name": "Cosmic Drive",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/4629.png"
+    },
+    {
+      "id": 4630,
+      "name": "Blighting Jewel",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/4630.png"
+    },
+    {
+      "id": 4632,
+      "name": "Verdant Barrier",
+      "goldTotal": 1600,
+      "purchasable": true,
+      "icon": "icons/items/4632.png"
+    },
+    {
+      "id": 4633,
+      "name": "Riftmaker",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/4633.png"
+    },
+    {
+      "id": 4635,
+      "name": "Leeching Leer",
+      "goldTotal": 1265,
+      "purchasable": false,
+      "icon": "icons/items/4635.png"
+    },
+    {
+      "id": 4636,
+      "name": "Night Harvester",
+      "goldTotal": 2765,
+      "purchasable": false,
+      "icon": "icons/items/4636.png"
+    },
+    {
+      "id": 4637,
+      "name": "Demonic Embrace",
+      "goldTotal": 3000,
+      "purchasable": false,
+      "icon": "icons/items/4637.png"
+    },
+    {
+      "id": 4638,
+      "name": "Watchful Wardstone",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/4638.png"
+    },
+    {
+      "id": 4641,
+      "name": "Stirring Wardstone",
+      "goldTotal": 350,
+      "purchasable": false,
+      "icon": "icons/items/4641.png"
+    },
+    {
+      "id": 4642,
+      "name": "Bandleglass Mirror",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/4642.png"
+    },
+    {
+      "id": 4643,
+      "name": "Vigilant Wardstone",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/4643.png"
+    },
+    {
+      "id": 4644,
+      "name": "Crown of the Shattered Queen",
+      "goldTotal": 2865,
+      "purchasable": false,
+      "icon": "icons/items/4644.png"
+    },
+    {
+      "id": 4645,
+      "name": "Shadowflame",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/4645.png"
+    },
+    {
+      "id": 4646,
+      "name": "Stormsurge",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/4646.png"
+    },
+    {
+      "id": 6029,
+      "name": "Ironspike Whip",
+      "goldTotal": 1100,
+      "purchasable": false,
+      "icon": "icons/items/6029.png"
+    },
+    {
+      "id": 6032,
+      "name": "Stat Bonus",
+      "goldTotal": 750,
+      "purchasable": true,
+      "icon": "icons/items/6032.png"
+    },
+    {
+      "id": 6035,
+      "name": "Silvermere Dawn",
+      "goldTotal": 3000,
+      "purchasable": false,
+      "icon": "icons/items/6035.png"
+    },
+    {
+      "id": 6333,
+      "name": "Death's Dance",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/6333.png"
+    },
+    {
+      "id": 6609,
+      "name": "Chempunk Chainsword",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/6609.png"
+    },
+    {
+      "id": 6610,
+      "name": "Sundered Sky",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/6610.png"
+    },
+    {
+      "id": 6616,
+      "name": "Staff of Flowing Water",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/6616.png"
+    },
+    {
+      "id": 6617,
+      "name": "Moonstone Renewer",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/6617.png"
+    },
+    {
+      "id": 6620,
+      "name": "Echoes of Helia",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/6620.png"
+    },
+    {
+      "id": 6621,
+      "name": "Dawncore",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/6621.png"
+    },
+    {
+      "id": 6630,
+      "name": "Goredrinker",
+      "goldTotal": 3200,
+      "purchasable": false,
+      "icon": "icons/items/6630.png"
+    },
+    {
+      "id": 6631,
+      "name": "Stridebreaker",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/6631.png"
+    },
+    {
+      "id": 6632,
+      "name": "Divine Sunderer",
+      "goldTotal": 3450,
+      "purchasable": false,
+      "icon": "icons/items/6632.png"
+    },
+    {
+      "id": 6653,
+      "name": "Liandry's Torment",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/6653.png"
+    },
+    {
+      "id": 6655,
+      "name": "Luden's Echo",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/6655.png"
+    },
+    {
+      "id": 6656,
+      "name": "Everfrost",
+      "goldTotal": 2865,
+      "purchasable": false,
+      "icon": "icons/items/6656.png"
+    },
+    {
+      "id": 6657,
+      "name": "Rod of Ages",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/6657.png"
+    },
+    {
+      "id": 6660,
+      "name": "Bami's Cinder",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/6660.png"
+    },
+    {
+      "id": 6662,
+      "name": "Iceborn Gauntlet",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/6662.png"
+    },
+    {
+      "id": 6664,
+      "name": "Hollow Radiance",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/6664.png"
+    },
+    {
+      "id": 6665,
+      "name": "Jak'Sho, The Protean",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/6665.png"
+    },
+    {
+      "id": 6667,
+      "name": "Radiant Virtue",
+      "goldTotal": 2600,
+      "purchasable": false,
+      "icon": "icons/items/6667.png"
+    },
+    {
+      "id": 6670,
+      "name": "Noonquiver",
+      "goldTotal": 1300,
+      "purchasable": true,
+      "icon": "icons/items/6670.png"
+    },
+    {
+      "id": 6671,
+      "name": "Galeforce",
+      "goldTotal": 3500,
+      "purchasable": false,
+      "icon": "icons/items/6671.png"
+    },
+    {
+      "id": 6672,
+      "name": "Kraken Slayer",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/6672.png"
+    },
+    {
+      "id": 6673,
+      "name": "Immortal Shieldbow",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/6673.png"
+    },
+    {
+      "id": 6675,
+      "name": "Navori Flickerblade",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/6675.png"
+    },
+    {
+      "id": 6676,
+      "name": "The Collector",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/6676.png"
+    },
+    {
+      "id": 6677,
+      "name": "Rageknife",
+      "goldTotal": 1100,
+      "purchasable": false,
+      "icon": "icons/items/6677.png"
+    },
+    {
+      "id": 6690,
+      "name": "Rectrix",
+      "goldTotal": 775,
+      "purchasable": true,
+      "icon": "icons/items/6690.png"
+    },
+    {
+      "id": 6691,
+      "name": "Duskblade of Draktharr",
+      "goldTotal": 2950,
+      "purchasable": false,
+      "icon": "icons/items/6691.png"
+    },
+    {
+      "id": 6692,
+      "name": "Eclipse",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/6692.png"
+    },
+    {
+      "id": 6693,
+      "name": "Prowler's Claw",
+      "goldTotal": 2850,
+      "purchasable": false,
+      "icon": "icons/items/6693.png"
+    },
+    {
+      "id": 6694,
+      "name": "Serylda's Grudge",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/6694.png"
+    },
+    {
+      "id": 6695,
+      "name": "Serpent's Fang",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/6695.png"
+    },
+    {
+      "id": 6696,
+      "name": "Axiom Arc",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/6696.png"
+    },
+    {
+      "id": 6697,
+      "name": "Hubris",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/6697.png"
+    },
+    {
+      "id": 6698,
+      "name": "Profane Hydra",
+      "goldTotal": 2850,
+      "purchasable": true,
+      "icon": "icons/items/6698.png"
+    },
+    {
+      "id": 6699,
+      "name": "Voltaic Cyclosword",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/6699.png"
+    },
+    {
+      "id": 6700,
+      "name": "Shield of the Rakkor",
+      "goldTotal": 2675,
+      "purchasable": false,
+      "icon": "icons/items/6700.png"
+    },
+    {
+      "id": 6701,
+      "name": "Opportunity",
+      "goldTotal": 2700,
+      "purchasable": false,
+      "icon": "icons/items/6701.png"
+    },
+    {
+      "id": 6702,
+      "name": "Scouting Ahead",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/6702.png"
+    },
+    {
+      "id": 7050,
+      "name": "Gangplank Placeholder",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/7050.png"
+    },
+    {
+      "id": 8001,
+      "name": "Anathema's Chains",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/8001.png"
+    },
+    {
+      "id": 8010,
+      "name": "Bloodletter's Curse",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/8010.png"
+    },
+    {
+      "id": 8020,
+      "name": "Abyssal Mask",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/8020.png"
+    },
+    {
+      "id": 9168,
+      "name": "Locked Weapon Slot",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9168.png"
+    },
+    {
+      "id": 9171,
+      "name": "Cyclonic Slicers",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9171.png"
+    },
+    {
+      "id": 9172,
+      "name": "YuumiBot",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9172.png"
+    },
+    {
+      "id": 9173,
+      "name": "Radiant Field",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9173.png"
+    },
+    {
+      "id": 9174,
+      "name": "Statikk Sword",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9174.png"
+    },
+    {
+      "id": 9175,
+      "name": "Lioness's Lament",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9175.png"
+    },
+    {
+      "id": 9176,
+      "name": "Gatling Bunny-Guns",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9176.png"
+    },
+    {
+      "id": 9177,
+      "name": "Searing Shortbow",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9177.png"
+    },
+    {
+      "id": 9178,
+      "name": "The Annihilator",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9178.png"
+    },
+    {
+      "id": 9179,
+      "name": "Battle Bunny Crossbow",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9179.png"
+    },
+    {
+      "id": 9180,
+      "name": "UwU Blaster",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9180.png"
+    },
+    {
+      "id": 9181,
+      "name": "Vortex Glove",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9181.png"
+    },
+    {
+      "id": 9183,
+      "name": "Blade-o-rang",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9183.png"
+    },
+    {
+      "id": 9184,
+      "name": "Bunny Mega-Blast",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9184.png"
+    },
+    {
+      "id": 9185,
+      "name": "Anti-Shark Sea Mine",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9185.png"
+    },
+    {
+      "id": 9187,
+      "name": "T.I.B.B.E.R.S",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9187.png"
+    },
+    {
+      "id": 9188,
+      "name": "Ani-Mines",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9188.png"
+    },
+    {
+      "id": 9189,
+      "name": "Final City Transit",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9189.png"
+    },
+    {
+      "id": 9190,
+      "name": "Echoing Batblades",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9190.png"
+    },
+    {
+      "id": 9192,
+      "name": "Paw Print Poisoner",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9192.png"
+    },
+    {
+      "id": 9193,
+      "name": "Iceblast Armor",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9193.png"
+    },
+    {
+      "id": 9271,
+      "name": "Unceasing Cyclone",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9271.png"
+    },
+    {
+      "id": 9272,
+      "name": "YuumiBot_Final_FINAL",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9272.png"
+    },
+    {
+      "id": 9273,
+      "name": "Explosive Embrace",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9273.png"
+    },
+    {
+      "id": 9274,
+      "name": "Prumbis's Electrocarver",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9274.png"
+    },
+    {
+      "id": 9275,
+      "name": "Enveloping Light",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9275.png"
+    },
+    {
+      "id": 9276,
+      "name": "Double Bun-Bun Barrage",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9276.png"
+    },
+    {
+      "id": 9277,
+      "name": "Evolved Embershot",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9277.png"
+    },
+    {
+      "id": 9278,
+      "name": "Animapocalypse",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9278.png"
+    },
+    {
+      "id": 9279,
+      "name": "Bunny Prime Ballista",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9279.png"
+    },
+    {
+      "id": 9280,
+      "name": "OwO Blaster",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9280.png"
+    },
+    {
+      "id": 9281,
+      "name": "Tempest's Gauntlet",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9281.png"
+    },
+    {
+      "id": 9283,
+      "name": "Quad-o-rang",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9283.png"
+    },
+    {
+      "id": 9284,
+      "name": "Rapid Rabbit Raindown",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9284.png"
+    },
+    {
+      "id": 9285,
+      "name": "Neverending Mobstomper",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9285.png"
+    },
+    {
+      "id": 9287,
+      "name": "T.I.B.B.E.R.S (B.E.E.G Edition)",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9287.png"
+    },
+    {
+      "id": 9288,
+      "name": "Jinx's Tri-Namite",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9288.png"
+    },
+    {
+      "id": 9289,
+      "name": "FC Limited Express",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9289.png"
+    },
+    {
+      "id": 9290,
+      "name": "Vayne's Chromablades",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9290.png"
+    },
+    {
+      "id": 9292,
+      "name": "Bearfoot Chem-Dispenser",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9292.png"
+    },
+    {
+      "id": 9293,
+      "name": "Deep Freeze",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9293.png"
+    },
+    {
+      "id": 9300,
+      "name": "Meow Meow",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9300.png"
+    },
+    {
+      "id": 9301,
+      "name": "Shield Slam",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9301.png"
+    },
+    {
+      "id": 9302,
+      "name": "Sound Wave",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9302.png"
+    },
+    {
+      "id": 9303,
+      "name": "Pillory Swipe",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9303.png"
+    },
+    {
+      "id": 9304,
+      "name": "Steel Tempest",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9304.png"
+    },
+    {
+      "id": 9305,
+      "name": "Tentacle Slam",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9305.png"
+    },
+    {
+      "id": 9306,
+      "name": "Winged Dagger",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9306.png"
+    },
+    {
+      "id": 9307,
+      "name": "Guiding Hex",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9307.png"
+    },
+    {
+      "id": 9308,
+      "name": "Bunny Hop",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9308.png"
+    },
+    {
+      "id": 9400,
+      "name": "Battle Cat Barrage",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9400.png"
+    },
+    {
+      "id": 9401,
+      "name": "Light of the Lion",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9401.png"
+    },
+    {
+      "id": 9402,
+      "name": "Anima Echo",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9402.png"
+    },
+    {
+      "id": 9403,
+      "name": "Savage Slice",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9403.png"
+    },
+    {
+      "id": 9404,
+      "name": "Wandering Storms",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9404.png"
+    },
+    {
+      "id": 9405,
+      "name": "Grizzly Smash",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9405.png"
+    },
+    {
+      "id": 9406,
+      "name": "Lover's Ricochet",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9406.png"
+    },
+    {
+      "id": 9407,
+      "name": "Hopped-Up Hex",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9407.png"
+    },
+    {
+      "id": 9408,
+      "name": "Carrot Crash",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/9408.png"
+    },
+    {
+      "id": 123430,
+      "name": "Rite of Ruin",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/123430.png"
+    },
+    {
+      "id": 124011,
+      "name": "Sword of Blossoming Dawn",
+      "goldTotal": 2350,
+      "purchasable": true,
+      "icon": "icons/items/124011.png"
+    },
+    {
+      "id": 126697,
+      "name": "Hubris",
+      "goldTotal": 2950,
+      "purchasable": true,
+      "icon": "icons/items/126697.png"
+    },
+    {
+      "id": 220000,
+      "name": "Stat Bonus",
+      "goldTotal": 750,
+      "purchasable": true,
+      "icon": "icons/items/220000.png"
+    },
+    {
+      "id": 220001,
+      "name": "Legendary Fighter Item",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/220001.png"
+    },
+    {
+      "id": 220002,
+      "name": "Legendary Marksman Item",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/220002.png"
+    },
+    {
+      "id": 220003,
+      "name": "Legendary Assassin Item",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/220003.png"
+    },
+    {
+      "id": 220004,
+      "name": "Legendary Mage Item",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/220004.png"
+    },
+    {
+      "id": 220005,
+      "name": "Legendary Tank Item",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/220005.png"
+    },
+    {
+      "id": 220006,
+      "name": "Legendary Support Item",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/220006.png"
+    },
+    {
+      "id": 220007,
+      "name": "Prismatic Item",
+      "goldTotal": 4000,
+      "purchasable": true,
+      "icon": "icons/items/220007.png"
+    },
+    {
+      "id": 220008,
+      "name": "Anvil Voucher",
+      "goldTotal": 750,
+      "purchasable": false,
+      "icon": "icons/items/220008.png"
+    },
+    {
+      "id": 220009,
+      "name": "Gold Stat Anvil Voucher",
+      "goldTotal": 750,
+      "purchasable": false,
+      "icon": "icons/items/220009.png"
+    },
+    {
+      "id": 220010,
+      "name": "Prismatic Stat Voucher",
+      "goldTotal": 750,
+      "purchasable": false,
+      "icon": "icons/items/220010.png"
+    },
+    {
+      "id": 220011,
+      "name": "Bravery Voucher",
+      "goldTotal": 750,
+      "purchasable": false,
+      "icon": "icons/items/220011.png"
+    },
+    {
+      "id": 220012,
+      "name": "Shardblade",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/220012.png"
+    },
+    {
+      "id": 220013,
+      "name": "Poro-Snax",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/220013.png"
+    },
+    {
+      "id": 221011,
+      "name": "Giant's Belt",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/221011.png"
+    },
+    {
+      "id": 221026,
+      "name": "Blasting Wand",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/221026.png"
+    },
+    {
+      "id": 221031,
+      "name": "Chain Vest",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/221031.png"
+    },
+    {
+      "id": 221038,
+      "name": "B. F. Sword",
+      "goldTotal": 1300,
+      "purchasable": true,
+      "icon": "icons/items/221038.png"
+    },
+    {
+      "id": 221043,
+      "name": "Recurve Bow",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/221043.png"
+    },
+    {
+      "id": 221053,
+      "name": "Vampiric Scepter",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/221053.png"
+    },
+    {
+      "id": 221057,
+      "name": "Negatron Cloak",
+      "goldTotal": 450,
+      "purchasable": false,
+      "icon": "icons/items/221057.png"
+    },
+    {
+      "id": 221058,
+      "name": "Needlessly Large Rod",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/221058.png"
+    },
+    {
+      "id": 222022,
+      "name": "Glowing Mote",
+      "goldTotal": 250,
+      "purchasable": false,
+      "icon": "icons/items/222022.png"
+    },
+    {
+      "id": 222051,
+      "name": "Guardian's Horn",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/222051.png"
+    },
+    {
+      "id": 222065,
+      "name": "Shurelya's Battlesong",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222065.png"
+    },
+    {
+      "id": 222141,
+      "name": "Cappa Juice",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/222141.png"
+    },
+    {
+      "id": 222502,
+      "name": "Unending Despair",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222502.png"
+    },
+    {
+      "id": 222503,
+      "name": "Blackfire Torch",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222503.png"
+    },
+    {
+      "id": 222504,
+      "name": "Kaenic Rookern",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222504.png"
+    },
+    {
+      "id": 222510,
+      "name": "Dusk and Dawn",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222510.png"
+    },
+    {
+      "id": 222512,
+      "name": "Fiendhunter Bolts",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222512.png"
+    },
+    {
+      "id": 222517,
+      "name": "Endless Hunger",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222517.png"
+    },
+    {
+      "id": 222522,
+      "name": "Actualizer",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222522.png"
+    },
+    {
+      "id": 222523,
+      "name": "Hexoptics C44",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222523.png"
+    },
+    {
+      "id": 222524,
+      "name": "Bandlepipes",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222524.png"
+    },
+    {
+      "id": 222525,
+      "name": "Protoplasm Harness",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222525.png"
+    },
+    {
+      "id": 222526,
+      "name": "Whispering Circlet",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/222526.png"
+    },
+    {
+      "id": 222530,
+      "name": "Diadem of Songs",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/222530.png"
+    },
+    {
+      "id": 223001,
+      "name": "Evenshroud",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/223001.png"
+    },
+    {
+      "id": 223002,
+      "name": "Trailblazer",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223002.png"
+    },
+    {
+      "id": 223003,
+      "name": "Archangel's Staff",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223003.png"
+    },
+    {
+      "id": 223004,
+      "name": "Manamune",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223004.png"
+    },
+    {
+      "id": 223005,
+      "name": "Ghostcrawlers",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223005.png"
+    },
+    {
+      "id": 223006,
+      "name": "Berserker's Greaves",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223006.png"
+    },
+    {
+      "id": 223008,
+      "name": "Gluttonous Greaves",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223008.png"
+    },
+    {
+      "id": 223009,
+      "name": "Boots of Swiftness",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223009.png"
+    },
+    {
+      "id": 223011,
+      "name": "Chemtech Putrifier",
+      "goldTotal": 1900,
+      "purchasable": false,
+      "icon": "icons/items/223011.png"
+    },
+    {
+      "id": 223020,
+      "name": "Sorcerer's Shoes",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223020.png"
+    },
+    {
+      "id": 223026,
+      "name": "Guardian Angel",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223026.png"
+    },
+    {
+      "id": 223031,
+      "name": "Infinity Edge",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223031.png"
+    },
+    {
+      "id": 223032,
+      "name": "Yun Tal Wildarrows",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223032.png"
+    },
+    {
+      "id": 223033,
+      "name": "Mortal Reminder",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223033.png"
+    },
+    {
+      "id": 223036,
+      "name": "Lord Dominik's Regards",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223036.png"
+    },
+    {
+      "id": 223039,
+      "name": "Atma's Reckoning",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223039.png"
+    },
+    {
+      "id": 223040,
+      "name": "Seraph's Embrace",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/223040.png"
+    },
+    {
+      "id": 223042,
+      "name": "Muramana",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/223042.png"
+    },
+    {
+      "id": 223046,
+      "name": "Phantom Dancer",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223046.png"
+    },
+    {
+      "id": 223047,
+      "name": "Plated Steelcaps",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223047.png"
+    },
+    {
+      "id": 223050,
+      "name": "Zeke's Convergence",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223050.png"
+    },
+    {
+      "id": 223053,
+      "name": "Sterak's Gage",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223053.png"
+    },
+    {
+      "id": 223057,
+      "name": "Sheen",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/223057.png"
+    },
+    {
+      "id": 223065,
+      "name": "Spirit Visage",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223065.png"
+    },
+    {
+      "id": 223067,
+      "name": "Kindlegem",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/223067.png"
+    },
+    {
+      "id": 223068,
+      "name": "Sunfire Aegis",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223068.png"
+    },
+    {
+      "id": 223069,
+      "name": "Void Immolation",
+      "goldTotal": 6000,
+      "purchasable": true,
+      "icon": "icons/items/223069.png"
+    },
+    {
+      "id": 223071,
+      "name": "Black Cleaver",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223071.png"
+    },
+    {
+      "id": 223072,
+      "name": "Bloodthirster",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223072.png"
+    },
+    {
+      "id": 223073,
+      "name": "Experimental Hexplate",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223073.png"
+    },
+    {
+      "id": 223074,
+      "name": "Ravenous Hydra",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223074.png"
+    },
+    {
+      "id": 223075,
+      "name": "Thornmail",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223075.png"
+    },
+    {
+      "id": 223078,
+      "name": "Trinity Force",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223078.png"
+    },
+    {
+      "id": 223084,
+      "name": "Heartsteel",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223084.png"
+    },
+    {
+      "id": 223085,
+      "name": "Runaan's Hurricane",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223085.png"
+    },
+    {
+      "id": 223087,
+      "name": "Statikk Shiv",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223087.png"
+    },
+    {
+      "id": 223089,
+      "name": "Rabadon's Deathcap",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223089.png"
+    },
+    {
+      "id": 223091,
+      "name": "Wit's End",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223091.png"
+    },
+    {
+      "id": 223094,
+      "name": "Rapid Firecannon",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223094.png"
+    },
+    {
+      "id": 223095,
+      "name": "Stormrazor",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223095.png"
+    },
+    {
+      "id": 223100,
+      "name": "Lich Bane",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223100.png"
+    },
+    {
+      "id": 223102,
+      "name": "Banshee's Veil",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223102.png"
+    },
+    {
+      "id": 223105,
+      "name": "Aegis of the Legion",
+      "goldTotal": 500,
+      "purchasable": false,
+      "icon": "icons/items/223105.png"
+    },
+    {
+      "id": 223107,
+      "name": "Redemption",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223107.png"
+    },
+    {
+      "id": 223109,
+      "name": "Knight's Vow",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223109.png"
+    },
+    {
+      "id": 223110,
+      "name": "Frozen Heart",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223110.png"
+    },
+    {
+      "id": 223111,
+      "name": "Mercury's Treads",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223111.png"
+    },
+    {
+      "id": 223112,
+      "name": "Guardian's Orb",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223112.png"
+    },
+    {
+      "id": 223115,
+      "name": "Nashor's Tooth",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223115.png"
+    },
+    {
+      "id": 223116,
+      "name": "Rylai's Crystal Scepter",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223116.png"
+    },
+    {
+      "id": 223118,
+      "name": "Malignance",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223118.png"
+    },
+    {
+      "id": 223119,
+      "name": "Winter's Approach",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223119.png"
+    },
+    {
+      "id": 223121,
+      "name": "Fimbulwinter",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/223121.png"
+    },
+    {
+      "id": 223124,
+      "name": "Guinsoo's Rageblade",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223124.png"
+    },
+    {
+      "id": 223135,
+      "name": "Void Staff",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223135.png"
+    },
+    {
+      "id": 223137,
+      "name": "Cryptbloom",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223137.png"
+    },
+    {
+      "id": 223139,
+      "name": "Mercurial Scimitar",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223139.png"
+    },
+    {
+      "id": 223142,
+      "name": "Youmuu's Ghostblade",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223142.png"
+    },
+    {
+      "id": 223143,
+      "name": "Randuin's Omen",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223143.png"
+    },
+    {
+      "id": 223146,
+      "name": "Hextech Gunblade",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223146.png"
+    },
+    {
+      "id": 223152,
+      "name": "Hextech Rocketbelt",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223152.png"
+    },
+    {
+      "id": 223153,
+      "name": "Blade of The Ruined King",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223153.png"
+    },
+    {
+      "id": 223156,
+      "name": "Maw of Malmortius",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223156.png"
+    },
+    {
+      "id": 223157,
+      "name": "Zhonya's Hourglass",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223157.png"
+    },
+    {
+      "id": 223158,
+      "name": "Ionian Boots of Lucidity",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223158.png"
+    },
+    {
+      "id": 223161,
+      "name": "Spear of Shojin",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223161.png"
+    },
+    {
+      "id": 223165,
+      "name": "Morellonomicon",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223165.png"
+    },
+    {
+      "id": 223172,
+      "name": "Zephyr",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223172.png"
+    },
+    {
+      "id": 223177,
+      "name": "Guardian's Blade",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223177.png"
+    },
+    {
+      "id": 223181,
+      "name": "Hullbreaker",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223181.png"
+    },
+    {
+      "id": 223184,
+      "name": "Guardian's Hammer",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223184.png"
+    },
+    {
+      "id": 223185,
+      "name": "Guardian's Dirk",
+      "goldTotal": 500,
+      "purchasable": true,
+      "icon": "icons/items/223185.png"
+    },
+    {
+      "id": 223190,
+      "name": "Locket of the Iron Solari",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223190.png"
+    },
+    {
+      "id": 223193,
+      "name": "Gargoyle Stoneplate",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/223193.png"
+    },
+    {
+      "id": 223222,
+      "name": "Mikael's Blessing",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223222.png"
+    },
+    {
+      "id": 223302,
+      "name": "Terminus",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223302.png"
+    },
+    {
+      "id": 223504,
+      "name": "Ardent Censer",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223504.png"
+    },
+    {
+      "id": 223508,
+      "name": "Essence Reaver",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223508.png"
+    },
+    {
+      "id": 223742,
+      "name": "Dead Man's Plate",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223742.png"
+    },
+    {
+      "id": 223748,
+      "name": "Titanic Hydra",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223748.png"
+    },
+    {
+      "id": 223814,
+      "name": "Edge of Night",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/223814.png"
+    },
+    {
+      "id": 224004,
+      "name": "Spectral Cutlass",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224004.png"
+    },
+    {
+      "id": 224005,
+      "name": "Imperial Mandate",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224005.png"
+    },
+    {
+      "id": 224401,
+      "name": "Force of Nature",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224401.png"
+    },
+    {
+      "id": 224403,
+      "name": "The Golden Spatula",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224403.png"
+    },
+    {
+      "id": 224628,
+      "name": "Horizon Focus",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224628.png"
+    },
+    {
+      "id": 224629,
+      "name": "Cosmic Drive",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224629.png"
+    },
+    {
+      "id": 224633,
+      "name": "Riftmaker",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224633.png"
+    },
+    {
+      "id": 224636,
+      "name": "Night Harvester",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/224636.png"
+    },
+    {
+      "id": 224637,
+      "name": "Demonic Embrace",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/224637.png"
+    },
+    {
+      "id": 224644,
+      "name": "Crown of the Shattered Queen",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/224644.png"
+    },
+    {
+      "id": 224645,
+      "name": "Shadowflame",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224645.png"
+    },
+    {
+      "id": 224646,
+      "name": "Stormsurge",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/224646.png"
+    },
+    {
+      "id": 226035,
+      "name": "Silvermere Dawn",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/226035.png"
+    },
+    {
+      "id": 226333,
+      "name": "Death's Dance",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226333.png"
+    },
+    {
+      "id": 226609,
+      "name": "Chempunk Chainsword",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226609.png"
+    },
+    {
+      "id": 226610,
+      "name": "Sundered Sky",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226610.png"
+    },
+    {
+      "id": 226616,
+      "name": "Staff of Flowing Water",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226616.png"
+    },
+    {
+      "id": 226617,
+      "name": "Moonstone Renewer",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226617.png"
+    },
+    {
+      "id": 226620,
+      "name": "Echoes of Helia",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226620.png"
+    },
+    {
+      "id": 226621,
+      "name": "Dawncore",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226621.png"
+    },
+    {
+      "id": 226630,
+      "name": "Goredrinker",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/226630.png"
+    },
+    {
+      "id": 226631,
+      "name": "Stridebreaker",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226631.png"
+    },
+    {
+      "id": 226632,
+      "name": "Divine Sunderer",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/226632.png"
+    },
+    {
+      "id": 226653,
+      "name": "Liandry's Anguish",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226653.png"
+    },
+    {
+      "id": 226655,
+      "name": "Luden's Echo",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226655.png"
+    },
+    {
+      "id": 226656,
+      "name": "Everfrost",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/226656.png"
+    },
+    {
+      "id": 226657,
+      "name": "Rod of Ages",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226657.png"
+    },
+    {
+      "id": 226662,
+      "name": "Iceborn Gauntlet",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226662.png"
+    },
+    {
+      "id": 226664,
+      "name": "Hollow Radiance",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226664.png"
+    },
+    {
+      "id": 226665,
+      "name": "Jak'Sho, The Protean",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226665.png"
+    },
+    {
+      "id": 226667,
+      "name": "Radiant Virtue",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/226667.png"
+    },
+    {
+      "id": 226668,
+      "name": "Ultra Hydra",
+      "goldTotal": 6000,
+      "purchasable": true,
+      "icon": "icons/items/226668.png"
+    },
+    {
+      "id": 226671,
+      "name": "Galeforce",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/226671.png"
+    },
+    {
+      "id": 226672,
+      "name": "Kraken Slayer",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226672.png"
+    },
+    {
+      "id": 226673,
+      "name": "Immortal Shieldbow",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226673.png"
+    },
+    {
+      "id": 226675,
+      "name": "Navori Flickerblades",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226675.png"
+    },
+    {
+      "id": 226676,
+      "name": "The Collector",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226676.png"
+    },
+    {
+      "id": 226691,
+      "name": "Duskblade of Draktharr",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/226691.png"
+    },
+    {
+      "id": 226692,
+      "name": "Eclipse",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226692.png"
+    },
+    {
+      "id": 226693,
+      "name": "Prowler's Claw",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/226693.png"
+    },
+    {
+      "id": 226694,
+      "name": "Serylda's Grudge",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226694.png"
+    },
+    {
+      "id": 226695,
+      "name": "Serpent's Fang",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226695.png"
+    },
+    {
+      "id": 226696,
+      "name": "Axiom Arc",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226696.png"
+    },
+    {
+      "id": 226697,
+      "name": "Hubris",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226697.png"
+    },
+    {
+      "id": 226698,
+      "name": "Profane Hydra",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226698.png"
+    },
+    {
+      "id": 226699,
+      "name": "Voltaic Cyclosword",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226699.png"
+    },
+    {
+      "id": 226701,
+      "name": "Opportunity",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/226701.png"
+    },
+    {
+      "id": 228001,
+      "name": "Anathema's Chains",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/228001.png"
+    },
+    {
+      "id": 228002,
+      "name": "Wooglet's Witchcap",
+      "goldTotal": 6000,
+      "purchasable": true,
+      "icon": "icons/items/228002.png"
+    },
+    {
+      "id": 228003,
+      "name": "Deathblade",
+      "goldTotal": 9000,
+      "purchasable": false,
+      "icon": "icons/items/228003.png"
+    },
+    {
+      "id": 228004,
+      "name": "Adaptive Helm",
+      "goldTotal": 6000,
+      "purchasable": false,
+      "icon": "icons/items/228004.png"
+    },
+    {
+      "id": 228005,
+      "name": "Obsidian Cleaver",
+      "goldTotal": 3000,
+      "purchasable": false,
+      "icon": "icons/items/228005.png"
+    },
+    {
+      "id": 228006,
+      "name": "Sanguine Blade",
+      "goldTotal": 3000,
+      "purchasable": false,
+      "icon": "icons/items/228006.png"
+    },
+    {
+      "id": 228008,
+      "name": "Runeglaive",
+      "goldTotal": 9000,
+      "purchasable": false,
+      "icon": "icons/items/228008.png"
+    },
+    {
+      "id": 228009,
+      "name": "Multitool",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/228009.png"
+    },
+    {
+      "id": 228020,
+      "name": "Abyssal Mask",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/228020.png"
+    },
+    {
+      "id": 322065,
+      "name": "Shurelya's Battlesong",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/322065.png"
+    },
+    {
+      "id": 322526,
+      "name": "Whispering Circlet",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/322526.png"
+    },
+    {
+      "id": 322530,
+      "name": "Diadem of Songs",
+      "goldTotal": 2250,
+      "purchasable": false,
+      "icon": "icons/items/322530.png"
+    },
+    {
+      "id": 323002,
+      "name": "Trailblazer",
+      "goldTotal": 2600,
+      "purchasable": false,
+      "icon": "icons/items/323002.png"
+    },
+    {
+      "id": 323003,
+      "name": "Archangel's Staff",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/323003.png"
+    },
+    {
+      "id": 323004,
+      "name": "Manamune",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/323004.png"
+    },
+    {
+      "id": 323040,
+      "name": "Seraph's Embrace",
+      "goldTotal": 2900,
+      "purchasable": false,
+      "icon": "icons/items/323040.png"
+    },
+    {
+      "id": 323042,
+      "name": "Muramana",
+      "goldTotal": 2900,
+      "purchasable": false,
+      "icon": "icons/items/323042.png"
+    },
+    {
+      "id": 323050,
+      "name": "Zeke's Convergence",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/323050.png"
+    },
+    {
+      "id": 323070,
+      "name": "Tear of the Goddess",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/323070.png"
+    },
+    {
+      "id": 323075,
+      "name": "Thornmail",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/323075.png"
+    },
+    {
+      "id": 323107,
+      "name": "Redemption",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/323107.png"
+    },
+    {
+      "id": 323109,
+      "name": "Knight's Vow",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/323109.png"
+    },
+    {
+      "id": 323110,
+      "name": "Frozen Heart",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/323110.png"
+    },
+    {
+      "id": 323119,
+      "name": "Winter's Approach",
+      "goldTotal": 2400,
+      "purchasable": true,
+      "icon": "icons/items/323119.png"
+    },
+    {
+      "id": 323121,
+      "name": "Fimbulwinter",
+      "goldTotal": 2400,
+      "purchasable": false,
+      "icon": "icons/items/323121.png"
+    },
+    {
+      "id": 323190,
+      "name": "Locket of the Iron Solari",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/323190.png"
+    },
+    {
+      "id": 323222,
+      "name": "Mikael's Blessing",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/323222.png"
+    },
+    {
+      "id": 323504,
+      "name": "Ardent Censer",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/323504.png"
+    },
+    {
+      "id": 324005,
+      "name": "Imperial Mandate",
+      "goldTotal": 2400,
+      "purchasable": true,
+      "icon": "icons/items/324005.png"
+    },
+    {
+      "id": 326616,
+      "name": "Staff of Flowing Water",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/326616.png"
+    },
+    {
+      "id": 326617,
+      "name": "Moonstone Renewer",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/326617.png"
+    },
+    {
+      "id": 326620,
+      "name": "Echoes of Helia",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/326620.png"
+    },
+    {
+      "id": 326621,
+      "name": "Dawncore",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/326621.png"
+    },
+    {
+      "id": 326657,
+      "name": "Rod of Ages",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/326657.png"
+    },
+    {
+      "id": 328020,
+      "name": "Abyssal Mask",
+      "goldTotal": 2850,
+      "purchasable": true,
+      "icon": "icons/items/328020.png"
+    },
+    {
+      "id": 443054,
+      "name": "Darksteel Talons",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443054.png"
+    },
+    {
+      "id": 443055,
+      "name": "Fulmination",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443055.png"
+    },
+    {
+      "id": 443056,
+      "name": "Demon King's Crown",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443056.png"
+    },
+    {
+      "id": 443058,
+      "name": "Shield of Molten Stone",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443058.png"
+    },
+    {
+      "id": 443059,
+      "name": "Cloak of Starry Night",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443059.png"
+    },
+    {
+      "id": 443060,
+      "name": "Sword of the Divine",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443060.png"
+    },
+    {
+      "id": 443061,
+      "name": "Force Of Entropy",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443061.png"
+    },
+    {
+      "id": 443062,
+      "name": "Sanguine Gift",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443062.png"
+    },
+    {
+      "id": 443063,
+      "name": "Eleisa's Miracle",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443063.png"
+    },
+    {
+      "id": 443064,
+      "name": "Talisman Of Ascension",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443064.png"
+    },
+    {
+      "id": 443069,
+      "name": "Hamstringer",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443069.png"
+    },
+    {
+      "id": 443079,
+      "name": "Turbo Chemtank",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443079.png"
+    },
+    {
+      "id": 443080,
+      "name": "Twin Mask",
+      "goldTotal": 2750,
+      "purchasable": false,
+      "icon": "icons/items/443080.png"
+    },
+    {
+      "id": 443081,
+      "name": "Hexbolt Companion",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443081.png"
+    },
+    {
+      "id": 443083,
+      "name": "Warmog's Armor",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443083.png"
+    },
+    {
+      "id": 443090,
+      "name": "Reaper's Toll",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443090.png"
+    },
+    {
+      "id": 443193,
+      "name": "Gargoyle Stoneplate",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/443193.png"
+    },
+    {
+      "id": 444636,
+      "name": "Night Harvester",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/444636.png"
+    },
+    {
+      "id": 444637,
+      "name": "Demonic Embrace",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/444637.png"
+    },
+    {
+      "id": 444644,
+      "name": "Crown of the Shattered Queen",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/444644.png"
+    },
+    {
+      "id": 446632,
+      "name": "Divine Sunderer",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/446632.png"
+    },
+    {
+      "id": 446656,
+      "name": "Everfrost",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/446656.png"
+    },
+    {
+      "id": 446667,
+      "name": "Radiant Virtue",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/446667.png"
+    },
+    {
+      "id": 446671,
+      "name": "Galeforce",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/446671.png"
+    },
+    {
+      "id": 446691,
+      "name": "Duskblade of Draktharr",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/446691.png"
+    },
+    {
+      "id": 446693,
+      "name": "Prowler's Claw",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/446693.png"
+    },
+    {
+      "id": 447100,
+      "name": "Mirage Blade",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447100.png"
+    },
+    {
+      "id": 447101,
+      "name": "Gambler's Blade",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447101.png"
+    },
+    {
+      "id": 447102,
+      "name": "Reality Fracture",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447102.png"
+    },
+    {
+      "id": 447103,
+      "name": "Hemomancer's Helm",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447103.png"
+    },
+    {
+      "id": 447104,
+      "name": "Innervating Locket",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447104.png"
+    },
+    {
+      "id": 447105,
+      "name": "Empyrean Promise",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447105.png"
+    },
+    {
+      "id": 447106,
+      "name": "Dragonheart",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447106.png"
+    },
+    {
+      "id": 447107,
+      "name": "Decapitator",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447107.png"
+    },
+    {
+      "id": 447108,
+      "name": "Runecarver",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447108.png"
+    },
+    {
+      "id": 447109,
+      "name": "Cruelty",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447109.png"
+    },
+    {
+      "id": 447110,
+      "name": "Moonflair Spellblade",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447110.png"
+    },
+    {
+      "id": 447111,
+      "name": "Overlord's Bloodmail",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/447111.png"
+    },
+    {
+      "id": 447112,
+      "name": "Flesheater",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447112.png"
+    },
+    {
+      "id": 447113,
+      "name": "Detonation Orb",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447113.png"
+    },
+    {
+      "id": 447114,
+      "name": "Reverberation",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447114.png"
+    },
+    {
+      "id": 447115,
+      "name": "Regicide",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447115.png"
+    },
+    {
+      "id": 447116,
+      "name": "Kinkou Jitte",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447116.png"
+    },
+    {
+      "id": 447118,
+      "name": "Pyromancer's Cloak",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447118.png"
+    },
+    {
+      "id": 447119,
+      "name": "Lightning Rod",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447119.png"
+    },
+    {
+      "id": 447120,
+      "name": "Diamond-Tipped Spear",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447120.png"
+    },
+    {
+      "id": 447121,
+      "name": "Twilight's Edge",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447121.png"
+    },
+    {
+      "id": 447122,
+      "name": "Black Hole Gauntlet",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447122.png"
+    },
+    {
+      "id": 447123,
+      "name": "Puppeteer",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/447123.png"
+    },
+    {
+      "id": 663039,
+      "name": "Atma's Reckoning",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663039.png"
+    },
+    {
+      "id": 663056,
+      "name": "Demon King's Crown",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663056.png"
+    },
+    {
+      "id": 663058,
+      "name": "Shield of Molten Stone",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663058.png"
+    },
+    {
+      "id": 663059,
+      "name": "Cloak of Starry Night",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663059.png"
+    },
+    {
+      "id": 663060,
+      "name": "Sword of the Divine",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663060.png"
+    },
+    {
+      "id": 663064,
+      "name": "Veigar's Talisman of Ascension",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/663064.png"
+    },
+    {
+      "id": 663146,
+      "name": "Hextech Gunblade",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663146.png"
+    },
+    {
+      "id": 663172,
+      "name": "Zephyr",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663172.png"
+    },
+    {
+      "id": 663193,
+      "name": "Gargoyle Stoneplate",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/663193.png"
+    },
+    {
+      "id": 664011,
+      "name": "Sword of Blossoming Dawn",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/664011.png"
+    },
+    {
+      "id": 664403,
+      "name": "The Golden Spatula",
+      "goldTotal": 2500,
+      "purchasable": false,
+      "icon": "icons/items/664403.png"
+    },
+    {
+      "id": 664644,
+      "name": "Crown of the Shattered Queen",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/664644.png"
+    },
+    {
+      "id": 667101,
+      "name": "Gambler's Blade",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/667101.png"
+    },
+    {
+      "id": 667109,
+      "name": "Cruelty",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/667109.png"
+    },
+    {
+      "id": 667112,
+      "name": "Flesheater",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/667112.png"
+    },
+    {
+      "id": 667666,
+      "name": "The Collector",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/667666.png"
+    },
+    {
+      "id": 771001,
+      "name": "Boots of Speed",
+      "goldTotal": 325,
+      "purchasable": true,
+      "icon": "icons/items/771001.png"
+    },
+    {
+      "id": 771004,
+      "name": "Faerie Charm",
+      "goldTotal": 180,
+      "purchasable": true,
+      "icon": "icons/items/771004.png"
+    },
+    {
+      "id": 771006,
+      "name": "Rejuvenation Bead",
+      "goldTotal": 180,
+      "purchasable": true,
+      "icon": "icons/items/771006.png"
+    },
+    {
+      "id": 771011,
+      "name": "Giant's Belt",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/771011.png"
+    },
+    {
+      "id": 771018,
+      "name": "Cloak of Agility",
+      "goldTotal": 730,
+      "purchasable": true,
+      "icon": "icons/items/771018.png"
+    },
+    {
+      "id": 771026,
+      "name": "Blasting Wand",
+      "goldTotal": 860,
+      "purchasable": true,
+      "icon": "icons/items/771026.png"
+    },
+    {
+      "id": 771027,
+      "name": "Sapphire Crystal",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/771027.png"
+    },
+    {
+      "id": 771028,
+      "name": "Ruby Crystal",
+      "goldTotal": 475,
+      "purchasable": true,
+      "icon": "icons/items/771028.png"
+    },
+    {
+      "id": 771029,
+      "name": "Cloth Armor",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/771029.png"
+    },
+    {
+      "id": 771031,
+      "name": "Chain Vest",
+      "goldTotal": 720,
+      "purchasable": true,
+      "icon": "icons/items/771031.png"
+    },
+    {
+      "id": 771033,
+      "name": "Null-Magic Mantle",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/771033.png"
+    },
+    {
+      "id": 771036,
+      "name": "Long Sword",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/771036.png"
+    },
+    {
+      "id": 771037,
+      "name": "Pickaxe",
+      "goldTotal": 875,
+      "purchasable": true,
+      "icon": "icons/items/771037.png"
+    },
+    {
+      "id": 771038,
+      "name": "B. F. Sword",
+      "goldTotal": 1550,
+      "purchasable": true,
+      "icon": "icons/items/771038.png"
+    },
+    {
+      "id": 771039,
+      "name": "Hunter's Machete",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/771039.png"
+    },
+    {
+      "id": 771042,
+      "name": "Dagger",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/771042.png"
+    },
+    {
+      "id": 771043,
+      "name": "Recurve Bow",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/771043.png"
+    },
+    {
+      "id": 771051,
+      "name": "Brawler's Gloves",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/771051.png"
+    },
+    {
+      "id": 771052,
+      "name": "Amplifying Tome",
+      "goldTotal": 435,
+      "purchasable": true,
+      "icon": "icons/items/771052.png"
+    },
+    {
+      "id": 771053,
+      "name": "Vampiric Scepter",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/771053.png"
+    },
+    {
+      "id": 771054,
+      "name": "Doran's Shield",
+      "goldTotal": 440,
+      "purchasable": true,
+      "icon": "icons/items/771054.png"
+    },
+    {
+      "id": 771055,
+      "name": "Doran's Blade",
+      "goldTotal": 475,
+      "purchasable": true,
+      "icon": "icons/items/771055.png"
+    },
+    {
+      "id": 771056,
+      "name": "Doran's Ring",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/771056.png"
+    },
+    {
+      "id": 771057,
+      "name": "Negatron Cloak",
+      "goldTotal": 720,
+      "purchasable": true,
+      "icon": "icons/items/771057.png"
+    },
+    {
+      "id": 771058,
+      "name": "Needlessly Large Rod",
+      "goldTotal": 1600,
+      "purchasable": true,
+      "icon": "icons/items/771058.png"
+    },
+    {
+      "id": 771080,
+      "name": "Spirit Stone",
+      "goldTotal": 700,
+      "purchasable": true,
+      "icon": "icons/items/771080.png"
+    },
+    {
+      "id": 771500,
+      "name": "Penetrating Bullets",
+      "goldTotal": 0,
+      "purchasable": false,
+      "icon": "icons/items/771500.png"
+    },
+    {
+      "id": 772001,
+      "name": "Recall",
+      "goldTotal": 60,
+      "purchasable": false,
+      "icon": "icons/items/772001.png"
+    },
+    {
+      "id": 772003,
+      "name": "Health Potion",
+      "goldTotal": 35,
+      "purchasable": true,
+      "icon": "icons/items/772003.png"
+    },
+    {
+      "id": 772004,
+      "name": "Mana Potion",
+      "goldTotal": 35,
+      "purchasable": true,
+      "icon": "icons/items/772004.png"
+    },
+    {
+      "id": 772009,
+      "name": "Total Biscuit of Rejuvenation",
+      "goldTotal": 35,
+      "purchasable": false,
+      "icon": "icons/items/772009.png"
+    },
+    {
+      "id": 772037,
+      "name": "Elixir of Fortitude",
+      "goldTotal": 350,
+      "purchasable": true,
+      "icon": "icons/items/772037.png"
+    },
+    {
+      "id": 772038,
+      "name": "Elixir of Agility",
+      "goldTotal": 250,
+      "purchasable": true,
+      "icon": "icons/items/772038.png"
+    },
+    {
+      "id": 772039,
+      "name": "Elixir of Brilliance",
+      "goldTotal": 250,
+      "purchasable": true,
+      "icon": "icons/items/772039.png"
+    },
+    {
+      "id": 772041,
+      "name": "Crystalline Flask",
+      "goldTotal": 345,
+      "purchasable": true,
+      "icon": "icons/items/772041.png"
+    },
+    {
+      "id": 772042,
+      "name": "Oracle's Elixir",
+      "goldTotal": 400,
+      "purchasable": true,
+      "icon": "icons/items/772042.png"
+    },
+    {
+      "id": 772043,
+      "name": "Vision Ward",
+      "goldTotal": 125,
+      "purchasable": true,
+      "icon": "icons/items/772043.png"
+    },
+    {
+      "id": 772044,
+      "name": "Sight Ward",
+      "goldTotal": 75,
+      "purchasable": true,
+      "icon": "icons/items/772044.png"
+    },
+    {
+      "id": 772045,
+      "name": "Ruby Sightstone",
+      "goldTotal": 1700,
+      "purchasable": true,
+      "icon": "icons/items/772045.png"
+    },
+    {
+      "id": 772049,
+      "name": "Sightstone",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/772049.png"
+    },
+    {
+      "id": 772050,
+      "name": "Explorer's Ward",
+      "goldTotal": 75,
+      "purchasable": false,
+      "icon": "icons/items/772050.png"
+    },
+    {
+      "id": 773001,
+      "name": "Abyssal Scepter",
+      "goldTotal": 2560,
+      "purchasable": true,
+      "icon": "icons/items/773001.png"
+    },
+    {
+      "id": 773003,
+      "name": "Archangel's Staff",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/773003.png"
+    },
+    {
+      "id": 773004,
+      "name": "Manamune",
+      "goldTotal": 2100,
+      "purchasable": true,
+      "icon": "icons/items/773004.png"
+    },
+    {
+      "id": 773005,
+      "name": "Atma's Impaler",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/773005.png"
+    },
+    {
+      "id": 773006,
+      "name": "Berserker's Greaves",
+      "goldTotal": 900,
+      "purchasable": true,
+      "icon": "icons/items/773006.png"
+    },
+    {
+      "id": 773009,
+      "name": "Boots of Swiftness",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/773009.png"
+    },
+    {
+      "id": 773010,
+      "name": "Catalyst the Protector",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/773010.png"
+    },
+    {
+      "id": 773020,
+      "name": "Sorcerer's Shoes",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/773020.png"
+    },
+    {
+      "id": 773022,
+      "name": "Frozen Mallet",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/773022.png"
+    },
+    {
+      "id": 773023,
+      "name": "Twin Shadows",
+      "goldTotal": 1900,
+      "purchasable": true,
+      "icon": "icons/items/773023.png"
+    },
+    {
+      "id": 773024,
+      "name": "Glacial Shroud",
+      "goldTotal": 1350,
+      "purchasable": true,
+      "icon": "icons/items/773024.png"
+    },
+    {
+      "id": 773025,
+      "name": "Iceborn Gauntlet",
+      "goldTotal": 3250,
+      "purchasable": true,
+      "icon": "icons/items/773025.png"
+    },
+    {
+      "id": 773026,
+      "name": "Guardian Angel",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/773026.png"
+    },
+    {
+      "id": 773027,
+      "name": "Rod of Ages",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/773027.png"
+    },
+    {
+      "id": 773028,
+      "name": "Chalice of Harmony",
+      "goldTotal": 880,
+      "purchasable": true,
+      "icon": "icons/items/773028.png"
+    },
+    {
+      "id": 773031,
+      "name": "Infinity Edge",
+      "goldTotal": 3800,
+      "purchasable": true,
+      "icon": "icons/items/773031.png"
+    },
+    {
+      "id": 773035,
+      "name": "Last Whisper",
+      "goldTotal": 2300,
+      "purchasable": true,
+      "icon": "icons/items/773035.png"
+    },
+    {
+      "id": 773037,
+      "name": "Mana Manipulator",
+      "goldTotal": 300,
+      "purchasable": true,
+      "icon": "icons/items/773037.png"
+    },
+    {
+      "id": 773040,
+      "name": "Seraph's Embrace",
+      "goldTotal": 2700,
+      "purchasable": false,
+      "icon": "icons/items/773040.png"
+    },
+    {
+      "id": 773041,
+      "name": "Mejai's Soulstealer",
+      "goldTotal": 1235,
+      "purchasable": true,
+      "icon": "icons/items/773041.png"
+    },
+    {
+      "id": 773042,
+      "name": "Muramana",
+      "goldTotal": 2100,
+      "purchasable": false,
+      "icon": "icons/items/773042.png"
+    },
+    {
+      "id": 773044,
+      "name": "Phage",
+      "goldTotal": 1250,
+      "purchasable": true,
+      "icon": "icons/items/773044.png"
+    },
+    {
+      "id": 773046,
+      "name": "Phantom Dancer",
+      "goldTotal": 2800,
+      "purchasable": true,
+      "icon": "icons/items/773046.png"
+    },
+    {
+      "id": 773047,
+      "name": "Ninja Tabi",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/773047.png"
+    },
+    {
+      "id": 773050,
+      "name": "Stark's Fervor",
+      "goldTotal": 2550,
+      "purchasable": true,
+      "icon": "icons/items/773050.png"
+    },
+    {
+      "id": 773052,
+      "name": "Emblem of Valor",
+      "goldTotal": 650,
+      "purchasable": true,
+      "icon": "icons/items/773052.png"
+    },
+    {
+      "id": 773056,
+      "name": "Ohmwrecker",
+      "goldTotal": 2835,
+      "purchasable": true,
+      "icon": "icons/items/773056.png"
+    },
+    {
+      "id": 773057,
+      "name": "Sheen",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/773057.png"
+    },
+    {
+      "id": 773060,
+      "name": "Banner of Command",
+      "goldTotal": 2360,
+      "purchasable": true,
+      "icon": "icons/items/773060.png"
+    },
+    {
+      "id": 773063,
+      "name": "Soul Shroud",
+      "goldTotal": 2285,
+      "purchasable": true,
+      "icon": "icons/items/773063.png"
+    },
+    {
+      "id": 773064,
+      "name": "Force of Nature",
+      "goldTotal": 2610,
+      "purchasable": true,
+      "icon": "icons/items/773064.png"
+    },
+    {
+      "id": 773065,
+      "name": "Spirit Visage",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/773065.png"
+    },
+    {
+      "id": 773067,
+      "name": "Kindlegem",
+      "goldTotal": 850,
+      "purchasable": true,
+      "icon": "icons/items/773067.png"
+    },
+    {
+      "id": 773068,
+      "name": "Sunfire Cape",
+      "goldTotal": 2650,
+      "purchasable": true,
+      "icon": "icons/items/773068.png"
+    },
+    {
+      "id": 773069,
+      "name": "Shurelya's Reverie",
+      "goldTotal": 2100,
+      "purchasable": true,
+      "icon": "icons/items/773069.png"
+    },
+    {
+      "id": 773070,
+      "name": "Tear of the Goddess",
+      "goldTotal": 700,
+      "purchasable": true,
+      "icon": "icons/items/773070.png"
+    },
+    {
+      "id": 773071,
+      "name": "The Black Cleaver",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/773071.png"
+    },
+    {
+      "id": 773072,
+      "name": "The Bloodthirster",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/773072.png"
+    },
+    {
+      "id": 773073,
+      "name": "Stack of Sunfire Capes",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/773073.png"
+    },
+    {
+      "id": 773074,
+      "name": "Ravenous Hydra",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/773074.png"
+    },
+    {
+      "id": 773075,
+      "name": "Thornmail",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/773075.png"
+    },
+    {
+      "id": 773077,
+      "name": "Tiamat",
+      "goldTotal": 1900,
+      "purchasable": true,
+      "icon": "icons/items/773077.png"
+    },
+    {
+      "id": 773078,
+      "name": "Trinity Force",
+      "goldTotal": 3628,
+      "purchasable": true,
+      "icon": "icons/items/773078.png"
+    },
+    {
+      "id": 773082,
+      "name": "Warden's Mail",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/773082.png"
+    },
+    {
+      "id": 773083,
+      "name": "Warmog's Armor",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/773083.png"
+    },
+    {
+      "id": 773084,
+      "name": "Innervating Locket",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/773084.png"
+    },
+    {
+      "id": 773085,
+      "name": "Runaan's Hurricane",
+      "goldTotal": 2400,
+      "purchasable": true,
+      "icon": "icons/items/773085.png"
+    },
+    {
+      "id": 773086,
+      "name": "Zeal",
+      "goldTotal": 1175,
+      "purchasable": true,
+      "icon": "icons/items/773086.png"
+    },
+    {
+      "id": 773087,
+      "name": "Statikk Shiv",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/773087.png"
+    },
+    {
+      "id": 773089,
+      "name": "Rabadon's Deathcap",
+      "goldTotal": 3300,
+      "purchasable": true,
+      "icon": "icons/items/773089.png"
+    },
+    {
+      "id": 773091,
+      "name": "Wit's End",
+      "goldTotal": 2150,
+      "purchasable": true,
+      "icon": "icons/items/773091.png"
+    },
+    {
+      "id": 773092,
+      "name": "Shard of True Ice",
+      "goldTotal": 1600,
+      "purchasable": true,
+      "icon": "icons/items/773092.png"
+    },
+    {
+      "id": 773093,
+      "name": "Avarice Blade",
+      "goldTotal": 800,
+      "purchasable": true,
+      "icon": "icons/items/773093.png"
+    },
+    {
+      "id": 773096,
+      "name": "Philosopher's Stone",
+      "goldTotal": 700,
+      "purchasable": true,
+      "icon": "icons/items/773096.png"
+    },
+    {
+      "id": 773098,
+      "name": "Lucky Pick",
+      "goldTotal": 765,
+      "purchasable": true,
+      "icon": "icons/items/773098.png"
+    },
+    {
+      "id": 773100,
+      "name": "Lich Bane",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/773100.png"
+    },
+    {
+      "id": 773101,
+      "name": "Stinger",
+      "goldTotal": 1250,
+      "purchasable": true,
+      "icon": "icons/items/773101.png"
+    },
+    {
+      "id": 773102,
+      "name": "Banshee's Veil",
+      "goldTotal": 2750,
+      "purchasable": true,
+      "icon": "icons/items/773102.png"
+    },
+    {
+      "id": 773105,
+      "name": "Aegis of the Legion",
+      "goldTotal": 2150,
+      "purchasable": true,
+      "icon": "icons/items/773105.png"
+    },
+    {
+      "id": 773106,
+      "name": "Madred's Razors",
+      "goldTotal": 700,
+      "purchasable": true,
+      "icon": "icons/items/773106.png"
+    },
+    {
+      "id": 773107,
+      "name": "Runic Bulwark",
+      "goldTotal": 2950,
+      "purchasable": true,
+      "icon": "icons/items/773107.png"
+    },
+    {
+      "id": 773108,
+      "name": "Fiendish Codex",
+      "goldTotal": 820,
+      "purchasable": true,
+      "icon": "icons/items/773108.png"
+    },
+    {
+      "id": 773109,
+      "name": "Madred's Bloodrazor",
+      "goldTotal": 3800,
+      "purchasable": true,
+      "icon": "icons/items/773109.png"
+    },
+    {
+      "id": 773110,
+      "name": "Frozen Heart",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/773110.png"
+    },
+    {
+      "id": 773111,
+      "name": "Mercury's Treads",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/773111.png"
+    },
+    {
+      "id": 773114,
+      "name": "Malady",
+      "goldTotal": 2035,
+      "purchasable": true,
+      "icon": "icons/items/773114.png"
+    },
+    {
+      "id": 773115,
+      "name": "Nashor's Tooth",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/773115.png"
+    },
+    {
+      "id": 773116,
+      "name": "Rylai's Crystal Scepter",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/773116.png"
+    },
+    {
+      "id": 773117,
+      "name": "Boots of Mobility",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/773117.png"
+    },
+    {
+      "id": 773123,
+      "name": "Executioner's Calling",
+      "goldTotal": 1900,
+      "purchasable": true,
+      "icon": "icons/items/773123.png"
+    },
+    {
+      "id": 773124,
+      "name": "Guinsoo's Rageblade",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/773124.png"
+    },
+    {
+      "id": 773128,
+      "name": "Deathfire Grasp",
+      "goldTotal": 3100,
+      "purchasable": true,
+      "icon": "icons/items/773128.png"
+    },
+    {
+      "id": 773131,
+      "name": "Sword of the Divine",
+      "goldTotal": 2150,
+      "purchasable": true,
+      "icon": "icons/items/773131.png"
+    },
+    {
+      "id": 773132,
+      "name": "Heart of Gold",
+      "goldTotal": 825,
+      "purchasable": true,
+      "icon": "icons/items/773132.png"
+    },
+    {
+      "id": 773134,
+      "name": "The Brutalizer",
+      "goldTotal": 1337,
+      "purchasable": true,
+      "icon": "icons/items/773134.png"
+    },
+    {
+      "id": 773135,
+      "name": "Void Staff",
+      "goldTotal": 2295,
+      "purchasable": true,
+      "icon": "icons/items/773135.png"
+    },
+    {
+      "id": 773136,
+      "name": "Haunting Guise",
+      "goldTotal": 1485,
+      "purchasable": true,
+      "icon": "icons/items/773136.png"
+    },
+    {
+      "id": 773138,
+      "name": "Leviathan",
+      "goldTotal": 1275,
+      "purchasable": true,
+      "icon": "icons/items/773138.png"
+    },
+    {
+      "id": 773139,
+      "name": "Mercurial Scimitar",
+      "goldTotal": 3700,
+      "purchasable": true,
+      "icon": "icons/items/773139.png"
+    },
+    {
+      "id": 773140,
+      "name": "Quicksilver Sash",
+      "goldTotal": 1550,
+      "purchasable": true,
+      "icon": "icons/items/773140.png"
+    },
+    {
+      "id": 773141,
+      "name": "Sword of the Occult",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/773141.png"
+    },
+    {
+      "id": 773142,
+      "name": "Youmuu's Ghostblade",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/773142.png"
+    },
+    {
+      "id": 773143,
+      "name": "Randuin's Omen",
+      "goldTotal": 3125,
+      "purchasable": true,
+      "icon": "icons/items/773143.png"
+    },
+    {
+      "id": 773144,
+      "name": "Bilgewater Cutlass",
+      "goldTotal": 1400,
+      "purchasable": true,
+      "icon": "icons/items/773144.png"
+    },
+    {
+      "id": 773145,
+      "name": "Hextech Revolver",
+      "goldTotal": 1200,
+      "purchasable": true,
+      "icon": "icons/items/773145.png"
+    },
+    {
+      "id": 773146,
+      "name": "Hextech Gunblade",
+      "goldTotal": 3400,
+      "purchasable": true,
+      "icon": "icons/items/773146.png"
+    },
+    {
+      "id": 773151,
+      "name": "Liandry's Torment",
+      "goldTotal": 2900,
+      "purchasable": true,
+      "icon": "icons/items/773151.png"
+    },
+    {
+      "id": 773152,
+      "name": "Will of the Ancients",
+      "goldTotal": 2550,
+      "purchasable": true,
+      "icon": "icons/items/773152.png"
+    },
+    {
+      "id": 773153,
+      "name": "Blade of The Ruined King",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/773153.png"
+    },
+    {
+      "id": 773154,
+      "name": "Wriggle's Lantern",
+      "goldTotal": 2000,
+      "purchasable": true,
+      "icon": "icons/items/773154.png"
+    },
+    {
+      "id": 773155,
+      "name": "Hexdrinker",
+      "goldTotal": 1350,
+      "purchasable": true,
+      "icon": "icons/items/773155.png"
+    },
+    {
+      "id": 773156,
+      "name": "Maw of Malmortius",
+      "goldTotal": 3200,
+      "purchasable": true,
+      "icon": "icons/items/773156.png"
+    },
+    {
+      "id": 773157,
+      "name": "Zhonya's Hourglass",
+      "goldTotal": 3260,
+      "purchasable": true,
+      "icon": "icons/items/773157.png"
+    },
+    {
+      "id": 773158,
+      "name": "Ionian Boots of Lucidity",
+      "goldTotal": 1000,
+      "purchasable": true,
+      "icon": "icons/items/773158.png"
+    },
+    {
+      "id": 773160,
+      "name": "Feral Flare",
+      "goldTotal": 2000,
+      "purchasable": false,
+      "icon": "icons/items/773160.png"
+    },
+    {
+      "id": 773161,
+      "name": "Moonflair Spellblade",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/773161.png"
+    },
+    {
+      "id": 773162,
+      "name": "Cloak and Dagger",
+      "goldTotal": 1330,
+      "purchasable": true,
+      "icon": "icons/items/773162.png"
+    },
+    {
+      "id": 773165,
+      "name": "Morellonomicon",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/773165.png"
+    },
+    {
+      "id": 773172,
+      "name": "Zephyr",
+      "goldTotal": 2850,
+      "purchasable": true,
+      "icon": "icons/items/773172.png"
+    },
+    {
+      "id": 773173,
+      "name": "Eleisa's Miracle",
+      "goldTotal": 1100,
+      "purchasable": true,
+      "icon": "icons/items/773173.png"
+    },
+    {
+      "id": 773174,
+      "name": "Shushei's Mana Jug",
+      "goldTotal": 2600,
+      "purchasable": true,
+      "icon": "icons/items/773174.png"
+    },
+    {
+      "id": 773178,
+      "name": "Ionic Spark",
+      "goldTotal": 1950,
+      "purchasable": true,
+      "icon": "icons/items/773178.png"
+    },
+    {
+      "id": 773190,
+      "name": "Locket of the Iron Solari",
+      "goldTotal": 2225,
+      "purchasable": true,
+      "icon": "icons/items/773190.png"
+    },
+    {
+      "id": 773191,
+      "name": "Seeker's Armguard",
+      "goldTotal": 1160,
+      "purchasable": true,
+      "icon": "icons/items/773191.png"
+    },
+    {
+      "id": 773206,
+      "name": "Spirit of the Spectral Wraith",
+      "goldTotal": 2000,
+      "purchasable": true,
+      "icon": "icons/items/773206.png"
+    },
+    {
+      "id": 773207,
+      "name": "Spirit of the Ancient Golem",
+      "goldTotal": 2000,
+      "purchasable": true,
+      "icon": "icons/items/773207.png"
+    },
+    {
+      "id": 773209,
+      "name": "Spirit of the Elder Lizard",
+      "goldTotal": 2000,
+      "purchasable": true,
+      "icon": "icons/items/773209.png"
+    },
+    {
+      "id": 773211,
+      "name": "Spectre's Cowl",
+      "goldTotal": 1400,
+      "purchasable": true,
+      "icon": "icons/items/773211.png"
+    },
+    {
+      "id": 773222,
+      "name": "Mikael's Crucible",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/773222.png"
+    },
+    {
+      "id": 773340,
+      "name": "Yellow Trinket",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/773340.png"
+    },
+    {
+      "id": 773348,
+      "name": "Red Trinket",
+      "goldTotal": 0,
+      "purchasable": true,
+      "icon": "icons/items/773348.png"
+    },
+    {
+      "id": 773504,
+      "name": "Ardent Censer",
+      "goldTotal": 2200,
+      "purchasable": true,
+      "icon": "icons/items/773504.png"
+    },
+    {
+      "id": 773512,
+      "name": "Zz'Rot Portal",
+      "goldTotal": 2700,
+      "purchasable": true,
+      "icon": "icons/items/773512.png"
+    },
+    {
+      "id": 773513,
+      "name": "Prototype Hex Core",
+      "goldTotal": 750,
+      "purchasable": true,
+      "icon": "icons/items/773513.png"
+    },
+    {
+      "id": 773514,
+      "name": "Hex Core mk-1",
+      "goldTotal": 1500,
+      "purchasable": true,
+      "icon": "icons/items/773514.png"
+    },
+    {
+      "id": 773515,
+      "name": "Hex Core mk-2",
+      "goldTotal": 2250,
+      "purchasable": true,
+      "icon": "icons/items/773515.png"
+    },
+    {
+      "id": 773516,
+      "name": "Perfect Hex Core",
+      "goldTotal": 3000,
+      "purchasable": true,
+      "icon": "icons/items/773516.png"
+    },
+    {
+      "id": 773517,
+      "name": "Eggnog",
+      "goldTotal": 35,
+      "purchasable": false,
+      "icon": "icons/items/773517.png"
+    },
+    {
+      "id": 773518,
+      "name": "Bag of Tea",
+      "goldTotal": 35,
+      "purchasable": false,
+      "icon": "icons/items/773518.png"
+    },
+    {
+      "id": 773519,
+      "name": "Candy Corn",
+      "goldTotal": 35,
+      "purchasable": false,
+      "icon": "icons/items/773519.png"
+    },
+    {
+      "id": 773521,
+      "name": "Health Potion",
+      "goldTotal": 35,
+      "purchasable": true,
+      "icon": "icons/items/773521.png"
+    },
+    {
+      "id": 994403,
+      "name": "Golden Spatula",
+      "goldTotal": 2500,
+      "purchasable": true,
+      "icon": "icons/items/994403.png"
+    }
+  ]
+}

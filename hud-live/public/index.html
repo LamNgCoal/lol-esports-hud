@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HUD LMHT Live · Data + OCR</title>
+  <link rel="stylesheet" href="/hud.css">
+</head>
+<body>
+  <div id="stage" aria-label="Broadcast HUD 1920×1080">
+    <!-- GÓC TRÁI TRÊN: Powerplay (chỉ hiện khi Baron/Elder còn hiệu lực) -->
+    <aside id="topleft">
+      <div id="powerplay"></div>
+    </aside>
+
+    <!-- THANH TỶ SỐ CHÍNH -->
+    <header id="scorebar">
+      <div class="sb-row1">
+        <div class="team t0" id="team-blue">
+          <div class="logo"><img id="logo-blue" src="/game-data/team-logos/geng.png" alt=""></div>
+          <div class="ident"><b class="tag" id="tag-blue">GEN</b><small class="seed" id="seed-blue"></small></div>
+          <div class="pips" id="pips-blue"></div>
+          <div class="stat towers" title="Trụ đã phá"><img class="ic" src="/obj-icons/tower.png" alt=""><span id="towers-blue">0</span></div>
+          <div class="stat gold" title="Tổng vàng"><svg class="ic-gold" viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="6" ry="3.5"/><ellipse cx="8" cy="7" rx="6" ry="3.5" fill-opacity=".65"/></svg><span id="gold-blue">0</span><em class="diff" id="gold-diff-blue"></em></div>
+          <div class="kills" id="kills-blue">0</div>
+        </div>
+
+        <!-- Ô GIỮA: CHÈN LOGO GIẢI ĐẤU -->
+        <div class="mid" title="Ô chèn logo giải đấu">
+          <img class="tourney-logo" id="tourney-logo" src="" alt="" hidden>
+        </div>
+
+        <div class="team t1" id="team-red">
+          <div class="kills" id="kills-red">0</div>
+          <div class="stat gold" title="Tổng vàng"><span id="gold-red">0</span><svg class="ic-gold" viewBox="0 0 16 16"><ellipse cx="8" cy="10" rx="6" ry="3.5"/><ellipse cx="8" cy="7" rx="6" ry="3.5" fill-opacity=".65"/></svg><em class="diff" id="gold-diff-red"></em></div>
+          <div class="stat towers" title="Trụ đã phá"><span id="towers-red">0</span><img class="ic" src="/obj-icons/tower.png" alt=""></div>
+          <div class="pips" id="pips-red"></div>
+          <div class="ident"><b class="tag" id="tag-red">HLE</b><small class="seed" id="seed-red"></small></div>
+          <div class="logo"><img id="logo-red" src="/game-data/team-logos/hanwha-life-esports.png" alt=""></div>
+        </div>
+      </div>
+
+      <div class="sb-row2">
+        <div class="lq s0" id="lq-blue" aria-label="Nhiệm vụ đường đội xanh"></div>
+        <div class="obj o0">
+          <div class="soul-badge" id="soul-blue" hidden></div>
+          <span class="drakes" id="drakes-blue"></span>
+          <span class="grubs"><img class="ic" src="/obj-icons/prm/grub.png" alt=""><b id="grubs-blue">0</b></span>
+        </div>
+        <div class="time" id="game-clock">00:00</div>
+        <div class="obj o1">
+          <span class="grubs"><b id="grubs-red">0</b><img class="ic" src="/obj-icons/prm/grub.png" alt=""></span>
+          <span class="drakes" id="drakes-red"></span>
+          <div class="soul-badge" id="soul-red" hidden></div>
+        </div>
+        <div class="lq s1" id="lq-red" aria-label="Nhiệm vụ đường đội đỏ"></div>
+      </div>
+    </header>
+
+    <!-- BẢNG ĐỒ 5v5 ĐÁY (dùng icon trực tiếp từ folders dự án cũ) -->
+    <section id="bottom" aria-label="Bảng thông số 10 người chơi">
+      <div class="roster t0" id="roster-blue"></div>
+      <div class="lanediff" id="lanediff"></div>
+      <div class="roster t1" id="roster-red"></div>
+    </section>
+
+    <!-- Chỉ hiện khi mở kèm ?debug=1 -->
+    <div id="debug-pill" hidden></div>
+    <aside id="minimap" class="minimap" aria-label="Bản đồ"><img id="minimap-img" alt=""></aside>
+</div>
+<script src="/hud.js"></script>
+</body>
+</html>

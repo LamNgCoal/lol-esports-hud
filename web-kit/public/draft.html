@@ -1,0 +1,15 @@
+﻿<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUD LMHT · Ban/Pick 1920×1080</title>
+<link rel="stylesheet" href="/overlay.css"></head>
+<body class="draft-only">
+<div id="stage" aria-label="Draft board 1920×1080">
+  <header class="topbar" id="topbar"><div class="side blue"><span class="tag" id="tag-blue">BLUE</span><span class="tname" id="name-blue"></span></div><div class="mid"><div class="score" id="series-score">0 : 0</div><div class="clock" id="clock">--:--</div></div><div class="side red"><span class="tag" id="tag-red">RED</span><span class="tname" id="name-red"></span></div></header>
+  <section class="draft on" id="draft">
+    <div class="dhead"><span class="dphase" id="dphase">CHỜ DRAFT</span><span class="drule" id="drule">STANDARD</span><span class="dtimer" id="dtimer">0</span></div>
+    <div class="teams"><div class="team blue"><div class="bans" id="bans-blue"></div><div class="picks" id="picks-blue"></div></div><div class="vs">VS</div><div class="team red"><div class="bans" id="bans-red"></div><div class="picks" id="picks-red"></div></div></div>
+    <div class="series" id="series"></div><div class="statusline" id="statusline"></div>
+  </section>
+  <section class="players" id="players"></section><div class="legend" id="legend"></div>
+</div>
+<script src="/overlay.js"></script></body></html>

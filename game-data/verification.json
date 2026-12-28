@@ -1,0 +1,163 @@
+{
+  "verifiedAt": "2026-12-15T18:08:30Z",
+  "patch": "16.24.1",
+  "checks": {
+    "champions": {
+      "count": 173,
+      "manifestCount": 173,
+      "uniqueIds": 173,
+      "uniqueKeys": 173,
+      "missingFields": [],
+      "iconDims": {
+        "128x128": 173
+      },
+      "orphanIcons": [],
+      "missingIconFiles": 0
+    },
+    "spells": {
+      "count": 34,
+      "manifestCount": 34,
+      "uniqueIds": 34,
+      "classicCount": 9,
+      "classicNames": [
+        "Barrier",
+        "Cleanse",
+        "Exhaust",
+        "Flash",
+        "Ghost",
+        "Heal",
+        "Ignite",
+        "Smite",
+        "Teleport"
+      ],
+      "missingFields": [],
+      "iconDims": {
+        "64x64": 34
+      },
+      "orphanIcons": []
+    },
+    "items": {
+      "count": 859,
+      "manifestCount": 859,
+      "uniqueIds": 859,
+      "purchasableCount": 689,
+      "nonPurchasableCount": 170,
+      "withGoldTotal": 859,
+      "missingFields": [],
+      "sample": [
+        {
+          "id": 1001,
+          "name": "Boots",
+          "goldTotal": 300,
+          "purchasable": true,
+          "icon": "icons/items/1001.png"
+        },
+        {
+          "id": 3006,
+          "name": "Berserker's Greaves",
+          "goldTotal": 1100,
+          "purchasable": true,
+          "icon": "icons/items/3006.png"
+        },
+        {
+          "id": 3031,
+          "name": "Infinity Edge",
+          "goldTotal": 3500,
+          "purchasable": true,
+          "icon": "icons/items/3031.png"
+        },
+        {
+          "id": 3153,
+          "name": "Blade of The Ruined King",
+          "goldTotal": 3200,
+          "purchasable": true,
+          "icon": "icons/items/3153.png"
+        },
+        {
+          "id": 6672,
+          "name": "Kraken Slayer",
+          "goldTotal": 3000,
+          "purchasable": true,
+          "icon": "icons/items/6672.png"
+        }
+      ],
+      "iconDims": {
+        "64x64": 856,
+        "512x512": 1,
+        "128x128": 2
+      },
+      "orphanIcons": []
+    },
+    "teams": {
+      "count": 10,
+      "manifestCount": 10,
+      "allInCurrentLckSplit": true,
+      "codes": [
+        "BFX",
+        "BRO",
+        "DK",
+        "DNS",
+        "GEN",
+        "HLE",
+        "KRX",
+        "KT",
+        "NS",
+        "T1"
+      ],
+      "names": [
+        "BNK FEARX",
+        "DN SOOPers",
+        "Dplus KIA",
+        "Gen.G Esports",
+        "HANJIN BRION",
+        "Hanwha Life Esports",
+        "KIWOOM DRX",
+        "NONGSHIM RED FORCE",
+        "T1",
+        "kt Rolster"
+      ],
+      "withAlt": [
+        "drx",
+        "dwg-kia",
+        "hanwha-life-esports",
+        "kt-rolster",
+        "nongshim-redforce"
+      ],
+      "sourceUrlsPresent": true,
+      "iconDims": {
+        "1426x1426": 1,
+        "1000x1000": 8,
+        "600x600": 2,
+        "500x500": 1,
+        "389x389": 2,
+        "539x539": 1
+      },
+      "orphanLogos": []
+    },
+    "video": {
+      "file": "sample-video/lck-2026-grand-finals-gen-vs-hle-18s.mp4",
+      "exists": true,
+      "bytes": 12029746,
+      "sha256": "a0fcd703285fca0e5159b8d02916affe522cd8da984c0490ce9a9dd39203c3f6",
+      "previewExists": true,
+      "previewBytes": 612812,
+      "sourceMdExists": true,
+      "technical": "ffmpeg: 18.02 s, 1920x1080, 59.94 fps, h264 High 5201 kb/s, AAC LC 44.1 kHz stereo 130 kb/s"
+    }
+  },
+  "sizesBytes": {
+    "champions.json": 31656,
+    "spells.json": 11730,
+    "items.json": 133029,
+    "teams.json": 20886,
+    "manifest.json": 1421,
+    "icons/champions": 4866217,
+    "icons/spells": 200318,
+    "icons/items": 5722926,
+    "team-logos": 1196265,
+    "sample-video": 12647298,
+    "total": 24831746
+  },
+  "failures": [],
+  "pass": true
+}

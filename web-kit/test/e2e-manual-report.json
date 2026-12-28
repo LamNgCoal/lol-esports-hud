@@ -1,0 +1,60 @@
+{
+  "passed": 16,
+  "results": [
+    {
+      "name": "manual: start -> overlay INTRO",
+      "detail": "Game 1 · sắp bắt đầu ban"
+    },
+    {
+      "name": "manual: next -> BAN PHASE 1"
+    },
+    {
+      "name": "manual: lock/ban via UI -> Ahri ban on overlay, turn red",
+      "detail": "ban_blue_1=Ahri"
+    },
+    {
+      "name": "manual: hover red Lux visible in control, hidden on overlay"
+    },
+    {
+      "name": "manual: lock hovered champion (no typing) -> Lux on red ban slot"
+    },
+    {
+      "name": "manual: undo -> red ban cleared, red turn again"
+    },
+    {
+      "name": "manual: pass ban -> red ban slot pass, turn blue B2"
+    },
+    {
+      "name": "manual: BAN_1 complete -> PICK_1, bans on overlay",
+      "detail": "blue=Ahri,Vex,Hwei red=Akali,Lux"
+    },
+    {
+      "name": "manual: PICK_1 complete -> BAN_2, picks on overlay"
+    },
+    {
+      "name": "manual: BAN_2 complete -> PICK_2"
+    },
+    {
+      "name": "manual: PICK_2 complete -> FINAL with 10 picks on overlay"
+    },
+    {
+      "name": "manual: swap at FINAL -> overlay blue order Ornn, Syndra, Sejuani",
+      "detail": "Ornn,Syndra,Sejuani,Kai'Sa,Renata Glasc"
+    },
+    {
+      "name": "manual: role MID set on blue display slot 2 (Sejuani)"
+    },
+    {
+      "name": "manual: FINAL -> LOADING -> LIVE -> undo -> LOADING",
+      "detail": "states checked"
+    },
+    {
+      "name": "manual: stop -> overlay returns to CHỜ DRAFT"
+    },
+    {
+      "name": "no page/console errors"
+    }
+  ],
+  "errors": [],
+  "at": "2026-12-24T14:18:10.535Z"
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUD LMHT · Control room (web)</title>
+<link rel="stylesheet" href="/control.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>HUD LMHT</strong><span>Web kit · control room</span></div>
+  <div class="links">
+    <a href="/overlay" target="_blank">Overlay 1920×1080</a>
+    <a href="/draft" target="_blank">Draft</a>
+    <a href="/hud" target="_blank">HUD</a>
+    <a href="/video" target="_blank">Đọc video HUD</a>
+    <a href="/output/hud.json" target="_blank">hud.json</a>
+    <a href="/api/fields?format=xml" target="_blank">XML</a>
+    <a href="/api/fields?format=csv" target="_blank">CSV</a>
+    <a href="http://127.0.0.1:7880/" target="_blank" title="HUD Live (hud-live)">HUD Live</a>
+    <a href="http://127.0.0.1:7880/control" target="_blank" title="Control room của HUD Live">HUD Live · Control</a>
+  </div>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>Trận đấu</h2>
+    <div class="row2">
+      <label>Tag xanh <input id="blueTag"></label>
+      <label>Tag đỏ <input id="redTag"></label>
+      <label>Tên xanh <input id="blueName"></label>
+      <label>Tên đỏ <input id="redName"></label>
+      <label>Thắng xanh <input id="blueWins" type="number" min="0" max="99"></label>
+      <label>Thắng đỏ <input id="redWins" type="number" min="0" max="99"></label>
+      <label>Best of <select id="bestOf"><option>1</option><option>3</option><option>5</option></select></label>
+      <label>Luật <select id="rule"><option value="standard">Standard</option><option value="fearless">Fearless</option></select></label>
+    </div>
+    <div class="row">
+      <button id="saveConfig" class="primary">Lưu cấu hình</button>
+      <button id="swapSides">Đổi bên xanh/đỏ</button>
+      <span class="hint" id="cfgMsg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Nguồn dữ liệu</h2>
+    <ul class="sources">
+      <li>LCU draft: <b id="src-lcu">?</b></li>
+      <li>Live Client API: <b id="src-live">?</b> <span class="hint" id="src-live-extra"></span></li>
+      <li>Demo fixture: <b id="src-demo">?</b> <button id="toggleDemo" class="small">Bật/tắt demo</button></li>
+      <li>Replay draft: <b id="src-replay">?</b></li>
+      <li>Draft thủ công: <b id="src-manual">?</b></li>
+      <li>HUD bars (video): <b id="src-bars">?</b></li>
+    </ul>
+    <div class="row">
+      <label class="inline">Recording <select id="replayName"><option value="tournament-draft">tournament-draft</option></select></label>
+      <button id="replayStart">▶ Replay draft (test)</button>
+      <button id="replayPause">Pause/Resume</button>
+      <button id="replayNext">Bước tiếp</button>
+      <button id="replayStop">Dừng replay</button>
+    </div>
+    <div class="hint" id="replayMsg"></div>
+  </section>
+
+  <section class="card wide" id="manualCard">
+    <h2>Draft thủ công (không cần LCU) <span class="hint">state machine port từ lol-broadcast-jp (MIT)</span></h2>
+    <div class="row">
+      <label class="inline">Mode <select id="mdMode"><option value="tournament">Tournament</option><option value="custom">Custom</option><option value="normal">Normal (ẩn hover đối thủ)</option></select></label>
+      <button id="mdStart" class="primary">Bắt đầu draft thủ công</button>
+      <button id="mdNext">Tiếp (INTRO → ban / FINAL → load / load → live)</button>
+      <button id="mdUndo">Hoàn tác</button>
+      <button id="mdSkip">Bỏ qua lượt</button>
+      <button id="mdStop">Dừng thủ công</button>
+    </div>
+    <div class="manual-grid">
+      <div>
+        <div id="mdStatus" class="hint">Chưa bật draft thủ công.</div>
+        <div class="row">
+          <label class="grow">Tướng (gõ tên hoặc chọn) <input id="mdChamp" list="champList" placeholder="vd: Ahri, Kai'Sa, Renata Glasc" autocomplete="off"></label>
+          <button id="mdHover">Hover</button>
+          <button id="mdLock" class="primary">Chốt / Ban</button>
+          <button id="mdPass">Pass ban</button>
+        </div>
+        <div class="row">
+          <label class="inline">Bên <select id="mdSide"><option value="blue">Blue</option><option value="red">Red</option></select></label>
+          <label class="inline">Swap a <input id="mdSwapA" type="number" min="0" max="4" value="0"></label>
+          <label class="inline">b <input id="mdSwapB" type="number" min="0" max="4" value="1"></label>
+          <button id="mdSwap">Đổi ô pick</button>
+          <label class="inline">Slot <input id="mdRoleSlot" type="number" min="0" max="4" value="0"></label>
+          <label class="inline">Role <select id="mdRole"><option value="">—</option><option value="TOP">TOP</option><option value="JUNGLE">JUNGLE</option><option value="MID">MID</option><option value="BOT">BOT</option><option value="SUPPORT">SUPPORT</option></select></label>
+          <button id="mdSetRole">Gán role</button>
+        </div>
+        <div class="hint" id="mdMsg"></div>
+        <div class="hint">Gõ tên tướng rồi bấm Hover để thử, hoặc Chốt/Ban. Ở FINAL mới đổi ô (swap) và gán role.</div>
+      </div>
+      <div>
+        <div id="mdTurn" class="md-turn">—</div>
+        <div id="mdTimeline" class="md-timeline"></div>
+      </div>
+    </div>
+    <datalist id="champList"></datalist>
+  </section>
+
+  <section class="card wide">
+    <h2>Draft hiện tại</h2>
+    <div class="draftrow">
+      <div class="team blue"><h3 id="dt-blue">BLUE</h3><div id="picks-blue" class="picks"></div><div id="bans-blue" class="bans"></div></div>
+      <div class="mid"><div id="d-phase" class="phase">IDLE</div><div id="d-timer" class="timer">0</div></div>
+      <div class="team red"><h3 id="dt-red">RED</h3><div id="picks-red" class="picks"></div><div id="bans-red" class="bans"></div></div>
+    </div>
+    <div class="hint" id="d-action"></div>
+    <div class="fearless">
+      <h3>Fearless · tướng đã dùng</h3>
+      <div class="row"><label>Xanh <input id="ser-blue-add" placeholder="Tên tướng"><button id="ser-blue-btn" class="small">Thêm</button></label>
+      <div id="ser-blue" class="chips"></div></div>
+      <div class="row"><label>Đỏ <input id="ser-red-add" placeholder="Tên tướng"><button id="ser-red-btn" class="small">Thêm</button></label>
+      <div id="ser-red" class="chips"></div></div>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>10 người chơi & fields</h2>
+    <table id="players"><thead><tr><th>#</th><th>Side</th><th>Tên</th><th>Tướng</th><th>Spell</th><th>HP/Mana</th><th>KDA</th><th>CS</th><th>Items</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section class="card wide">
+    <h2>Fields vMix/OBS (JSON · XML · CSV)</h2>
+    <pre id="fieldsJson" class="fields"></pre>
+  </section>
+</main>
+<script src="/control.js"></script>
+</body>
+</html>

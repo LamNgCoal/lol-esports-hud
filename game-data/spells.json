@@ -1,0 +1,544 @@
+{
+  "patch": "16.24.1",
+  "source": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/summoner.json",
+  "count": 34,
+  "classicCount": 9,
+  "note": "List contains every entry in Data Dragon summoner.json (classic + Arena/Jade/URF variants + placeholders). Classic (Summoner's Rift) entries are sorted first and flagged isClassic=true; prefer those for a classic HUD.",
+  "iconsBase": "icons/spells/",
+  "spells": [
+    {
+      "id": "SummonerBarrier",
+      "key": "21",
+      "numericId": 21,
+      "name": "Barrier",
+      "icon": "icons/spells/SummonerBarrier.png",
+      "isClassic": true,
+      "modes": [
+        "ARAM",
+        "TUTORIAL",
+        "KIWI",
+        "ULTBOOK",
+        "FIRSTBLOOD",
+        "SWIFTPLAY",
+        "CLASSIC",
+        "PRACTICETOOL",
+        "RUBY",
+        "RUBY_TRIAL_1",
+        "BRAWL",
+        "URF",
+        "KIWI_JADE",
+        "RUBY_TRIAL_3",
+        "ONEFORALL",
+        "ASSASSINATE",
+        "ARSR",
+        "NEXUSBLITZ",
+        "DOOMBOTSTEEMO",
+        "RUBY_TRIAL_2"
+      ]
+    },
+    {
+      "id": "SummonerBoost",
+      "key": "1",
+      "numericId": 1,
+      "name": "Cleanse",
+      "icon": "icons/spells/SummonerBoost.png",
+      "isClassic": true,
+      "modes": [
+        "ARAM",
+        "TUTORIAL",
+        "KIWI",
+        "ULTBOOK",
+        "FIRSTBLOOD",
+        "SWIFTPLAY",
+        "CLASSIC",
+        "PRACTICETOOL",
+        "RUBY",
+        "RUBY_TRIAL_1",
+        "BRAWL",
+        "URF",
+        "KIWI_JADE",
+        "RUBY_TRIAL_3",
+        "ONEFORALL",
+        "ARSR",
+        "NEXUSBLITZ",
+        "DOOMBOTSTEEMO",
+        "RUBY_TRIAL_2"
+      ]
+    },
+    {
+      "id": "SummonerExhaust",
+      "key": "3",
+      "numericId": 3,
+      "name": "Exhaust",
+      "icon": "icons/spells/SummonerExhaust.png",
+      "isClassic": true,
+      "modes": [
+        "URF",
+        "PRACTICETOOL",
+        "CLASSIC",
+        "ULTBOOK",
+        "DOOMBOTSTEEMO",
+        "ARAM",
+        "RUBY_TRIAL_3",
+        "NEXUSBLITZ",
+        "SWIFTPLAY",
+        "ONEFORALL",
+        "TUTORIAL",
+        "RUBY",
+        "WIPMODEWIP",
+        "RUBY_TRIAL_2",
+        "WIPMODEWIP3",
+        "RUBY_TRIAL_1",
+        "ARSR"
+      ]
+    },
+    {
+      "id": "SummonerFlash",
+      "key": "4",
+      "numericId": 4,
+      "name": "Flash",
+      "icon": "icons/spells/SummonerFlash.png",
+      "isClassic": true,
+      "modes": [
+        "ARAM",
+        "TUTORIAL",
+        "KIWI",
+        "ULTBOOK",
+        "FIRSTBLOOD",
+        "SWIFTPLAY",
+        "CLASSIC",
+        "PRACTICETOOL",
+        "RUBY",
+        "RUBY_TRIAL_1",
+        "BRAWL",
+        "WIPMODEWIP4",
+        "URF",
+        "SNOWURF",
+        "KIWI_JADE",
+        "RUBY_TRIAL_3",
+        "ONEFORALL",
+        "ARSR",
+        "NEXUSBLITZ",
+        "DOOMBOTSTEEMO",
+        "RUBY_TRIAL_2"
+      ]
+    },
+    {
+      "id": "SummonerHaste",
+      "key": "6",
+      "numericId": 6,
+      "name": "Ghost",
+      "icon": "icons/spells/SummonerHaste.png",
+      "isClassic": true,
+      "modes": [
+        "ARAM",
+        "TUTORIAL_MODULE_1",
+        "TUTORIAL",
+        "KIWI",
+        "ULTBOOK",
+        "FIRSTBLOOD",
+        "SWIFTPLAY",
+        "CLASSIC",
+        "PRACTICETOOL",
+        "RUBY",
+        "RUBY_TRIAL_1",
+        "BRAWL",
+        "URF",
+        "KIWI_JADE",
+        "RUBY_TRIAL_3",
+        "TUTORIAL_MODULE_2",
+        "ONEFORALL",
+        "ASSASSINATE",
+        "ARSR",
+        "NEXUSBLITZ",
+        "DOOMBOTSTEEMO",
+        "RUBY_TRIAL_2"
+      ]
+    },
+    {
+      "id": "SummonerHeal",
+      "key": "7",
+      "numericId": 7,
+      "name": "Heal",
+      "icon": "icons/spells/SummonerHeal.png",
+      "isClassic": true,
+      "modes": [
+        "ARAM",
+        "TUTORIAL_MODULE_1",
+        "TUTORIAL",
+        "KIWI",
+        "ULTBOOK",
+        "SWIFTPLAY",
+        "CLASSIC",
+        "PRACTICETOOL",
+        "RUBY",
+        "RUBY_TRIAL_1",
+        "BRAWL",
+        "URF",
+        "KIWI_JADE",
+        "RUBY_TRIAL_3",
+        "TUTORIAL_MODULE_2",
+        "ONEFORALL",
+        "ASSASSINATE",
+        "ARSR",
+        "NEXUSBLITZ",
+        "DOOMBOTSTEEMO",
+        "RUBY_TRIAL_2"
+      ]
+    },
+    {
+      "id": "SummonerDot",
+      "key": "14",
+      "numericId": 14,
+      "name": "Ignite",
+      "icon": "icons/spells/SummonerDot.png",
+      "isClassic": true,
+      "modes": [
+        "ARAM",
+        "TUTORIAL",
+        "KIWI",
+        "ULTBOOK",
+        "FIRSTBLOOD",
+        "SWIFTPLAY",
+        "CLASSIC",
+        "PRACTICETOOL",
+        "RUBY",
+        "RUBY_TRIAL_1",
+        "BRAWL",
+        "URF",
+        "KIWI_JADE",
+        "RUBY_TRIAL_3",
+        "ONEFORALL",
+        "ASSASSINATE",
+        "ARSR",
+        "NEXUSBLITZ",
+        "DOOMBOTSTEEMO",
+        "RUBY_TRIAL_2"
+      ]
+    },
+    {
+      "id": "SummonerSmite",
+      "key": "11",
+      "numericId": 11,
+      "name": "Smite",
+      "icon": "icons/spells/SummonerSmite.png",
+      "isClassic": true,
+      "modes": [
+        "DOOMBOTSTEEMO",
+        "PRACTICETOOL",
+        "CLASSIC",
+        "SWIFTPLAY",
+        "URF",
+        "NEXUSBLITZ",
+        "ONEFORALL",
+        "TUTORIAL",
+        "ARSR"
+      ]
+    },
+    {
+      "id": "SummonerTeleport",
+      "key": "12",
+      "numericId": 12,
+      "name": "Teleport",
+      "icon": "icons/spells/SummonerTeleport.png",
+      "isClassic": true,
+      "modes": [
+        "CLASSIC",
+        "SWIFTPLAY",
+        "ULTBOOK",
+        "WIPMODEWIP4",
+        "DOOMBOTSTEEMO",
+        "PRACTICETOOL",
+        "ONEFORALL",
+        "RUBY",
+        "ARSR",
+        "RUBY_TRIAL_2",
+        "TUTORIAL",
+        "ASSASSINATE",
+        "RUBY_TRIAL_3",
+        "RUBY_TRIAL_1"
+      ]
+    },
+    {
+      "id": "SummonerBarrier_Jade",
+      "key": "721",
+      "numericId": 721,
+      "name": "Barrier",
+      "icon": "icons/spells/SummonerBarrier_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerClairvoyance_Jade",
+      "key": "75",
+      "numericId": 75,
+      "name": "Clairvoyance",
+      "icon": "icons/spells/SummonerClairvoyance_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerMana",
+      "key": "13",
+      "numericId": 13,
+      "name": "Clarity",
+      "icon": "icons/spells/SummonerMana.png",
+      "isClassic": false,
+      "modes": [
+        "KIWI",
+        "FIRSTBLOOD",
+        "ARAM",
+        "KIWI_JADE"
+      ]
+    },
+    {
+      "id": "SummonerMana_Jade",
+      "key": "713",
+      "numericId": 713,
+      "name": "Clarity",
+      "icon": "icons/spells/SummonerMana_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerBoost_Jade",
+      "key": "71",
+      "numericId": 71,
+      "name": "Cleanse",
+      "icon": "icons/spells/SummonerBoost_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerExhaust_Jade",
+      "key": "73",
+      "numericId": 73,
+      "name": "Exhaust",
+      "icon": "icons/spells/SummonerExhaust_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerCherryFlash",
+      "key": "2202",
+      "numericId": 2202,
+      "name": "Flash",
+      "icon": "icons/spells/SummonerCherryFlash.png",
+      "isClassic": false,
+      "modes": [
+        "CHERRY"
+      ]
+    },
+    {
+      "id": "SummonerFlash_Jade",
+      "key": "74",
+      "numericId": 74,
+      "name": "Flash",
+      "icon": "icons/spells/SummonerFlash_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerCherryHold",
+      "key": "2201",
+      "numericId": 2201,
+      "name": "Flee",
+      "icon": "icons/spells/SummonerCherryHold.png",
+      "isClassic": false,
+      "modes": [
+        "CHERRY"
+      ]
+    },
+    {
+      "id": "SummonerFortify_Jade",
+      "key": "705",
+      "numericId": 705,
+      "name": "Fortify",
+      "icon": "icons/spells/SummonerFortify_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerHaste_Jade",
+      "key": "76",
+      "numericId": 76,
+      "name": "Ghost",
+      "icon": "icons/spells/SummonerHaste_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerHeal_Jade",
+      "key": "77",
+      "numericId": 77,
+      "name": "Heal",
+      "icon": "icons/spells/SummonerHeal_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerDot_Jade",
+      "key": "714",
+      "numericId": 714,
+      "name": "Ignite",
+      "icon": "icons/spells/SummonerDot_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerSnowball",
+      "key": "32",
+      "numericId": 32,
+      "name": "Mark",
+      "icon": "icons/spells/SummonerSnowball.png",
+      "isClassic": false,
+      "modes": [
+        "KIWI",
+        "KIWI_JADE",
+        "ARAM",
+        "FIRSTBLOOD"
+      ]
+    },
+    {
+      "id": "SummonerSnowURFSnowball_Mark",
+      "key": "39",
+      "numericId": 39,
+      "name": "Mark",
+      "icon": "icons/spells/SummonerSnowURFSnowball_Mark.png",
+      "isClassic": false,
+      "modes": [
+        "SNOWURF"
+      ]
+    },
+    {
+      "id": "Summoner_UltBookPlaceholder",
+      "key": "54",
+      "numericId": 54,
+      "name": "Placeholder",
+      "icon": "icons/spells/Summoner_UltBookPlaceholder.png",
+      "isClassic": false,
+      "modes": [
+        "ULTBOOK"
+      ]
+    },
+    {
+      "id": "Summoner_UltBookSmitePlaceholder",
+      "key": "55",
+      "numericId": 55,
+      "name": "Placeholder and Attack-Smite",
+      "icon": "icons/spells/Summoner_UltBookSmitePlaceholder.png",
+      "isClassic": false,
+      "modes": [
+        "ULTBOOK"
+      ]
+    },
+    {
+      "id": "SummonerPoroThrow",
+      "key": "31",
+      "numericId": 31,
+      "name": "Poro Toss",
+      "icon": "icons/spells/SummonerPoroThrow.png",
+      "isClassic": false,
+      "modes": [
+        "KINGPORO"
+      ]
+    },
+    {
+      "id": "SummonerSpell_Promote_Jade",
+      "key": "720",
+      "numericId": 720,
+      "name": "Promote",
+      "icon": "icons/spells/SummonerSpell_Promote_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerRally_Jade",
+      "key": "709",
+      "numericId": 709,
+      "name": "Rally",
+      "icon": "icons/spells/SummonerRally_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerRevive_Jade",
+      "key": "777",
+      "numericId": 777,
+      "name": "Revive",
+      "icon": "icons/spells/SummonerRevive_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerSmite_Jade",
+      "key": "711",
+      "numericId": 711,
+      "name": "Smite",
+      "icon": "icons/spells/SummonerSmite_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerBattleCry_Jade",
+      "key": "716",
+      "numericId": 716,
+      "name": "Surge",
+      "icon": "icons/spells/SummonerBattleCry_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerTeleport_Jade",
+      "key": "712",
+      "numericId": 712,
+      "name": "Teleport",
+      "icon": "icons/spells/SummonerTeleport_Jade.png",
+      "isClassic": false,
+      "modes": [
+        "JADE"
+      ]
+    },
+    {
+      "id": "SummonerPoroRecall",
+      "key": "30",
+      "numericId": 30,
+      "name": "To the King!",
+      "icon": "icons/spells/SummonerPoroRecall.png",
+      "isClassic": false,
+      "modes": [
+        "KINGPORO"
+      ]
+    }
+  ]
+}

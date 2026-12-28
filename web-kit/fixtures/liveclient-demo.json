@@ -1,0 +1,810 @@
+{
+  "activePlayer": {
+    "abilities": {
+      "Q": {
+        "displayName": "Orb of Deception",
+        "abilityLevel": 5,
+        "id": "AhriQ"
+      },
+      "W": {
+        "displayName": "Fox-Fire",
+        "abilityLevel": 5,
+        "id": "AhriW"
+      },
+      "E": {
+        "displayName": "Charm",
+        "abilityLevel": 5,
+        "id": "AhriE"
+      },
+      "R": {
+        "displayName": "Spirit Rush",
+        "abilityLevel": 3,
+        "id": "AhriR"
+      },
+      "Passive": {
+        "displayName": "Essence Theft",
+        "abilityLevel": 1,
+        "id": "AhriPassive"
+      }
+    },
+    "championStats": {
+      "currentHealth": 1800,
+      "maxHealth": 2450,
+      "armor": 112,
+      "attackDamage": 146,
+      "abilityPower": 390,
+      "abilityHaste": 42,
+      "movementSpeed": 385
+    },
+    "currentGold": 1254,
+    "level": 15,
+    "summonerName": "GEN Chovy"
+  },
+  "allPlayers": [
+    {
+      "championName": "Garen",
+      "rawChampionName": "game_character_displayname_Garen",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 3748,
+          "displayName": "Titanic Hydra",
+          "rawDisplayName": "game_item_displayname_3748",
+          "slot": 1,
+          "price": 3300,
+          "count": 1
+        },
+        {
+          "itemID": 3047,
+          "displayName": "Plated Steelcaps",
+          "rawDisplayName": "game_item_displayname_3047",
+          "slot": 2,
+          "price": 1200,
+          "count": 1
+        }
+      ],
+      "currentGold": 1104,
+      "level": 12,
+      "currentHealth": 1198,
+      "maxHealth": 1800,
+      "resourceValue": 399,
+      "resourceMax": 700,
+      "position": "TOP",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 2,
+        "deaths": 2,
+        "assists": 4,
+        "creepScore": 162,
+        "wardScore": 9.5
+      },
+      "skinID": 0,
+      "summonerName": "GEN Kiin",
+      "riotId": "GEN Kiin#LCK",
+      "riotIdGameName": "GEN Kiin",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Ignite",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Ignite_DisplayName"
+        }
+      },
+      "team": "ORDER"
+    },
+    {
+      "championName": "Sett",
+      "rawChampionName": "game_character_displayname_Sett",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 6333,
+          "displayName": "Death's Dance",
+          "rawDisplayName": "game_item_displayname_6333",
+          "slot": 1,
+          "price": 3000,
+          "count": 1
+        },
+        {
+          "itemID": 6692,
+          "displayName": "Eclipse",
+          "rawDisplayName": "game_item_displayname_6692",
+          "slot": 2,
+          "price": 2900,
+          "count": 1
+        }
+      ],
+      "currentGold": 1223,
+      "level": 12,
+      "currentHealth": 1298,
+      "maxHealth": 1900,
+      "resourceValue": 449,
+      "resourceMax": 750,
+      "position": "JUNGLE",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 1,
+        "deaths": 3,
+        "assists": 4,
+        "creepScore": 170,
+        "wardScore": 10.5
+      },
+      "skinID": 0,
+      "summonerName": "GEN Canyon",
+      "riotId": "GEN Canyon#LCK",
+      "riotIdGameName": "GEN Canyon",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Smite",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Smite_DisplayName"
+        }
+      },
+      "team": "ORDER"
+    },
+    {
+      "championName": "Ahri",
+      "rawChampionName": "game_character_displayname_Ahri",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 6655,
+          "displayName": "Luden's Echo",
+          "rawDisplayName": "game_item_displayname_6655",
+          "slot": 1,
+          "price": 2500,
+          "count": 1
+        },
+        {
+          "itemID": 3020,
+          "displayName": "Sorcerer's Shoes",
+          "rawDisplayName": "game_item_displayname_3020",
+          "slot": 2,
+          "price": 1100,
+          "count": 1
+        },
+        {
+          "itemID": 4645,
+          "displayName": "Shadowflame",
+          "rawDisplayName": "game_item_displayname_4645",
+          "slot": 3,
+          "price": 3200,
+          "count": 1
+        }
+      ],
+      "currentGold": 1344,
+      "level": 12,
+      "currentHealth": 1398,
+      "maxHealth": 2000,
+      "resourceValue": 499,
+      "resourceMax": 800,
+      "position": "MIDDLE",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 2,
+        "deaths": 4,
+        "assists": 4,
+        "creepScore": 178,
+        "wardScore": 11.5
+      },
+      "skinID": 0,
+      "summonerName": "GEN Chovy",
+      "riotId": "GEN Chovy#LCK",
+      "riotIdGameName": "GEN Chovy",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Teleport",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Teleport_DisplayName"
+        }
+      },
+      "team": "ORDER"
+    },
+    {
+      "championName": "Jinx",
+      "rawChampionName": "game_character_displayname_Jinx",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 3031,
+          "displayName": "Infinity Edge",
+          "rawDisplayName": "game_item_displayname_3031",
+          "slot": 1,
+          "price": 3500,
+          "count": 1
+        },
+        {
+          "itemID": 3006,
+          "displayName": "Berserker's Greaves",
+          "rawDisplayName": "game_item_displayname_3006",
+          "slot": 2,
+          "price": 1100,
+          "count": 1
+        },
+        {
+          "itemID": 3085,
+          "displayName": "Runaan's Hurricane",
+          "rawDisplayName": "game_item_displayname_3085",
+          "slot": 3,
+          "price": 2650,
+          "count": 1
+        }
+      ],
+      "currentGold": 1463,
+      "level": 12,
+      "currentHealth": 1498,
+      "maxHealth": 2100,
+      "resourceValue": 549,
+      "resourceMax": 850,
+      "position": "BOTTOM",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 1,
+        "deaths": 2,
+        "assists": 4,
+        "creepScore": 186,
+        "wardScore": 12.5
+      },
+      "skinID": 0,
+      "summonerName": "GEN Ruler",
+      "riotId": "GEN Ruler#LCK",
+      "riotIdGameName": "GEN Ruler",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Heal",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Heal_DisplayName"
+        }
+      },
+      "team": "ORDER"
+    },
+    {
+      "championName": "Nautilus",
+      "rawChampionName": "game_character_displayname_Nautilus",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 3109,
+          "displayName": "Knight's Vow",
+          "rawDisplayName": "game_item_displayname_3109",
+          "slot": 1,
+          "price": 2300,
+          "count": 1
+        },
+        {
+          "itemID": 3050,
+          "displayName": "Zeke's Convergence",
+          "rawDisplayName": "game_item_displayname_3050",
+          "slot": 2,
+          "price": 2200,
+          "count": 1
+        }
+      ],
+      "currentGold": 1584,
+      "level": 12,
+      "currentHealth": 1598,
+      "maxHealth": 2200,
+      "resourceValue": 599,
+      "resourceMax": 900,
+      "position": "UTILITY",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 0,
+        "deaths": 3,
+        "assists": 4,
+        "creepScore": 194,
+        "wardScore": 13.5
+      },
+      "skinID": 0,
+      "summonerName": "GEN Duro",
+      "riotId": "GEN Duro#LCK",
+      "riotIdGameName": "GEN Duro",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Exhaust",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Exhaust_DisplayName"
+        }
+      },
+      "team": "ORDER"
+    },
+    {
+      "championName": "Darius",
+      "rawChampionName": "game_character_displayname_Darius",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 3071,
+          "displayName": "Black Cleaver",
+          "rawDisplayName": "game_item_displayname_3071",
+          "slot": 1,
+          "price": 3000,
+          "count": 1
+        },
+        {
+          "itemID": 3047,
+          "displayName": "Plated Steelcaps",
+          "rawDisplayName": "game_item_displayname_3047",
+          "slot": 2,
+          "price": 1200,
+          "count": 1
+        }
+      ],
+      "currentGold": 1703,
+      "level": 12,
+      "currentHealth": 1698,
+      "maxHealth": 2300,
+      "resourceValue": 649,
+      "resourceMax": 950,
+      "position": "TOP",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 2,
+        "deaths": 5,
+        "assists": 3,
+        "creepScore": 157,
+        "wardScore": 17
+      },
+      "skinID": 0,
+      "summonerName": "HLE Zeus",
+      "riotId": "HLE Zeus#LCK",
+      "riotIdGameName": "HLE Zeus",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Ghost",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Ghost_DisplayName"
+        }
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "Vi",
+      "rawChampionName": "game_character_displayname_Vi",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 3161,
+          "displayName": "Sundered Sky",
+          "rawDisplayName": "game_item_displayname_3161",
+          "slot": 1,
+          "price": 3100,
+          "count": 1
+        },
+        {
+          "itemID": 6630,
+          "displayName": "Sterak's Gage",
+          "rawDisplayName": "game_item_displayname_6630",
+          "slot": 2,
+          "price": 3100,
+          "count": 1
+        }
+      ],
+      "currentGold": 1824,
+      "level": 12,
+      "currentHealth": 1798,
+      "maxHealth": 2400,
+      "resourceValue": 699,
+      "resourceMax": 1000,
+      "position": "JUNGLE",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 1,
+        "deaths": 3,
+        "assists": 3,
+        "creepScore": 164,
+        "wardScore": 18
+      },
+      "skinID": 0,
+      "summonerName": "HLE Kanavi",
+      "riotId": "HLE Kanavi#LCK",
+      "riotIdGameName": "HLE Kanavi",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Smite",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Smite_DisplayName"
+        }
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "Orianna",
+      "rawChampionName": "game_character_displayname_Orianna",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 6655,
+          "displayName": "Luden's Echo",
+          "rawDisplayName": "game_item_displayname_6655",
+          "slot": 1,
+          "price": 2500,
+          "count": 1
+        },
+        {
+          "itemID": 3157,
+          "displayName": "Zhonya's Hourglass",
+          "rawDisplayName": "game_item_displayname_3157",
+          "slot": 2,
+          "price": 3250,
+          "count": 1
+        }
+      ],
+      "currentGold": 1943,
+      "level": 12,
+      "currentHealth": 1898,
+      "maxHealth": 2500,
+      "resourceValue": 749,
+      "resourceMax": 1050,
+      "position": "MIDDLE",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 2,
+        "deaths": 4,
+        "assists": 3,
+        "creepScore": 171,
+        "wardScore": 19
+      },
+      "skinID": 0,
+      "summonerName": "HLE Zeka",
+      "riotId": "HLE Zeka#LCK",
+      "riotIdGameName": "HLE Zeka",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Teleport",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Teleport_DisplayName"
+        }
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "Caitlyn",
+      "rawChampionName": "game_character_displayname_Caitlyn",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 3031,
+          "displayName": "Infinity Edge",
+          "rawDisplayName": "game_item_displayname_3031",
+          "slot": 1,
+          "price": 3500,
+          "count": 1
+        },
+        {
+          "itemID": 3006,
+          "displayName": "Berserker's Greaves",
+          "rawDisplayName": "game_item_displayname_3006",
+          "slot": 2,
+          "price": 1100,
+          "count": 1
+        }
+      ],
+      "currentGold": 2064,
+      "level": 12,
+      "currentHealth": 1998,
+      "maxHealth": 2600,
+      "resourceValue": 799,
+      "resourceMax": 1100,
+      "position": "BOTTOM",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 2,
+        "deaths": 5,
+        "assists": 3,
+        "creepScore": 178,
+        "wardScore": 20
+      },
+      "skinID": 0,
+      "summonerName": "HLE Gumayusi",
+      "riotId": "HLE Gumayusi#LCK",
+      "riotIdGameName": "HLE Gumayusi",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Heal",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Heal_DisplayName"
+        }
+      },
+      "team": "CHAOS"
+    },
+    {
+      "championName": "Rakan",
+      "rawChampionName": "game_character_displayname_Rakan",
+      "isBot": false,
+      "isDead": false,
+      "items": [
+        {
+          "itemID": 3190,
+          "displayName": "Locket of the Iron Solari",
+          "rawDisplayName": "game_item_displayname_3190",
+          "slot": 1,
+          "price": 2500,
+          "count": 1
+        },
+        {
+          "itemID": 3222,
+          "displayName": "Mikael's Blessing",
+          "rawDisplayName": "game_item_displayname_3222",
+          "slot": 2,
+          "price": 2300,
+          "count": 1
+        }
+      ],
+      "currentGold": 2183,
+      "level": 12,
+      "currentHealth": 2098,
+      "maxHealth": 2700,
+      "resourceValue": 849,
+      "resourceMax": 1150,
+      "position": "UTILITY",
+      "respawnTimer": 0,
+      "runes": {
+        "keystone": {
+          "displayName": "Electrocute",
+          "id": 8112
+        },
+        "primaryRuneTree": {
+          "displayName": "Domination",
+          "id": 8100
+        },
+        "secondaryRuneTree": {
+          "displayName": "Sorcery",
+          "id": 8200
+        }
+      },
+      "scores": {
+        "kills": 0,
+        "deaths": 3,
+        "assists": 3,
+        "creepScore": 185,
+        "wardScore": 21
+      },
+      "skinID": 0,
+      "summonerName": "HLE Delight",
+      "riotId": "HLE Delight#LCK",
+      "riotIdGameName": "HLE Delight",
+      "riotIdTagLine": "LCK",
+      "summonerSpells": {
+        "summonerSpellOne": {
+          "displayName": "Flash",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Flash_DisplayName"
+        },
+        "summonerSpellTwo": {
+          "displayName": "Ignite",
+          "rawDisplayName": "GeneratedTip_SummonerSpell_Ignite_DisplayName"
+        }
+      },
+      "team": "CHAOS"
+    }
+  ],
+  "events": {
+    "Events": [
+      {
+        "EventID": 1,
+        "EventName": "GameStart",
+        "EventTime": 0,
+        "rawTime": 0
+      },
+      {
+        "EventID": 2,
+        "EventName": "TurretKilled",
+        "EventTime": 300,
+        "KillerName": "GEN Kiin",
+        "Assistants": [
+          "GEN Canyon"
+        ],
+        "TurretKilled": "Turret_T1_L_01_A"
+      },
+      {
+        "EventID": 3,
+        "EventName": "DragonKill",
+        "EventTime": 800,
+        "KillerName": "GEN Canyon",
+        "DragonType": "Cloud",
+        "Stolen": "False"
+      },
+      {
+        "EventID": 4,
+        "EventName": "ChampionKill",
+        "EventTime": 991,
+        "KillerName": "GEN Chovy",
+        "VictimName": "HLE Zeka",
+        "Assistants": [
+          "GEN Canyon"
+        ]
+      },
+      {
+        "EventID": 5,
+        "EventName": "BaronKill",
+        "EventTime": 1081,
+        "KillerName": "GEN Canyon",
+        "Stolen": "False"
+      },
+      {
+        "EventID": 6,
+        "EventName": "TurretKilled",
+        "EventTime": 1111,
+        "KillerName": "HLE Gumayusi",
+        "TurretKilled": "Turret_T2_L_02_A"
+      }
+    ]
+  },
+  "gameData": {
+    "gameMode": "CLASSIC",
+    "gameTime": 1021,
+    "mapName": "Map11",
+    "mapNumber": 11,
+    "mapTerrain": "Default"
+  }
+}

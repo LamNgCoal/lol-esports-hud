@@ -1,0 +1,98 @@
+/* LoL web-kit broadcast overlay — 1920x1080 transparent (OBS/vMix Browser Source). */
+:root {
+  --blue: #2f8ef4; --red: #e8414f; --bg: rgba(10, 14, 20, .86); --bg2: rgba(16, 22, 30, .92);
+  --line: rgba(255, 255, 255, .12); --ink: #f2f5f8; --muted: #9fb0c2; --gold: #f0c96a;
+  --hp: #26f26a; --mana: #26aef2;
+  --font: "Barlow Condensed", "Anton", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; color: var(--ink); font-family: var(--font); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: top left; }
+body.preview { background: #1c232c; }
+
+/* top score bar */
+.topbar { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); width: 1120px; height: 86px; display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; background: linear-gradient(90deg, rgba(20, 40, 70, .95), rgba(10, 14, 20, .95)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+.topbar .side { display: flex; align-items: center; gap: 14px; padding: 0 20px; height: 100%; }
+.topbar .side.red { flex-direction: row-reverse; text-align: right; justify-content: flex-start; }
+.topbar .tag { font-size: 34px; font-weight: 800; letter-spacing: .5px; line-height: 1; }
+.topbar .side.blue .tag { color: var(--blue); } .topbar .side.red .tag { color: var(--red); }
+.topbar .tname { font-size: 15px; color: var(--muted); letter-spacing: .6px; text-transform: uppercase; }
+.topbar .stat { font-size: 22px; font-weight: 700; margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.topbar .side.red .stat { margin-left: 0; margin-right: auto; }
+.topbar .stat small { font-size: 11px; color: var(--muted); letter-spacing: .8px; }
+.topbar .mid { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,.35); border-left: 1px solid rgba(47,142,244,.5); border-right: 1px solid rgba(232,65,79,.5); }
+.topbar .score { font-size: 30px; font-weight: 800; line-height: 1; }
+.topbar .clock { font-size: 15px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+.topbar .wins { position: absolute; top: 6px; font-size: 11px; color: var(--muted); letter-spacing: .5px; }
+.topbar .side.blue .wins { left: 20px; } .topbar .side.red .wins { right: 20px; }
+
+/* draft board */
+.draft { position: absolute; left: 50%; top: 122px; transform: translateX(-50%); width: 1120px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 14px; display: none; }
+.draft.on { display: block; }
+.draft .dhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.draft .dphase { font-size: 16px; letter-spacing: 2px; color: var(--gold); font-weight: 700; }
+.draft .dtimer { font-size: 30px; font-weight: 800; line-height: 1; }
+.draft .drule { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+.draft .teams { display: grid; grid-template-columns: 1fr 46px 1fr; gap: 6px; align-items: start; }
+.draft .team { display: flex; flex-direction: column; gap: 6px; }
+.draft .team.red { align-items: flex-end; }
+.draft .bans { display: flex; gap: 4px; min-height: 34px; }
+.draft .ban { position: relative; width: 34px; height: 34px; border: 1px solid var(--line); background: rgba(255,255,255,.04); overflow: hidden; }
+.draft .ban img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.draft .ban.empty::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 48%, rgba(232,65,79,.5) 49%, rgba(232,65,79,.5) 51%, transparent 52%); }
+.draft .ban.active { outline: 2px solid var(--gold); }
+.draft .picks { display: flex; gap: 6px; min-height: 78px; }
+.draft .pick { width: 80px; height: 78px; border: 1px solid var(--line); background: rgba(255,255,255,.05); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.draft .pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.draft .pick .plabel { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.7); font-size: 10px; text-align: center; padding: 2px 0; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.draft .pick.blue.active { outline: 2px solid var(--blue); box-shadow: 0 0 14px rgba(47,142,244,.6); }
+.draft .pick.red.active { outline: 2px solid var(--red); box-shadow: 0 0 14px rgba(232,65,79,.6); }
+.draft .pick.hover { border-color: var(--gold); }
+.draft .pick.pending { opacity: .45; }
+.draft .vs { display: flex; align-items: center; justify-content: center; height: 78px; color: var(--muted); font-size: 14px; }
+.draft .series { margin-top: 8px; display: flex; gap: 10px; font-size: 11px; color: var(--muted); }
+.draft .series .chip { border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+.draft .statusline { margin-top: 8px; font-size: 13px; color: var(--gold); min-height: 18px; letter-spacing: 1px; text-align: center; }
+
+/* player table */
+.players { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: 1120px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.players .col { display: flex; flex-direction: column; gap: 4px; }
+.players .prow { display: flex; align-items: center; gap: 8px; height: 44px; background: rgba(255,255,255,.03); border-radius: 5px; padding: 0 8px; }
+.players .col.red .prow { flex-direction: row-reverse; text-align: right; }
+.players .champ { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; background: #111; flex: none; }
+.players .info { flex: 1; min-width: 0; }
+.players .name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 140px; }
+.players .col.red .name { margin-left: auto; }
+.players .sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.players .lv { font-size: 11px; color: var(--muted); margin-left: 6px; }
+.players .kda { font-size: 14px; font-weight: 700; width: 46px; text-align: right; flex: none; }
+.players .col.red .kda { text-align: left; }
+.players .cs { font-size: 12px; color: var(--muted); width: 28px; text-align: right; flex: none; }
+.players .col.red .cs { text-align: left; }
+.players .bars { width: 130px; height: 8px; display: flex; flex-direction: column; gap: 2px; flex: none; }
+.players .bars i { display: block; height: 3px; background: rgba(255,255,255,.08); position: relative; overflow: hidden; }
+.players .bars b { display: block; height: 100%; background: var(--hp); transition: width 180ms linear; }
+.players .bars i.mana b { background: var(--mana); }
+.players .bars.no-mana i.mana b { background: transparent; }
+.players .bars.unknown-hp i.hp b { background: rgba(255,255,255,.14); }
+.players .bars.unknown-mana i.mana b { background: rgba(255,255,255,.14); }
+.players .col.red .bars b { margin-left: auto; }
+.players .items { display: flex; gap: 2px; flex: none; }
+.players .items img, .players .items i { width: 22px; height: 22px; border-radius: 3px; background: rgba(255,255,255,.06); object-fit: cover; display: block; }
+.players .spells { display: flex; gap: 2px; flex: none; }
+.players .spells img { width: 22px; height: 22px; border-radius: 3px; }
+.players .prow.dead .champ { filter: grayscale(1) brightness(.5); }
+.players .prow .reactive { font-size: 11px; color: var(--gold); }
+.legend { position: absolute; right: 28px; top: 16px; font-size: 11px; color: var(--muted); text-align: right; line-height: 1.5; text-shadow: 0 1px 2px #000; }
+
+/* solo draft page: bigger draft, no HUD */
+body.draft-only .topbar { display: none; }
+body.draft-only .draft { top: 120px; }
+body.draft-only .players { display: none; }
+
+@media (max-width: 1920px) { /* stage is scaled by JS; this is only for browser preview */ }
+
+/* scrim + full-width player table so the game's own scoreboard never shows through */
+.players { width: 1220px; background: rgba(8, 11, 16, .985); box-shadow: 0 0 0 80px rgba(8, 11, 16, .55); }
+
+body:not(.debug) .legend { display: none; }

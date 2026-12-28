@@ -1,0 +1,39 @@
+{
+  "patch": "16.24.1",
+  "fetchedAt": "2026-12-15T17:58:32.726Z",
+  "locale": "en_US",
+  "sourceBaseUrl": "https://ddragon.leagueoflegends.com",
+  "cdnBaseUrl": "https://ddragon.leagueoflegends.com/cdn",
+  "dataUrls": {
+    "versions": "https://ddragon.leagueoflegends.com/api/versions.json",
+    "champions": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
+    "spells": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/summoner.json",
+    "items": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json"
+  },
+  "counts": {
+    "champions": 173,
+    "spells": 34,
+    "items": 859,
+    "championIcons": 173,
+    "spellIcons": 34,
+    "itemIcons": 859,
+    "itemIconsAttempted": 859,
+    "totalIcons": 1066,
+    "failures": 0
+  },
+  "iconBytes": {
+    "champions": 4866217,
+    "spells": 200318,
+    "items": 5722926
+  },
+  "failures": [],
+  "dataDragonVersion": "16.24.1",
+  "recentVersions": [
+    "16.24.1",
+    "16.23.1",
+    "16.22.1",
+    "16.21.1",
+    "16.20.1"
+  ],
+  "licenseNote": "League of Legends and all Data Dragon assets (champion/spell/item names, icons, and data) are the property of Riot Games, Inc. This folder is for a private, non-commercial fan/educational HUD project. Do not redistribute these assets as a product or imply Riot endorsement. See https://developer.riotgames.com/docs/lol#data-dragon and Riot's Legal Jibber Jabber policy."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "lol-web-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web-only LoL broadcast kit: control room, OBS overlay, draft (LCU/replay), Live Client API, video bar reader, flat fields. No Tauri/Electron, no npm deps.",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test test/*.test.cjs",
+    "test:e2e": "node test/e2e.cjs",
+    "test:e2e:manual": "node test/e2e-manual.cjs"
+  },
+  "license": "MIT"
+}
