@@ -181,10 +181,14 @@
         <img class="trinket" src="${esc(trinketIcon)}" alt="" onerror="this.src='/game-data/icons/items/3340.png'">
       </div>`;
       const r = p.runes || {};
-      const runeHtml = `<div class="rune" title="${esc([r.keystoneName, r.secondaryName].filter(Boolean).join(' / ') || 'Ngọc bổ trợ')}">
+      const runeHtml = `<div class="rune" title="${esc([r.keystoneName, r.secondaryName].filter(Boolean).join(' / ') || 'Chưa có dữ liệu ngọc bổ trợ')}">
         ${r.keystoneIcon ? `<img class="keystone" src="${esc(r.keystoneIcon)}" alt="${esc(r.keystoneName)}" onerror="this.style.visibility='hidden'">` : '<i class="rune-ph"></i>'}
+        ${r.secondaryIcon ? `<img class="secondary" src="${esc(r.secondaryIcon)}" alt="${esc(r.secondaryName)}" onerror="this.style.visibility='hidden'">` : ''}
       </div>`;
-      const spellsHtml = (p.spells || []).slice(0, 2).map(u => `<img src="${esc(u)}" alt="" onerror="this.style.visibility='hidden'">`).join('');
+      const spellsHtml = Array.from({ length: 2 }, (_, i) => {
+        const u = p.spells?.[i];
+        return u ? `<img src="${esc(u)}" alt="" onerror="this.style.visibility='hidden'">` : '<i class="spell-ph"></i>';
+      }).join('');
       const hpOk = typeof p.hp === 'number';
       const manaKind = p.manaKind || (typeof p.mana === 'number' ? 'mana' : 'none');
       const manaOk = manaKind !== 'none' && typeof p.mana === 'number';

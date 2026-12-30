@@ -85,20 +85,25 @@ function resolveChampIcon(name) {
 
 function resolveSpellIcon(spell) {
   if (!spell) return '';
-  const raw = typeof spell === 'object' ? (spell.displayName || spell.rawDisplayName || '') : String(spell);
-  const low = raw.toLowerCase();
-  if (SPELL_ICON_MAP.has(low)) return SPELL_ICON_MAP.get(low);
+  const candidates = typeof spell === 'object'
+    ? [spell.displayName, spell.rawDisplayName, spell.rawDescription, spell.id, spell.name].filter(Boolean)
+    : [String(spell)];
   const map = {
     flash: 'SummonerFlash', ignite: 'SummonerDot', teleport: 'SummonerTeleport',
     smite: 'SummonerSmite', heal: 'SummonerHeal', barrier: 'SummonerBarrier',
     exhaust: 'SummonerExhaust', ghost: 'SummonerHaste', cleanse: 'SummonerBoost',
     mark: 'SummonerSnowball', snowball: 'SummonerSnowball',
   };
-  for (const [k, v] of Object.entries(map)) {
-    if (low.includes(k)) return `/game-data/icons/spells/${v}.png`;
+  for (const raw of candidates) {
+    const low = String(raw).toLowerCase();
+    if (SPELL_ICON_MAP.has(low)) return SPELL_ICON_MAP.get(low);
+    for (const [k, v] of Object.entries(map)) {
+      if (low.includes(k)) return `/game-data/icons/spells/${v}.png`;
+    }
+    const local = raw.match(/SummonerSpell_Summoner([A-Za-z0-9]+)/) || raw.match(/Summoner(?!Spell)([A-Za-z0-9]+)/);
+    if (local) return `/game-data/icons/spells/Summoner${local[1]}.png`;
   }
-  const m = raw.match(/Summoner[A-Za-z0-9]+/);
-  return m ? `/game-data/icons/spells/${m[0]}.png` : '';
+  return '';
 }
 
 const ITEM_GOLD = new Map((readJsonSafe(path.join(GAME_DATA, 'items.json'), { items: [] }).items || []).map(it => [Number(it.id), Number(it.goldTotal)]));
