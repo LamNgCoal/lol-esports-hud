@@ -155,6 +155,7 @@ const state = {
     updatedAt: 0,
     source: null,
     bars: [],       // 10 entries: { hp, mana, ultReady, spellsReady }
+    goldUpdatedAt: 0,
     goldBlue: null,
     goldRed: null,
     blueKills: null,
@@ -460,11 +461,12 @@ async function pollOnce() {
 function buildPublicState() {
   const now = Date.now();
   const ocrFresh = state.ocr.updatedAt > 0 && (now - state.ocr.updatedAt) <= OCR_TTL_MS;
+  const goldFresh = state.ocr.goldUpdatedAt > 0 && (now - state.ocr.goldUpdatedAt) <= OCR_TTL_MS;
   const live = state.live;
   const me = state.manualEvents;
 
-  const blueGold = (ocrFresh && state.ocr.goldBlue != null) ? state.ocr.goldBlue : live.blueGold;
-  const redGold = (ocrFresh && state.ocr.goldRed != null) ? state.ocr.goldRed : live.redGold;
+  const blueGold = (goldFresh && state.ocr.goldBlue != null) ? state.ocr.goldBlue : live.blueGold;
+  const redGold = (goldFresh && state.ocr.goldRed != null) ? state.ocr.goldRed : live.redGold;
   /* numbers read from the game HUD (OCR) take priority while the feed is fresh */
   const blueKills = (ocrFresh && state.ocr.blueKills != null) ? state.ocr.blueKills : live.blueKills;
   const redKills = (ocrFresh && state.ocr.redKills != null) ? state.ocr.redKills : live.redKills;
@@ -517,6 +519,7 @@ function buildPublicState() {
       liveMode: live.mode, // 'live' | 'demo' | 'offline'
       demoEnabled: state.demoEnabled,
       ocrFresh,
+      ocrGoldFresh: goldFresh,
       ocrSource: ocrFresh ? state.ocr.source : null,
       ocrAgeMs: state.ocr.updatedAt ? now - state.ocr.updatedAt : null,
     },
@@ -694,6 +697,7 @@ const server = http.createServer(async (req, res) => {
     state.ocr.source = typeof body.source === 'string' ? body.source : 'ocr';
     state.ocr.bars = bars;
     const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+    if (num(body.goldBlue) || num(body.goldRed)) state.ocr.goldUpdatedAt = Date.now();
     if (num(body.goldBlue)) state.ocr.goldBlue = Math.round(body.goldBlue);
     if (num(body.goldRed)) state.ocr.goldRed = Math.round(body.goldRed);
     if (num(body.blueKills) && Number.isInteger(body.blueKills)) state.ocr.blueKills = body.blueKills;
