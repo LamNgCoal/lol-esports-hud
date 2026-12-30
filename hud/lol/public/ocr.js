@@ -11,12 +11,10 @@
   const capRed = document.createElement('canvas');
   const capBlueCtx = capBlue.getContext('2d', { willReadFrequently: true });
   const capRedCtx = capRed.getContext('2d', { willReadFrequently: true });
-  const goldCanvasBlue = document.createElement('canvas');
-  const goldCanvasRed = document.createElement('canvas');
-  // Keep these capture contexts non-software: the gold digits are tiny and
+  const goldCanvasTop = document.createElement('canvas');
+  // Keep this capture context non-software: the gold digits are tiny and
   // willReadFrequently caused adjacent glyphs (4/6) to merge on video frames.
-  const goldCtxBlue = goldCanvasBlue.getContext('2d');
-  const goldCtxRed = goldCanvasRed.getContext('2d');
+  const goldCtxTop = goldCanvasTop.getContext('2d');
 
   let streaming = true;
   let sourceName = 'none';
@@ -30,6 +28,7 @@
   let lastGoldCapture = 0;
   let prevGold = { blue: null, red: null };
   let acceptedGold = { blue: null, red: null };
+  const goldAt = { blue: 0, red: 0 };
 
   function drawBoxes(bars) {
     const vw = video.videoWidth || 1920;
@@ -121,17 +120,15 @@
     if (!window.GoldReader) return;
     const vw = video.videoWidth, vh = video.videoHeight;
     if (!vw || !vh) return;
-    const rois = {
-      blue: { x: Math.round(vw * 800 / 1919), y: Math.round(vh * 15 / 1079), w: Math.max(20, Math.round(vw * 60 / 1919)), h: Math.max(12, Math.round(vh * 27 / 1079)) },
-      red: { x: Math.round(vw * 1104 / 1919), y: Math.round(vh * 15 / 1079), w: Math.max(20, Math.round(vw * 60 / 1919)), h: Math.max(12, Math.round(vh * 27 / 1079)) },
-    };
+    const topH = Math.min(vh, Math.max(48, Math.round(vh * 0.09)));
+    const view = grab(goldCanvasTop, goldCtxTop, 0, 0, vw, topH);
+    const res = window.GoldReader.readTopStrip ? window.GoldReader.readTopStrip(view) : {};
     for (const side of ['blue', 'red']) {
-      const r = rois[side];
-      const view = side === 'blue'
-        ? grab(goldCanvasBlue, goldCtxBlue, r.x, r.y, r.w, r.h)
-        : grab(goldCanvasRed, goldCtxRed, r.x, r.y, r.w, r.h);
-      const out = window.GoldReader.readGold(view, side);
-      if (out && prevGold[side] === out.value) acceptedGold[side] = out.value;
+      const out = res[side] || null;
+      if (out && prevGold[side] === out.value) {
+        acceptedGold[side] = out.value;
+        goldAt[side] = Date.now();
+      }
       prevGold[side] = out ? out.value : null;
     }
   }
@@ -167,11 +164,11 @@
       const okCount = bars.filter(b => b.hp != null).length;
       const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
       const lockText = window.HudVision.isLocked?.() ? 'layout đã khóa' : 'đang dò layout';
-      $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr`;
+      $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr · vàng: ${prevGold.blue ?? '✗'} / ${prevGold.red ?? '✗'}`;
 
       const payload = { source: sourceName, bars };
-      if (acceptedGold.blue != null) payload.goldBlue = acceptedGold.blue;
-      if (acceptedGold.red != null) payload.goldRed = acceptedGold.red;
+      if (acceptedGold.blue != null && Date.now() - goldAt.blue < 1500) payload.goldBlue = acceptedGold.blue;
+      if (acceptedGold.red != null && Date.now() - goldAt.red < 1500) payload.goldRed = acceptedGold.red;
       fetch('api/ocr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

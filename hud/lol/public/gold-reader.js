@@ -121,5 +121,51 @@
     return { text, value: Math.round(value) };
   }
 
-  global.GoldReader = { readGold };
+  function readTopStrip(crop) {
+    if (!crop || !crop.data || !crop.width || !crop.height) return { blue: null, red: null };
+    const out = { blue: null, red: null };
+    for (const side of ['blue', 'red']) {
+      const mask = colorMask(crop.data, crop.width, crop.height, side);
+      const comps = components(mask, crop.width, crop.height);
+      if (!comps.length) continue;
+      // Group by vertical band first; a lower-row glyph must not split a token.
+      const lines = [];
+      for (const c of comps) {
+        const cy = c.y + c.h / 2;
+        let line = lines.find(l => Math.abs(l.cy - cy) <= Math.max(6, c.h * 0.65));
+        if (!line) { line = { cy, items: [] }; lines.push(line); }
+        line.items.push(c);
+      }
+      for (const line of lines) {
+        const items = line.items.sort((a, b) => a.x - b.x);
+        if (items.length < 2) continue;
+        const avgH = items.reduce((s, c) => s + c.h, 0) / items.length;
+        const gapLimit = Math.max(5, Math.round(avgH * 0.5));
+        const tokens = [];
+        let token = [], lastX = -1e9;
+        for (const c of items) {
+          if (!token.length || c.x - lastX <= gapLimit) token.push(c);
+          else { tokens.push(token); token = [c]; }
+          lastX = c.x + c.w;
+        }
+        if (token.length) tokens.push(token);
+        for (const tk of tokens) {
+          let text = '';
+          for (const c of tk) text += classify(mask, crop.width, c);
+          if (text.length < 3) continue;
+          const m = text.match(/^(\d+(?:\.\d+)?)(k)$/i);
+          if (!m) continue;
+          const value = Number(m[1]) * 1000;
+          if (Number.isFinite(value) && value > 0) {
+            out[side] = { text, value: Math.round(value) };
+            break;
+          }
+        }
+        if (out[side]) break;
+      }
+    }
+    return out;
+  }
+
+  global.GoldReader = { readGold, readTopStrip };
 })(typeof window !== 'undefined' ? window : globalThis);
