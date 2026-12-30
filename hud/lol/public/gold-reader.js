@@ -46,7 +46,19 @@
       }
     }
     out.sort((a, b) => a.x - b.x);
-    return out;
+    // Touching digits (e.g. "88" in a compressed video) can merge into one
+    // connected component. Split unusually wide glyphs into digit-width cells.
+    const split = [];
+    for (const c of out) {
+      const n = Math.max(1, Math.round(c.w / (c.h * 0.68)));
+      if (n <= 1 || c.w < c.h * 1.15) { split.push(c); continue; }
+      for (let i = 0; i < n; i++) {
+        const xa = c.x + Math.round(i * c.w / n);
+        const xb = c.x + Math.round((i + 1) * c.w / n);
+        split.push({ x: xa, y: c.y, w: Math.max(1, xb - xa), h: c.h, area: Math.round(c.area / n) });
+      }
+    }
+    return split;
   }
 
   function glyphTensor(mask, width, comp) {
