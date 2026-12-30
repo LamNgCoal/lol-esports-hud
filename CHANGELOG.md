@@ -2,6 +2,13 @@
 
 ## 2026-12-30 — v1.0.0-beta.4
 
+### OCR service PP-OCRv5
+- Thêm `ocr-service/`: worker Python + ONNX Runtime, PP-OCRv5 det mobile + latin rec mobile.
+- `rois.json` cho lol/aov/valorant/tft; tái sử dụng ROI LoL/AOV đã bind.
+- Worker đọc ROI theo dòng, không tách glyph; parse gold, gold trong ngoặc, clock, KDA, CS, stage TFT, tên.
+- POST payload chuẩn về `/lol/api/ocr` / `/aov/api/ocr`; benchmark LoL đúng 89400/88100, CS 48/26/28/50/40.
+- Rec latin PP-OCRv5 đọc số tốt; tên tiếng Việt có dấu còn sai một phần, cần model vi/fine-tune.
+
 ### HUD / API
 - Thêm fallback HP/mana cho activePlayer từ Live Client API; sửa badge LIVE/DEMO và fixture demo sau khi gộp Draft Kit.
 - Hiển thị countdown hồi sinh từ `isDead` + `respawnTimer`.

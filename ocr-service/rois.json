@@ -1,0 +1,52 @@
+{
+  "reference": [1920, 1080],
+  "games": {
+    "lol": {
+      "api": "http://127.0.0.1:3088/lol/api/ocr",
+      "regions": [
+        { "id": "gold_blue_top", "target": "goldBlue", "x": 800, "y": 15, "w": 60, "h": 27, "parser": "gold", "det": false },
+        { "id": "gold_red_top", "target": "goldRed", "x": 1104, "y": 15, "w": 60, "h": 27, "parser": "gold", "det": false },
+        { "id": "clock", "target": "gameClock", "x": 940, "y": 74, "w": 54, "h": 26, "parser": "clock", "det": false },
+        { "id": "kills_blue", "target": "blueKills", "x": 896, "y": 17, "w": 56, "h": 40, "parser": "int", "det": false },
+        { "id": "kills_red", "target": "redKills", "x": 982, "y": 17, "w": 54, "h": 40, "parser": "int", "det": false },
+        { "id": "gold_blue_rows", "target": "playerGoldBlue", "x": 660, "y": 860, "w": 105, "h": 30, "rows": 5, "step": 44, "parser": "gold_paren", "det": false },
+        { "id": "gold_red_rows", "target": "playerGoldRed", "x": 1174, "y": 860, "w": 94, "h": 30, "rows": 5, "step": 44, "parser": "gold_paren", "det": false },
+        { "id": "cs_blue_rows", "target": "csBlue", "x": 878, "y": 860, "w": 36, "h": 30, "rows": 5, "step": 44, "parser": "int", "det": false },
+        { "id": "cs_red_rows", "target": "csRed", "x": 1018, "y": 860, "w": 38, "h": 30, "rows": 5, "step": 44, "parser": "int", "det": false },
+        { "id": "names_blue", "target": "namesBlue", "x": 0, "y": 120, "w": 220, "h": 520, "parser": "text", "det": true },
+        { "id": "names_red", "target": "namesRed", "x": 1700, "y": 120, "w": 220, "h": 520, "parser": "text", "det": true }
+      ]
+    },
+    "aov": {
+      "api": "http://127.0.0.1:3088/aov/api/ocr",
+      "regions": [
+        { "id": "clock", "target": "clock", "x": 928, "y": 98, "w": 66, "h": 28, "parser": "clock", "det": false },
+        { "id": "kills_blue", "target": "kills_blue", "x": 866, "y": 122, "w": 48, "h": 34, "parser": "int", "det": false },
+        { "id": "kills_red", "target": "kills_red", "x": 1006, "y": 122, "w": 48, "h": 34, "parser": "int", "det": false },
+        { "id": "gold_blue", "target": "gold_blue", "x": 742, "y": 118, "w": 80, "h": 34, "parser": "gold", "det": false },
+        { "id": "gold_red", "target": "gold_red", "x": 1098, "y": 118, "w": 80, "h": 34, "parser": "gold", "det": false },
+        { "id": "tower_blue", "target": "tower_blue", "x": 682, "y": 118, "w": 36, "h": 32, "parser": "int", "det": false },
+        { "id": "tower_red", "target": "tower_red", "x": 1202, "y": 118, "w": 36, "h": 32, "parser": "int", "det": false }
+      ]
+    },
+    "valorant": {
+      "api": null,
+      "note": "ROI tạm cho top bar/score/timer; cần calibrate lại khi có frame 1920x1080 của HUD Valorant.",
+      "regions": [
+        { "id": "timer", "target": "timer", "x": 820, "y": 0, "w": 280, "h": 90, "parser": "clock", "det": true },
+        { "id": "score", "target": "score", "x": 560, "y": 0, "w": 800, "h": 90, "parser": "text", "det": true },
+        { "id": "names_left", "target": "namesLeft", "x": 0, "y": 0, "w": 520, "h": 1080, "parser": "text", "det": true },
+        { "id": "names_right", "target": "namesRight", "x": 1400, "y": 0, "w": 520, "h": 1080, "parser": "text", "det": true }
+      ]
+    },
+    "tft": {
+      "api": null,
+      "note": "ROI tạm cho stage TFT; cần calibrate lại theo frame TFT 1920x1080.",
+      "regions": [
+        { "id": "stage", "target": "stage", "x": 620, "y": 0, "w": 680, "h": 140, "parser": "stage", "det": true },
+        { "id": "timer", "target": "timer", "x": 780, "y": 0, "w": 360, "h": 100, "parser": "clock", "det": true },
+        { "id": "names", "target": "names", "x": 0, "y": 140, "w": 1920, "h": 230, "parser": "text", "det": true }
+      ]
+    }
+  }
+}
