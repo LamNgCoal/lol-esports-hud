@@ -184,15 +184,18 @@
       utilCanvas.width = cw; utilCanvas.height = ch;
       utilCtx.drawImage(video, rx, ry, cw, ch, 0, 0, cw, ch);
       const d = utilCtx.getImageData(0, 0, cw, ch).data;
-      let lum = 0, sat = 0;
+      let lum = 0, sat = 0, green = 0;
       for (let i = 0; i < d.length; i += 4) {
         const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
         const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
         lum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
         sat += mx ? (mx - mn) / mx : 0;
+        // Green-ish pixels: G clearly above R/B. Used as a secondary cue for
+        // the ultimate-ready ring (not every champion ult icon is green).
+        if (g > r + 0.08 && g > b + 0.08 && g > 0.35) green++;
       }
       const n = cw * ch || 1;
-      return { lum: lum / n, sat: sat / n };
+      return { lum: lum / n, sat: sat / n, green: green / n };
     };
     for (const side of ['blue', 'red']) {
       const sl = layout[side];
@@ -211,7 +214,12 @@
         const sp1Box = { x: Math.round(spellX), y: Math.round(top - 54 * u), w, h: hIcon, kind: 'spell', side };
         const sp2Box = { x: Math.round(spellX), y: Math.round(top - 33 * u), w, h: hIcon, kind: 'spell', side };
         boxes.push(ultBox, sp1Box, sp2Box);
-        out.push({ ultReady: ult.lum > 42 && ult.sat > 40, spellsReady: [s1.lum > 40 && s1.sat > 35, s2.lum > 40 && s2.sat > 35] });
+        // sat is 0..1 here. Require either a green indicator or strong
+        // saturation so dark/background pixels do not report ready.
+        out.push({
+          ultReady: ult.lum > 42 && ult.sat > 0.16 && (ult.green > 0.02 || ult.sat > 0.35),
+          spellsReady: [s1.lum > 40 && s1.sat > 0.14, s2.lum > 40 && s2.sat > 0.14],
+        });
       }
     }
     latestUtilityBoxes = boxes;
