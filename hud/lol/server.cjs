@@ -12,6 +12,7 @@ const PORT = Number(process.env.PORT || 7880);
 const HOST = process.env.HOST || '127.0.0.1';
 const LIVE_PORT = Number(process.env.LIVE_PORT || 2999);
 const OCR_TTL_MS = 2000;
+const TABLE_TTL_MS = 3000;
 
 const GAME_DATA = path.join(PROJECT, 'game-data');
 const OBJ_ICONS = path.join(ROOT, 'public', 'obj-icons');
@@ -471,7 +472,7 @@ function buildPublicState() {
   const ocrFresh = state.ocr.updatedAt > 0 && (now - state.ocr.updatedAt) <= OCR_TTL_MS;
   const goldBlueFresh = state.ocr.goldBlueAt > 0 && (now - state.ocr.goldBlueAt) <= OCR_TTL_MS;
   const goldRedFresh = state.ocr.goldRedAt > 0 && (now - state.ocr.goldRedAt) <= OCR_TTL_MS;
-  const tableFresh = state.ocr.tableAt > 0 && (now - state.ocr.tableAt) <= OCR_TTL_MS;
+  const tableFresh = state.ocr.tableAt > 0 && (now - state.ocr.tableAt) <= TABLE_TTL_MS;
   const live = state.live;
   const me = state.manualEvents;
 

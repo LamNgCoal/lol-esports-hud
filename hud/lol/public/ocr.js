@@ -25,7 +25,6 @@
   let prevGold = { blue: null, red: null };
   let acceptedGold = { blue: null, red: null };
   const goldAt = { blue: 0, red: 0 };
-  let prevTable = null;
   let acceptedTable = null;
   let tableAt = 0;
 
@@ -163,7 +162,10 @@
     const vw = video.videoWidth, vh = video.videoHeight;
     if (!vw || !vh) return;
     const sx = vw / 1919, sy = vh / 1079;
-    const goldBlue = [], goldRed = [], csBlue = [], csRed = [];
+    const next = acceptedTable
+      ? { goldBlue: [...acceptedTable.goldBlue], goldRed: [...acceptedTable.goldRed], csBlue: [...acceptedTable.csBlue], csRed: [...acceptedTable.csRed] }
+      : { goldBlue: Array(5).fill(0), goldRed: Array(5).fill(0), csBlue: Array(5).fill(0), csRed: Array(5).fill(0) };
+    let updated = 0;
     for (let i = 0; i < 5; i++) {
       const y0 = Math.round((860 + i * 44) * sy);
       const h = Math.max(12, Math.round(30 * sy));
@@ -175,16 +177,17 @@
       const gR = await window.GoldReader.readParenthesesGoldModel(gr);
       const cL = await window.GoldReader.readDigitsModel(cl);
       const cR = await window.GoldReader.readDigitsModel(cr);
-      if (!gL || !gR || !cL || !cR) return;
-      goldBlue.push(gL.value); goldRed.push(gR.value);
-      csBlue.push(cL.value); csRed.push(cR.value);
+      if (gL) { next.goldBlue[i] = gL.value; updated++; }
+      if (gR) { next.goldRed[i] = gR.value; updated++; }
+      if (cL) { next.csBlue[i] = cL.value; updated++; }
+      if (cR) { next.csRed[i] = cR.value; updated++; }
     }
-    const next = { goldBlue, goldRed, csBlue, csRed };
-    // Table values (notably gold/CS) change continuously; requiring two
-    // identical reads made this path never become fresh during a live game.
-    acceptedTable = next;
-    tableAt = Date.now();
-    prevTable = next;
+    // Per-field updates: one failed crop (e.g. a missing parenthesis) must not
+    // discard the other 19 fields; keep the previous value for a failed field.
+    if (updated > 0) {
+      acceptedTable = next;
+      tableAt = Date.now();
+    }
   }
 
   async function step() {
@@ -215,19 +218,19 @@
 
       const nowMs = performance.now();
       if (nowMs - lastGoldCapture >= 1000) { lastGoldCapture = nowMs; await readTopGold(); }
-      if (nowMs - (window.__lastTableCapture || 0) >= 2000) {
+      if (nowMs - (window.__lastTableCapture || 0) >= 1000) {
         window.__lastTableCapture = nowMs;
         await readBottomTable();
       }
       const okCount = bars.filter(b => b.hp != null).length;
       const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
       const lockText = window.HudVision.isLocked?.() ? 'layout đã khóa' : 'đang dò layout';
-      $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr · vàng: ${prevGold.blue ?? '✗'} / ${prevGold.red ?? '✗'} · bảng: ${acceptedTable && Date.now() - tableAt < 1500 ? 'ok' : '✗'}`;
+      $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr · vàng: ${prevGold.blue ?? '✗'} / ${prevGold.red ?? '✗'} · bảng: ${acceptedTable && Date.now() - tableAt < 2500 ? 'ok' : '✗'}`;
 
       const payload = { source: sourceName, bars };
       if (acceptedGold.blue != null && Date.now() - goldAt.blue < 1500) payload.goldBlue = acceptedGold.blue;
       if (acceptedGold.red != null && Date.now() - goldAt.red < 1500) payload.goldRed = acceptedGold.red;
-      if (acceptedTable && Date.now() - tableAt < 1500) {
+      if (acceptedTable && Date.now() - tableAt < 2500) {
         payload.playerGoldBlue = acceptedTable.goldBlue;
         payload.playerGoldRed = acceptedTable.goldRed;
         payload.csBlue = acceptedTable.csBlue;
