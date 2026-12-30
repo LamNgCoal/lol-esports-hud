@@ -4,6 +4,6 @@
   "scripts": {
     "start": "node server.cjs"
   },
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "description": "Local broadcast HUD for League of Legends + Arena of Valor (Liên Quân Mobile)"
 }

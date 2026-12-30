@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-30 — v1.0.0-beta.4
+
+### HUD / API
+- Thêm fallback HP/mana cho activePlayer từ Live Client API; sửa badge LIVE/DEMO và fixture demo sau khi gộp Draft Kit.
+- Hiển thị countdown hồi sinh từ `isDead` + `respawnTimer`.
+- Map icon summoner spell theo raw key API; thêm placeholder cho spell augment lạ (Ahri/ARAM Mayhem).
+- OCR nằm trong Control Room `#ocr`; Draft nằm trong Control Room `#draft`; dashboard gộp một link Control Room.
+
+### Scoreboard OCR
+- Thêm `POST /api/scoreboard` nhận gold/CS 5 người mỗi bên đã OCR.
+- HUD ưu tiên gold OCR cho tổng vàng và lane diff, ưu tiên CS OCR; TTL 10 giây, sau đó fallback Live API/item value.
+- Thêm prototype `ocr-training/scoreboard-ocr/parse_scoreboard.py` đọc crop bảng U bằng RapidOCR (vàng) + GlyphNet (CS).
+- Chưa tự detect bảng U trong full-frame 1920×1080; cần ảnh full-frame lúc bấm U để hoàn thiện capture tự động.
+
+### Kiểm thử
+- `hud/lol`: 10 test; `hud/draft`: 37 test; `hud` gateway: 3 test; `hud/aov`: 1 test.
+
 ## 2026-12-30 — v1.0.0-beta.3
 
 ### Gộp Draft Kit vào HUD
