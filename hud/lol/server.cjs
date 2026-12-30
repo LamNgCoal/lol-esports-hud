@@ -156,6 +156,7 @@ const state = {
   },
   ocr: {
     updatedAt: 0,
+    barsAt: 0,
     source: null,
     bars: [],       // 10 entries: { hp, mana, ultReady, spellsReady }
     goldBlueAt: 0,
@@ -470,6 +471,7 @@ async function pollOnce() {
 function buildPublicState() {
   const now = Date.now();
   const ocrFresh = state.ocr.updatedAt > 0 && (now - state.ocr.updatedAt) <= OCR_TTL_MS;
+  const barsFresh = state.ocr.barsAt > 0 && (now - state.ocr.barsAt) <= OCR_TTL_MS;
   const goldBlueFresh = state.ocr.goldBlueAt > 0 && (now - state.ocr.goldBlueAt) <= OCR_TTL_MS;
   const goldRedFresh = state.ocr.goldRedAt > 0 && (now - state.ocr.goldRedAt) <= OCR_TTL_MS;
   const tableFresh = state.ocr.tableAt > 0 && (now - state.ocr.tableAt) <= TABLE_TTL_MS;
@@ -513,7 +515,7 @@ function buildPublicState() {
       kills: 0, deaths: 0, assists: 0, cs: 0, gold: 0,
       hp: null, mana: null, manaKind: 'none', ultReady: null, runes: null, spells: [], items: [], trinket: null,
     };
-    const bar = ocrFresh ? (state.ocr.bars[i] || null) : null;
+    const bar = barsFresh ? (state.ocr.bars[i] || null) : null;
     const manaKind = (bar && bar.manaKind && bar.manaKind !== 'unknown') ? bar.manaKind : (base.manaKind || 'mana');
     const rawTableGold = i < 5 ? state.ocr.playerGoldBlue[i] : state.ocr.playerGoldRed[i - 5];
     const rawTableCs = i < 5 ? state.ocr.csBlue[i] : state.ocr.csRed[i - 5];
@@ -544,6 +546,7 @@ function buildPublicState() {
       liveMode: live.mode, // 'live' | 'demo' | 'offline'
       demoEnabled: state.demoEnabled,
       ocrFresh,
+      ocrBarsFresh: barsFresh,
       ocrGoldFresh: goldBlueFresh || goldRedFresh,
       ocrGoldBlueFresh: goldBlueFresh,
       ocrGoldRedFresh: goldRedFresh,
@@ -715,16 +718,20 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/api/ocr') {
     const body = await readBody(req).catch(() => ({}));
     const validKinds = new Set(['mana', 'energy', 'fury', 'white', 'none', 'unknown']);
-    const bars = Array.isArray(body.bars) ? body.bars.slice(0, 10).map(b => ({
+    const hasBars = Array.isArray(body.bars);
+    const bars = hasBars ? body.bars.slice(0, 10).map(b => ({
       hp: typeof b?.hp === 'number' && Number.isFinite(b.hp) ? Math.max(0, Math.min(1, b.hp)) : null,
       mana: typeof b?.mana === 'number' && Number.isFinite(b.mana) ? Math.max(0, Math.min(1, b.mana)) : null,
       manaKind: validKinds.has(b?.manaKind) ? b.manaKind : 'unknown',
       ultReady: typeof b?.ultReady === 'boolean' ? b.ultReady : null,
       spellsReady: Array.isArray(b?.spellsReady) && b.spellsReady.length === 2 && b.spellsReady.every(v => typeof v === 'boolean') ? b.spellsReady : [],
-    })) : [];
+    })) : null;
     state.ocr.updatedAt = Date.now();
     state.ocr.source = typeof body.source === 'string' ? body.source : 'ocr';
-    state.ocr.bars = bars;
+    if (hasBars) {
+      state.ocr.bars = bars;
+      state.ocr.barsAt = Date.now();
+    }
     const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
     if (num(body.goldBlue)) { state.ocr.goldBlue = Math.round(body.goldBlue); state.ocr.goldBlueAt = Date.now(); }
     if (num(body.goldRed)) { state.ocr.goldRed = Math.round(body.goldRed); state.ocr.goldRedAt = Date.now(); }
@@ -741,7 +748,7 @@ const server = http.createServer(async (req, res) => {
     if (num(body.redKills) && Number.isInteger(body.redKills)) state.ocr.redKills = body.redKills;
     if (typeof body.gameClock === 'string' && /^\d{1,3}:\d{2}$/.test(body.gameClock)) state.ocr.gameClock = body.gameClock;
     broadcast();
-    return sendJson(res, 200, { ok: true, count: bars.length });
+    return sendJson(res, 200, { ok: true, count: (hasBars ? bars : state.ocr.bars).length });
   }
 
   // Test/manual objective controls (useful when Live API isn't running or to override)

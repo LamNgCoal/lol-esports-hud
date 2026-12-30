@@ -76,7 +76,6 @@ Có thể override bằng `--api http://127.0.0.1:3088/lol/api/ocr`.
   "playerGoldRed": [18065, 17867, 17541, 17057, 17566],
   "csBlue": [48, 26, 28, 50, 40],
   "csRed": [45, 30, 63, 24, 30],
-  "bars": [],
   "namesBlue": "...",
   "namesRed": "..."
 }
@@ -114,8 +113,7 @@ csBlue=[48,26,28,50,40]  csRed=[45,30,63,24,30]
 
 ## Ghi chú
 
-- `bars: []` trong payload LoL sẽ không ghi đè HP/mana nếu server fallback; worker
-  hiện chỉ thay OCR chữ, chưa thay vision HP/mana/icon.
+- Worker **không gửi** `bars`; HP/mana/ultimate/spell vẫn lấy từ vision reader trong browser. Server giữ nguyên bars cũ khi payload thiếu field này. Chạy worker riêng mà không mở trang OCR vision thì HP/mana sẽ không có dữ liệu.
 - Tên tiếng Việt cần model `vi`/latin tốt hơn để đạt dấu chính xác; hiện worker
   vẫn trả `namesBlue`/`namesRed` nhưng server LoL chưa ingest field này.
 - Valorant/TFT chưa có endpoint HUD tương ứng; worker in payload generic.

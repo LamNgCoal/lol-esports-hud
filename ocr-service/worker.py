@@ -177,7 +177,10 @@ def build_payload(game: str, image: np.ndarray, cfg: dict[str, Any], engine, sou
         raw.append({"id": roi.get("id"), "target": target, "value": value})
 
     if game == "lol":
-        payload: dict[str, Any] = {"source": source, "bars": []}
+        # Do not send "bars": [] here: HP/mana/ult/spell bars come from the
+        # browser vision reader. The server preserves its last bars when this
+        # field is omitted; an empty array would clear them.
+        payload: dict[str, Any] = {"source": source}
         for key in ("goldBlue", "goldRed", "blueKills", "redKills", "gameClock"):
             if parsed.get(key) is not None:
                 payload[key] = parsed[key]
