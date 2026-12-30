@@ -11,6 +11,12 @@
   const capRed = document.createElement('canvas');
   const capBlueCtx = capBlue.getContext('2d', { willReadFrequently: true });
   const capRedCtx = capRed.getContext('2d', { willReadFrequently: true });
+  const goldCanvasBlue = document.createElement('canvas');
+  const goldCanvasRed = document.createElement('canvas');
+  // Keep these capture contexts non-software: the gold digits are tiny and
+  // willReadFrequently caused adjacent glyphs (4/6) to merge on video frames.
+  const goldCtxBlue = goldCanvasBlue.getContext('2d');
+  const goldCtxRed = goldCanvasRed.getContext('2d');
 
   let streaming = true;
   let sourceName = 'none';
@@ -21,6 +27,9 @@
   let crop = null;
   let lastVw = 0;
   let lastVh = 0;
+  let lastGoldCapture = 0;
+  let prevGold = { blue: null, red: null };
+  let acceptedGold = { blue: null, red: null };
 
   function drawBoxes(bars) {
     const vw = video.videoWidth || 1920;
@@ -108,6 +117,25 @@
     };
   }
 
+  function readTopGold() {
+    if (!window.GoldReader) return;
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh) return;
+    const rois = {
+      blue: { x: Math.round(vw * 800 / 1919), y: Math.round(vh * 15 / 1079), w: Math.max(20, Math.round(vw * 60 / 1919)), h: Math.max(12, Math.round(vh * 27 / 1079)) },
+      red: { x: Math.round(vw * 1104 / 1919), y: Math.round(vh * 15 / 1079), w: Math.max(20, Math.round(vw * 60 / 1919)), h: Math.max(12, Math.round(vh * 27 / 1079)) },
+    };
+    for (const side of ['blue', 'red']) {
+      const r = rois[side];
+      const view = side === 'blue'
+        ? grab(goldCanvasBlue, goldCtxBlue, r.x, r.y, r.w, r.h)
+        : grab(goldCanvasRed, goldCtxRed, r.x, r.y, r.w, r.h);
+      const out = window.GoldReader.readGold(view, side);
+      if (out && prevGold[side] === out.value) acceptedGold[side] = out.value;
+      prevGold[side] = out ? out.value : null;
+    }
+  }
+
   async function step() {
     if (busy || video.readyState < 2) return;
     if (!streaming || !window.HudVision) { latestBars = []; drawOverlay(); return; }
@@ -134,15 +162,20 @@
         ultReady: null,
       }));
 
+      const nowMs = performance.now();
+      if (nowMs - lastGoldCapture >= 500) { lastGoldCapture = nowMs; readTopGold(); }
       const okCount = bars.filter(b => b.hp != null).length;
       const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
       const lockText = window.HudVision.isLocked?.() ? 'layout đã khóa' : 'đang dò layout';
       $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr`;
 
+      const payload = { source: sourceName, bars };
+      if (acceptedGold.blue != null) payload.goldBlue = acceptedGold.blue;
+      if (acceptedGold.red != null) payload.goldRed = acceptedGold.red;
       fetch('api/ocr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source: sourceName, bars }),
+        body: JSON.stringify(payload),
       }).catch(() => {});
     } catch (e) {
       $('status').textContent = 'Lỗi OCR: ' + e.message;

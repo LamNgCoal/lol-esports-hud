@@ -8,11 +8,12 @@
 - Map icon summoner spell theo raw key API; thêm placeholder cho spell augment lạ (Ahri/ARAM Mayhem).
 - OCR nằm trong Control Room `#ocr`; Draft nằm trong Control Room `#draft`; dashboard gộp một link Control Room.
 
-### Gold diff & OCR hướng mới
-- Hiển thị chênh lệch vàng ở giữa dưới game clock.
-- Rollback hướng OCR bảng U; nguồn vàng sẽ là OCR hai số trên thanh spectator, gửi qua `/api/ocr` (`goldBlue/goldRed`).
-- OCR thanh trên/CS chưa tự động; cần ảnh full-frame 1920×1080 để đo ROI và làm template.
-
+### Gold OCR thanh trên
+- Rollback hướng OCR bảng U; đọc trực tiếp hai số vàng trên thanh spectator bằng template matching (0–9, `.`, `k`).
+- Gửi `goldBlue` / `goldRed` vào `/api/ocr` sau khi 2 lần đọc liên tiếp khớp.
+- Tạm bỏ hiển thị + vàng dưới game clock; sẽ bật lại khi ổn định.
+- Đã test end-to-end trên frame full 1919×1079: đọc 45.5k / 46.2k.
+- CS bảng dưới chưa làm; cần thêm bước OCR riêng.
 ### Kiểm thử
 - `hud/lol`: 10 test; `hud/draft`: 37 test; `hud` gateway: 3 test; `hud/aov`: 1 test.
 
