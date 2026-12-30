@@ -1,0 +1,2356 @@
+{
+  "source": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-summary.json",
+  "generatedAt": "2026-12-30T16:11:30Z",
+  "count": 261,
+  "champions": [
+    {
+      "id": 266,
+      "name": "Aatrox",
+      "alias": "Aatrox",
+      "file": "Aatrox.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/266/ability-icon/R",
+      "spellName": "World Ender",
+      "spellKey": "r"
+    },
+    {
+      "id": 60266,
+      "name": "Aatrox",
+      "alias": "Jade_Aatrox",
+      "file": "Jade_Aatrox.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60266/ability-icon/R",
+      "spellName": "Massacre",
+      "spellKey": "r"
+    },
+    {
+      "id": 103,
+      "name": "Ahri",
+      "alias": "Ahri",
+      "file": "Ahri.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/103/ability-icon/R",
+      "spellName": "Spirit Rush",
+      "spellKey": "r"
+    },
+    {
+      "id": 60103,
+      "name": "Ahri",
+      "alias": "Jade_Ahri",
+      "file": "Jade_Ahri.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60103/ability-icon/R",
+      "spellName": "Spirit Rush",
+      "spellKey": "r"
+    },
+    {
+      "id": 84,
+      "name": "Akali",
+      "alias": "Akali",
+      "file": "Akali.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/84/ability-icon/R",
+      "spellName": "Perfect Execution",
+      "spellKey": "r"
+    },
+    {
+      "id": 60084,
+      "name": "Akali",
+      "alias": "Jade_Akali",
+      "file": "Jade_Akali.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60084/ability-icon/R",
+      "spellName": "Shadow Dance",
+      "spellKey": "r"
+    },
+    {
+      "id": 166,
+      "name": "Akshan",
+      "alias": "Akshan",
+      "file": "Akshan.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/166/ability-icon/R",
+      "spellName": "Comeuppance",
+      "spellKey": "r"
+    },
+    {
+      "id": 12,
+      "name": "Alistar",
+      "alias": "Alistar",
+      "file": "Alistar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/12/ability-icon/R",
+      "spellName": "Unbreakable Will",
+      "spellKey": "r"
+    },
+    {
+      "id": 60012,
+      "name": "Alistar",
+      "alias": "Jade_Alistar",
+      "file": "Jade_Alistar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60012/ability-icon/R",
+      "spellName": "Unbreakable Will",
+      "spellKey": "r"
+    },
+    {
+      "id": 799,
+      "name": "Ambessa",
+      "alias": "Ambessa",
+      "file": "Ambessa.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/799/ability-icon/R",
+      "spellName": "Public Execution",
+      "spellKey": "r"
+    },
+    {
+      "id": 32,
+      "name": "Amumu",
+      "alias": "Amumu",
+      "file": "Amumu.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/32/ability-icon/R",
+      "spellName": "Curse of the Sad Mummy",
+      "spellKey": "r"
+    },
+    {
+      "id": 60032,
+      "name": "Amumu",
+      "alias": "Jade_Amumu",
+      "file": "Jade_Amumu.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60032/ability-icon/R",
+      "spellName": "Curse of the Sad Mummy",
+      "spellKey": "r"
+    },
+    {
+      "id": 34,
+      "name": "Anivia",
+      "alias": "Anivia",
+      "file": "Anivia.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/34/ability-icon/R",
+      "spellName": "Glacial Storm",
+      "spellKey": "r"
+    },
+    {
+      "id": 60034,
+      "name": "Anivia",
+      "alias": "Jade_Anivia",
+      "file": "Jade_Anivia.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60034/ability-icon/R",
+      "spellName": "Glacial Storm",
+      "spellKey": "r"
+    },
+    {
+      "id": 1,
+      "name": "Annie",
+      "alias": "Annie",
+      "file": "Annie.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/1/ability-icon/R",
+      "spellName": "Summon: Tibbers",
+      "spellKey": "r"
+    },
+    {
+      "id": 60001,
+      "name": "Annie",
+      "alias": "Jade_Annie",
+      "file": "Jade_Annie.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60001/ability-icon/R",
+      "spellName": "Summon: Tibbers",
+      "spellKey": "r"
+    },
+    {
+      "id": 523,
+      "name": "Aphelios",
+      "alias": "Aphelios",
+      "file": "Aphelios.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/523/ability-icon/R",
+      "spellName": "Moonlight Vigil",
+      "spellKey": "r"
+    },
+    {
+      "id": 22,
+      "name": "Ashe",
+      "alias": "Ashe",
+      "file": "Ashe.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/22/ability-icon/R",
+      "spellName": "Enchanted Crystal Arrow",
+      "spellKey": "r"
+    },
+    {
+      "id": 60022,
+      "name": "Ashe",
+      "alias": "Jade_Ashe",
+      "file": "Jade_Ashe.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60022/ability-icon/R",
+      "spellName": "Enchanted Crystal Arrow",
+      "spellKey": "r"
+    },
+    {
+      "id": 136,
+      "name": "Aurelion Sol",
+      "alias": "AurelionSol",
+      "file": "AurelionSol.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/136/ability-icon/R",
+      "spellName": "Falling Star / The Skies Descend",
+      "spellKey": "r"
+    },
+    {
+      "id": 893,
+      "name": "Aurora",
+      "alias": "Aurora",
+      "file": "Aurora.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/893/ability-icon/R",
+      "spellName": "Between Worlds",
+      "spellKey": "r"
+    },
+    {
+      "id": 268,
+      "name": "Azir",
+      "alias": "Azir",
+      "file": "Azir.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/268/ability-icon/R",
+      "spellName": "Emperor's Divide",
+      "spellKey": "r"
+    },
+    {
+      "id": 432,
+      "name": "Bard",
+      "alias": "Bard",
+      "file": "Bard.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/432/ability-icon/R",
+      "spellName": "Tempered Fate",
+      "spellKey": "r"
+    },
+    {
+      "id": 200,
+      "name": "Bel'Veth",
+      "alias": "Belveth",
+      "file": "Belveth.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/200/ability-icon/R",
+      "spellName": "Endless Banquet",
+      "spellKey": "r"
+    },
+    {
+      "id": 53,
+      "name": "Blitzcrank",
+      "alias": "Blitzcrank",
+      "file": "Blitzcrank.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/53/ability-icon/R",
+      "spellName": "Static Field",
+      "spellKey": "r"
+    },
+    {
+      "id": 60053,
+      "name": "Blitzcrank",
+      "alias": "Jade_Blitzcrank",
+      "file": "Jade_Blitzcrank.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60053/ability-icon/R",
+      "spellName": "Static Field",
+      "spellKey": "r"
+    },
+    {
+      "id": 63,
+      "name": "Brand",
+      "alias": "Brand",
+      "file": "Brand.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/63/ability-icon/R",
+      "spellName": "Pyroclasm",
+      "spellKey": "r"
+    },
+    {
+      "id": 60063,
+      "name": "Brand",
+      "alias": "Jade_Brand",
+      "file": "Jade_Brand.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60063/ability-icon/R",
+      "spellName": "Pyroclasm",
+      "spellKey": "r"
+    },
+    {
+      "id": 201,
+      "name": "Braum",
+      "alias": "Braum",
+      "file": "Braum.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/201/ability-icon/R",
+      "spellName": "Glacial Fissure",
+      "spellKey": "r"
+    },
+    {
+      "id": 233,
+      "name": "Briar",
+      "alias": "Briar",
+      "file": "Briar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/233/ability-icon/R",
+      "spellName": "Certain Death",
+      "spellKey": "r"
+    },
+    {
+      "id": 51,
+      "name": "Caitlyn",
+      "alias": "Caitlyn",
+      "file": "Caitlyn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/51/ability-icon/R",
+      "spellName": "Ace in the Hole",
+      "spellKey": "r"
+    },
+    {
+      "id": 60051,
+      "name": "Caitlyn",
+      "alias": "Jade_Caitlyn",
+      "file": "Jade_Caitlyn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60051/ability-icon/R",
+      "spellName": "Ace in the Hole",
+      "spellKey": "r"
+    },
+    {
+      "id": 164,
+      "name": "Camille",
+      "alias": "Camille",
+      "file": "Camille.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/164/ability-icon/R",
+      "spellName": "The Hextech Ultimatum",
+      "spellKey": "r"
+    },
+    {
+      "id": 69,
+      "name": "Cassiopeia",
+      "alias": "Cassiopeia",
+      "file": "Cassiopeia.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/69/ability-icon/R",
+      "spellName": "Petrifying Gaze",
+      "spellKey": "r"
+    },
+    {
+      "id": 31,
+      "name": "Cho'Gath",
+      "alias": "Chogath",
+      "file": "Chogath.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/31/ability-icon/R",
+      "spellName": "Feast",
+      "spellKey": "r"
+    },
+    {
+      "id": 60031,
+      "name": "Cho'Gath",
+      "alias": "Jade_Chogath",
+      "file": "Jade_Chogath.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60031/ability-icon/R",
+      "spellName": "Feast",
+      "spellKey": "r"
+    },
+    {
+      "id": 42,
+      "name": "Corki",
+      "alias": "Corki",
+      "file": "Corki.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/42/ability-icon/R",
+      "spellName": "Missile Barrage",
+      "spellKey": "r"
+    },
+    {
+      "id": 60042,
+      "name": "Corki",
+      "alias": "Jade_Corki",
+      "file": "Jade_Corki.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60042/ability-icon/R",
+      "spellName": "Missile Barrage",
+      "spellKey": "r"
+    },
+    {
+      "id": 122,
+      "name": "Darius",
+      "alias": "Darius",
+      "file": "Darius.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/122/ability-icon/R",
+      "spellName": "Noxian Guillotine",
+      "spellKey": "r"
+    },
+    {
+      "id": 131,
+      "name": "Diana",
+      "alias": "Diana",
+      "file": "Diana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/131/ability-icon/R",
+      "spellName": "Moonfall",
+      "spellKey": "r"
+    },
+    {
+      "id": 36,
+      "name": "Dr. Mundo",
+      "alias": "DrMundo",
+      "file": "DrMundo.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/36/ability-icon/R",
+      "spellName": "Maximum Dosage",
+      "spellKey": "r"
+    },
+    {
+      "id": 60036,
+      "name": "Dr. Mundo",
+      "alias": "Jade_DrMundo",
+      "file": "Jade_DrMundo.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60036/ability-icon/R",
+      "spellName": "Sadism",
+      "spellKey": "r"
+    },
+    {
+      "id": 119,
+      "name": "Draven",
+      "alias": "Draven",
+      "file": "Draven.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/119/ability-icon/R",
+      "spellName": "Whirling Death",
+      "spellKey": "r"
+    },
+    {
+      "id": 245,
+      "name": "Ekko",
+      "alias": "Ekko",
+      "file": "Ekko.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/245/ability-icon/R",
+      "spellName": "Chronobreak",
+      "spellKey": "r"
+    },
+    {
+      "id": 60,
+      "name": "Elise",
+      "alias": "Elise",
+      "file": "Elise.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60/ability-icon/R",
+      "spellName": "Spider Form",
+      "spellKey": "r"
+    },
+    {
+      "id": 60060,
+      "name": "Elise",
+      "alias": "Jade_Elise",
+      "file": "Jade_Elise.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60060/ability-icon/R",
+      "spellName": "Spider Form",
+      "spellKey": "r"
+    },
+    {
+      "id": 28,
+      "name": "Evelynn",
+      "alias": "Evelynn",
+      "file": "Evelynn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/28/ability-icon/R",
+      "spellName": "Last Caress",
+      "spellKey": "r"
+    },
+    {
+      "id": 60028,
+      "name": "Evelynn",
+      "alias": "Jade_Evelynn",
+      "file": "Jade_Evelynn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60028/ability-icon/R",
+      "spellName": "Agony's Embrace",
+      "spellKey": "r"
+    },
+    {
+      "id": 81,
+      "name": "Ezreal",
+      "alias": "Ezreal",
+      "file": "Ezreal.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/81/ability-icon/R",
+      "spellName": "Trueshot Barrage",
+      "spellKey": "r"
+    },
+    {
+      "id": 60081,
+      "name": "Ezreal",
+      "alias": "Jade_Ezreal",
+      "file": "Jade_Ezreal.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60081/ability-icon/R",
+      "spellName": "Trueshot Barrage",
+      "spellKey": "r"
+    },
+    {
+      "id": 9,
+      "name": "Fiddlesticks",
+      "alias": "FiddleSticks",
+      "file": "FiddleSticks.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/9/ability-icon/R",
+      "spellName": "Crowstorm",
+      "spellKey": "r"
+    },
+    {
+      "id": 60009,
+      "name": "Fiddlesticks",
+      "alias": "Jade_Fiddlesticks",
+      "file": "Jade_Fiddlesticks.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60009/ability-icon/R",
+      "spellName": "Crowstorm",
+      "spellKey": "r"
+    },
+    {
+      "id": 114,
+      "name": "Fiora",
+      "alias": "Fiora",
+      "file": "Fiora.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/114/ability-icon/R",
+      "spellName": "Grand Challenge",
+      "spellKey": "r"
+    },
+    {
+      "id": 60114,
+      "name": "Fiora",
+      "alias": "Jade_Fiora",
+      "file": "Jade_Fiora.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60114/ability-icon/R",
+      "spellName": "Blade Waltz",
+      "spellKey": "r"
+    },
+    {
+      "id": 105,
+      "name": "Fizz",
+      "alias": "Fizz",
+      "file": "Fizz.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/105/ability-icon/R",
+      "spellName": "Chum the Waters",
+      "spellKey": "r"
+    },
+    {
+      "id": 60105,
+      "name": "Fizz",
+      "alias": "Jade_Fizz",
+      "file": "Jade_Fizz.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60105/ability-icon/R",
+      "spellName": "Chum the Waters",
+      "spellKey": "r"
+    },
+    {
+      "id": 3,
+      "name": "Galio",
+      "alias": "Galio",
+      "file": "Galio.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/3/ability-icon/R",
+      "spellName": "Hero's Entrance",
+      "spellKey": "r"
+    },
+    {
+      "id": 60003,
+      "name": "Galio",
+      "alias": "Jade_Galio",
+      "file": "Jade_Galio.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60003/ability-icon/R",
+      "spellName": "Idol of Durand",
+      "spellKey": "r"
+    },
+    {
+      "id": 41,
+      "name": "Gangplank",
+      "alias": "Gangplank",
+      "file": "Gangplank.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/41/ability-icon/R",
+      "spellName": "Cannon Barrage",
+      "spellKey": "r"
+    },
+    {
+      "id": 60041,
+      "name": "Gangplank",
+      "alias": "Jade_Gangplank",
+      "file": "Jade_Gangplank.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60041/ability-icon/R",
+      "spellName": "Cannon Barrage",
+      "spellKey": "r"
+    },
+    {
+      "id": 86,
+      "name": "Garen",
+      "alias": "Garen",
+      "file": "Garen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/86/ability-icon/R",
+      "spellName": "Demacian Justice",
+      "spellKey": "r"
+    },
+    {
+      "id": 60086,
+      "name": "Garen",
+      "alias": "Jade_Garen",
+      "file": "Jade_Garen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60086/ability-icon/R",
+      "spellName": "Demacian Justice",
+      "spellKey": "r"
+    },
+    {
+      "id": 150,
+      "name": "Gnar",
+      "alias": "Gnar",
+      "file": "Gnar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/150/ability-icon/R",
+      "spellName": "GNAR!",
+      "spellKey": "r"
+    },
+    {
+      "id": 79,
+      "name": "Gragas",
+      "alias": "Gragas",
+      "file": "Gragas.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/79/ability-icon/R",
+      "spellName": "Explosive Cask",
+      "spellKey": "r"
+    },
+    {
+      "id": 60079,
+      "name": "Gragas",
+      "alias": "Jade_Gragas",
+      "file": "Jade_Gragas.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60079/ability-icon/R",
+      "spellName": "Explosive Cask",
+      "spellKey": "r"
+    },
+    {
+      "id": 104,
+      "name": "Graves",
+      "alias": "Graves",
+      "file": "Graves.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/104/ability-icon/R",
+      "spellName": "Collateral Damage",
+      "spellKey": "r"
+    },
+    {
+      "id": 60104,
+      "name": "Graves",
+      "alias": "Jade_Graves",
+      "file": "Jade_Graves.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60104/ability-icon/R",
+      "spellName": "Collateral Damage",
+      "spellKey": "r"
+    },
+    {
+      "id": 887,
+      "name": "Gwen",
+      "alias": "Gwen",
+      "file": "Gwen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/887/ability-icon/R",
+      "spellName": "Needlework",
+      "spellKey": "r"
+    },
+    {
+      "id": 120,
+      "name": "Hecarim",
+      "alias": "Hecarim",
+      "file": "Hecarim.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/120/ability-icon/R",
+      "spellName": "Onslaught of Shadows",
+      "spellKey": "r"
+    },
+    {
+      "id": 60120,
+      "name": "Hecarim",
+      "alias": "Jade_Hecarim",
+      "file": "Jade_Hecarim.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60120/ability-icon/R",
+      "spellName": "Onslaught of Shadows",
+      "spellKey": "r"
+    },
+    {
+      "id": 74,
+      "name": "Heimerdinger",
+      "alias": "Heimerdinger",
+      "file": "Heimerdinger.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/74/ability-icon/R",
+      "spellName": "UPGRADE!!!",
+      "spellKey": "r"
+    },
+    {
+      "id": 60074,
+      "name": "Heimerdinger",
+      "alias": "Jade_Heimerdinger",
+      "file": "Jade_Heimerdinger.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60074/ability-icon/R",
+      "spellName": "UPGRADE!!!",
+      "spellKey": "r"
+    },
+    {
+      "id": 910,
+      "name": "Hwei",
+      "alias": "Hwei",
+      "file": "Hwei.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/910/ability-icon/R",
+      "spellName": "Spiraling Despair",
+      "spellKey": "r"
+    },
+    {
+      "id": 420,
+      "name": "Illaoi",
+      "alias": "Illaoi",
+      "file": "Illaoi.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/420/ability-icon/R",
+      "spellName": "Leap of Faith",
+      "spellKey": "r"
+    },
+    {
+      "id": 39,
+      "name": "Irelia",
+      "alias": "Irelia",
+      "file": "Irelia.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/39/ability-icon/R",
+      "spellName": "Vanguard's Edge",
+      "spellKey": "r"
+    },
+    {
+      "id": 60039,
+      "name": "Irelia",
+      "alias": "Jade_Irelia",
+      "file": "Jade_Irelia.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60039/ability-icon/R",
+      "spellName": "Transcendent Blades",
+      "spellKey": "r"
+    },
+    {
+      "id": 427,
+      "name": "Ivern",
+      "alias": "Ivern",
+      "file": "Ivern.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/427/ability-icon/R",
+      "spellName": "Daisy!",
+      "spellKey": "r"
+    },
+    {
+      "id": 40,
+      "name": "Janna",
+      "alias": "Janna",
+      "file": "Janna.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/40/ability-icon/R",
+      "spellName": "Monsoon",
+      "spellKey": "r"
+    },
+    {
+      "id": 60040,
+      "name": "Janna",
+      "alias": "Jade_Janna",
+      "file": "Jade_Janna.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60040/ability-icon/R",
+      "spellName": "Monsoon",
+      "spellKey": "r"
+    },
+    {
+      "id": 59,
+      "name": "Jarvan IV",
+      "alias": "JarvanIV",
+      "file": "JarvanIV.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/59/ability-icon/R",
+      "spellName": "Cataclysm",
+      "spellKey": "r"
+    },
+    {
+      "id": 60059,
+      "name": "Jarvan IV",
+      "alias": "Jade_JarvanIV",
+      "file": "Jade_JarvanIV.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60059/ability-icon/R",
+      "spellName": "Cataclysm",
+      "spellKey": "r"
+    },
+    {
+      "id": 24,
+      "name": "Jax",
+      "alias": "Jax",
+      "file": "Jax.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/24/ability-icon/R",
+      "spellName": "Grandmaster-at-Arms",
+      "spellKey": "r"
+    },
+    {
+      "id": 60024,
+      "name": "Jax",
+      "alias": "Jade_Jax",
+      "file": "Jade_Jax.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60024/ability-icon/R",
+      "spellName": "Relentless Assault",
+      "spellKey": "r"
+    },
+    {
+      "id": 126,
+      "name": "Jayce",
+      "alias": "Jayce",
+      "file": "Jayce.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/126/ability-icon/R",
+      "spellName": "Mercury Cannon / Mercury Hammer",
+      "spellKey": "r"
+    },
+    {
+      "id": 202,
+      "name": "Jhin",
+      "alias": "Jhin",
+      "file": "Jhin.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/202/ability-icon/R",
+      "spellName": "Curtain Call",
+      "spellKey": "r"
+    },
+    {
+      "id": 222,
+      "name": "Jinx",
+      "alias": "Jinx",
+      "file": "Jinx.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/222/ability-icon/R",
+      "spellName": "Super Mega Death Rocket!",
+      "spellKey": "r"
+    },
+    {
+      "id": 897,
+      "name": "K'Sante",
+      "alias": "KSante",
+      "file": "KSante.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/897/ability-icon/R",
+      "spellName": "All Out",
+      "spellKey": "r"
+    },
+    {
+      "id": 145,
+      "name": "Kai'Sa",
+      "alias": "Kaisa",
+      "file": "Kaisa.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/145/ability-icon/R",
+      "spellName": "Killer Instinct",
+      "spellKey": "r"
+    },
+    {
+      "id": 429,
+      "name": "Kalista",
+      "alias": "Kalista",
+      "file": "Kalista.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/429/ability-icon/R",
+      "spellName": "Fate's Call",
+      "spellKey": "r"
+    },
+    {
+      "id": 43,
+      "name": "Karma",
+      "alias": "Karma",
+      "file": "Karma.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/43/ability-icon/R",
+      "spellName": "Mantra",
+      "spellKey": "r"
+    },
+    {
+      "id": 60043,
+      "name": "Karma",
+      "alias": "Jade_Karma",
+      "file": "Jade_Karma.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60043/ability-icon/R",
+      "spellName": "Mantra",
+      "spellKey": "r"
+    },
+    {
+      "id": 30,
+      "name": "Karthus",
+      "alias": "Karthus",
+      "file": "Karthus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/30/ability-icon/R",
+      "spellName": "Requiem",
+      "spellKey": "r"
+    },
+    {
+      "id": 60030,
+      "name": "Karthus",
+      "alias": "Jade_Karthus",
+      "file": "Jade_Karthus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60030/ability-icon/R",
+      "spellName": "Requiem",
+      "spellKey": "r"
+    },
+    {
+      "id": 38,
+      "name": "Kassadin",
+      "alias": "Kassadin",
+      "file": "Kassadin.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/38/ability-icon/R",
+      "spellName": "Riftwalk",
+      "spellKey": "r"
+    },
+    {
+      "id": 60038,
+      "name": "Kassadin",
+      "alias": "Jade_Kassadin",
+      "file": "Jade_Kassadin.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60038/ability-icon/R",
+      "spellName": "Riftwalk",
+      "spellKey": "r"
+    },
+    {
+      "id": 55,
+      "name": "Katarina",
+      "alias": "Katarina",
+      "file": "Katarina.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/55/ability-icon/R",
+      "spellName": "Death Lotus",
+      "spellKey": "r"
+    },
+    {
+      "id": 60055,
+      "name": "Katarina",
+      "alias": "Jade_Katarina",
+      "file": "Jade_Katarina.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60055/ability-icon/R",
+      "spellName": "Death Lotus",
+      "spellKey": "r"
+    },
+    {
+      "id": 10,
+      "name": "Kayle",
+      "alias": "Kayle",
+      "file": "Kayle.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/10/ability-icon/R",
+      "spellName": "Divine Judgment",
+      "spellKey": "r"
+    },
+    {
+      "id": 60010,
+      "name": "Kayle",
+      "alias": "Jade_Kayle",
+      "file": "Jade_Kayle.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60010/ability-icon/R",
+      "spellName": "Intervention",
+      "spellKey": "r"
+    },
+    {
+      "id": 141,
+      "name": "Kayn",
+      "alias": "Kayn",
+      "file": "Kayn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/141/ability-icon/R",
+      "spellName": "Umbral Trespass",
+      "spellKey": "r"
+    },
+    {
+      "id": 85,
+      "name": "Kennen",
+      "alias": "Kennen",
+      "file": "Kennen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/85/ability-icon/R",
+      "spellName": "Slicing Maelstrom",
+      "spellKey": "r"
+    },
+    {
+      "id": 60085,
+      "name": "Kennen",
+      "alias": "Jade_Kennen",
+      "file": "Jade_Kennen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60085/ability-icon/R",
+      "spellName": "Slicing Maelstrom",
+      "spellKey": "r"
+    },
+    {
+      "id": 121,
+      "name": "Kha'Zix",
+      "alias": "Khazix",
+      "file": "Khazix.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/121/ability-icon/R",
+      "spellName": "Void Assault",
+      "spellKey": "r"
+    },
+    {
+      "id": 203,
+      "name": "Kindred",
+      "alias": "Kindred",
+      "file": "Kindred.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/203/ability-icon/R",
+      "spellName": "Lamb's Respite",
+      "spellKey": "r"
+    },
+    {
+      "id": 240,
+      "name": "Kled",
+      "alias": "Kled",
+      "file": "Kled.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/240/ability-icon/R",
+      "spellName": "Chaaaaaaaarge!!!",
+      "spellKey": "r"
+    },
+    {
+      "id": 96,
+      "name": "Kog'Maw",
+      "alias": "KogMaw",
+      "file": "KogMaw.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/96/ability-icon/R",
+      "spellName": "Living Artillery",
+      "spellKey": "r"
+    },
+    {
+      "id": 60096,
+      "name": "Kog'Maw",
+      "alias": "Jade_KogMaw",
+      "file": "Jade_KogMaw.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60096/ability-icon/R",
+      "spellName": "Living Artillery",
+      "spellKey": "r"
+    },
+    {
+      "id": 7,
+      "name": "LeBlanc",
+      "alias": "Leblanc",
+      "file": "Leblanc.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/7/ability-icon/R",
+      "spellName": "Mimic",
+      "spellKey": "r"
+    },
+    {
+      "id": 64,
+      "name": "Lee Sin",
+      "alias": "LeeSin",
+      "file": "LeeSin.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/64/ability-icon/R",
+      "spellName": "Dragon's Rage",
+      "spellKey": "r"
+    },
+    {
+      "id": 60064,
+      "name": "Lee Sin",
+      "alias": "Jade_LeeSin",
+      "file": "Jade_LeeSin.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60064/ability-icon/R",
+      "spellName": "Dragon's Rage",
+      "spellKey": "r"
+    },
+    {
+      "id": 89,
+      "name": "Leona",
+      "alias": "Leona",
+      "file": "Leona.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/89/ability-icon/R",
+      "spellName": "Solar Flare",
+      "spellKey": "r"
+    },
+    {
+      "id": 60089,
+      "name": "Leona",
+      "alias": "Jade_Leona",
+      "file": "Jade_Leona.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60089/ability-icon/R",
+      "spellName": "Solar Flare",
+      "spellKey": "r"
+    },
+    {
+      "id": 876,
+      "name": "Lillia",
+      "alias": "Lillia",
+      "file": "Lillia.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/876/ability-icon/R",
+      "spellName": "Lilting Lullaby",
+      "spellKey": "r"
+    },
+    {
+      "id": 127,
+      "name": "Lissandra",
+      "alias": "Lissandra",
+      "file": "Lissandra.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/127/ability-icon/R",
+      "spellName": "Frozen Tomb",
+      "spellKey": "r"
+    },
+    {
+      "id": 805,
+      "name": "Locke",
+      "alias": "Locke",
+      "file": "Locke.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/805/ability-icon/R",
+      "spellName": "Purgatory",
+      "spellKey": "r"
+    },
+    {
+      "id": 236,
+      "name": "Lucian",
+      "alias": "Lucian",
+      "file": "Lucian.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/236/ability-icon/R",
+      "spellName": "The Culling",
+      "spellKey": "r"
+    },
+    {
+      "id": 60236,
+      "name": "Lucian",
+      "alias": "Jade_Lucian",
+      "file": "Jade_Lucian.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60236/ability-icon/R",
+      "spellName": "The Culling",
+      "spellKey": "r"
+    },
+    {
+      "id": 117,
+      "name": "Lulu",
+      "alias": "Lulu",
+      "file": "Lulu.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/117/ability-icon/R",
+      "spellName": "Wild Growth",
+      "spellKey": "r"
+    },
+    {
+      "id": 60117,
+      "name": "Lulu",
+      "alias": "Jade_Lulu",
+      "file": "Jade_Lulu.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60117/ability-icon/R",
+      "spellName": "Wild Growth",
+      "spellKey": "r"
+    },
+    {
+      "id": 99,
+      "name": "Lux",
+      "alias": "Lux",
+      "file": "Lux.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/99/ability-icon/R",
+      "spellName": "Final Spark",
+      "spellKey": "r"
+    },
+    {
+      "id": 60099,
+      "name": "Lux",
+      "alias": "Jade_Lux",
+      "file": "Jade_Lux.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60099/ability-icon/R",
+      "spellName": "Finales Funkeln",
+      "spellKey": "r"
+    },
+    {
+      "id": 54,
+      "name": "Malphite",
+      "alias": "Malphite",
+      "file": "Malphite.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/54/ability-icon/R",
+      "spellName": "Unstoppable Force",
+      "spellKey": "r"
+    },
+    {
+      "id": 60054,
+      "name": "Malphite",
+      "alias": "Jade_Malphite",
+      "file": "Jade_Malphite.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60054/ability-icon/R",
+      "spellName": "Unstoppable Force",
+      "spellKey": "r"
+    },
+    {
+      "id": 90,
+      "name": "Malzahar",
+      "alias": "Malzahar",
+      "file": "Malzahar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/90/ability-icon/R",
+      "spellName": "Nether Grasp",
+      "spellKey": "r"
+    },
+    {
+      "id": 60090,
+      "name": "Malzahar",
+      "alias": "Jade_Malzahar",
+      "file": "Jade_Malzahar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60090/ability-icon/R",
+      "spellName": "Nether Grasp",
+      "spellKey": "r"
+    },
+    {
+      "id": 57,
+      "name": "Maokai",
+      "alias": "Maokai",
+      "file": "Maokai.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/57/ability-icon/R",
+      "spellName": "Nature's Grasp",
+      "spellKey": "r"
+    },
+    {
+      "id": 11,
+      "name": "Master Yi",
+      "alias": "MasterYi",
+      "file": "MasterYi.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/11/ability-icon/R",
+      "spellName": "Highlander",
+      "spellKey": "r"
+    },
+    {
+      "id": 60011,
+      "name": "Master Yi",
+      "alias": "Jade_MasterYi",
+      "file": "Jade_MasterYi.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60011/ability-icon/R",
+      "spellName": "Highlander",
+      "spellKey": "r"
+    },
+    {
+      "id": 800,
+      "name": "Mel",
+      "alias": "Mel",
+      "file": "Mel.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/800/ability-icon/R",
+      "spellName": "Golden Eclipse",
+      "spellKey": "r"
+    },
+    {
+      "id": 902,
+      "name": "Milio",
+      "alias": "Milio",
+      "file": "Milio.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/902/ability-icon/R",
+      "spellName": "Breath of Life",
+      "spellKey": "r"
+    },
+    {
+      "id": 21,
+      "name": "Miss Fortune",
+      "alias": "MissFortune",
+      "file": "MissFortune.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/21/ability-icon/R",
+      "spellName": "Bullet Time",
+      "spellKey": "r"
+    },
+    {
+      "id": 60021,
+      "name": "Miss Fortune",
+      "alias": "Jade_MissFortune",
+      "file": "Jade_MissFortune.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60021/ability-icon/R",
+      "spellName": "Bullet Time",
+      "spellKey": "r"
+    },
+    {
+      "id": 82,
+      "name": "Mordekaiser",
+      "alias": "Mordekaiser",
+      "file": "Mordekaiser.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/82/ability-icon/R",
+      "spellName": "Realm of Death",
+      "spellKey": "r"
+    },
+    {
+      "id": 60082,
+      "name": "Mordekaiser",
+      "alias": "Jade_Mordekaiser",
+      "file": "Jade_Mordekaiser.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60082/ability-icon/R",
+      "spellName": "Children of the Grave",
+      "spellKey": "r"
+    },
+    {
+      "id": 25,
+      "name": "Morgana",
+      "alias": "Morgana",
+      "file": "Morgana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/25/ability-icon/R",
+      "spellName": "Soul Shackles",
+      "spellKey": "r"
+    },
+    {
+      "id": 60025,
+      "name": "Morgana",
+      "alias": "Jade_Morgana",
+      "file": "Jade_Morgana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60025/ability-icon/R",
+      "spellName": "Soul Shackles",
+      "spellKey": "r"
+    },
+    {
+      "id": 950,
+      "name": "Naafiri",
+      "alias": "Naafiri",
+      "file": "Naafiri.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/950/ability-icon/R",
+      "spellName": "Hounds' Pursuit",
+      "spellKey": "r"
+    },
+    {
+      "id": 267,
+      "name": "Nami",
+      "alias": "Nami",
+      "file": "Nami.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/267/ability-icon/R",
+      "spellName": "Tidal Wave",
+      "spellKey": "r"
+    },
+    {
+      "id": 60267,
+      "name": "Nami",
+      "alias": "Jade_Nami",
+      "file": "Jade_Nami.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60267/ability-icon/R",
+      "spellName": "Tidal Wave",
+      "spellKey": "r"
+    },
+    {
+      "id": 75,
+      "name": "Nasus",
+      "alias": "Nasus",
+      "file": "Nasus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/75/ability-icon/R",
+      "spellName": "Fury of the Sands",
+      "spellKey": "r"
+    },
+    {
+      "id": 60075,
+      "name": "Nasus",
+      "alias": "Jade_Nasus",
+      "file": "Jade_Nasus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60075/ability-icon/R",
+      "spellName": "Fury of the Sands",
+      "spellKey": "r"
+    },
+    {
+      "id": 111,
+      "name": "Nautilus",
+      "alias": "Nautilus",
+      "file": "Nautilus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/111/ability-icon/R",
+      "spellName": "Depth Charge",
+      "spellKey": "r"
+    },
+    {
+      "id": 60111,
+      "name": "Nautilus",
+      "alias": "Jade_Nautilus",
+      "file": "Jade_Nautilus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60111/ability-icon/R",
+      "spellName": "Depth Charge",
+      "spellKey": "r"
+    },
+    {
+      "id": 518,
+      "name": "Neeko",
+      "alias": "Neeko",
+      "file": "Neeko.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/518/ability-icon/R",
+      "spellName": "Pop Blossom",
+      "spellKey": "r"
+    },
+    {
+      "id": 76,
+      "name": "Nidalee",
+      "alias": "Nidalee",
+      "file": "Nidalee.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/76/ability-icon/R",
+      "spellName": "Aspect Of The Cougar",
+      "spellKey": "r"
+    },
+    {
+      "id": 60076,
+      "name": "Nidalee",
+      "alias": "Jade_Nidalee",
+      "file": "Jade_Nidalee.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60076/ability-icon/R",
+      "spellName": "Aspect Of The Cougar",
+      "spellKey": "r"
+    },
+    {
+      "id": 895,
+      "name": "Nilah",
+      "alias": "Nilah",
+      "file": "Nilah.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/895/ability-icon/R",
+      "spellName": "Apotheosis",
+      "spellKey": "r"
+    },
+    {
+      "id": 56,
+      "name": "Nocturne",
+      "alias": "Nocturne",
+      "file": "Nocturne.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/56/ability-icon/R",
+      "spellName": "Paranoia",
+      "spellKey": "r"
+    },
+    {
+      "id": 20,
+      "name": "Nunu & Willump",
+      "alias": "Nunu",
+      "file": "Nunu.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/20/ability-icon/R",
+      "spellName": "Absolute Zero",
+      "spellKey": "r"
+    },
+    {
+      "id": 60020,
+      "name": "Nunu & Willump",
+      "alias": "Jade_Nunu",
+      "file": "Jade_Nunu.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60020/ability-icon/R",
+      "spellName": "Absolute Zero",
+      "spellKey": "r"
+    },
+    {
+      "id": 2,
+      "name": "Olaf",
+      "alias": "Olaf",
+      "file": "Olaf.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/2/ability-icon/R",
+      "spellName": "Ragnarok",
+      "spellKey": "r"
+    },
+    {
+      "id": 60002,
+      "name": "Olaf",
+      "alias": "Jade_Olaf",
+      "file": "Jade_Olaf.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60002/ability-icon/R",
+      "spellName": "Ragnarok",
+      "spellKey": "r"
+    },
+    {
+      "id": 61,
+      "name": "Orianna",
+      "alias": "Orianna",
+      "file": "Orianna.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/61/ability-icon/R",
+      "spellName": "Command: Shockwave",
+      "spellKey": "r"
+    },
+    {
+      "id": 516,
+      "name": "Ornn",
+      "alias": "Ornn",
+      "file": "Ornn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/516/ability-icon/R",
+      "spellName": "Call of the Forge God",
+      "spellKey": "r"
+    },
+    {
+      "id": 80,
+      "name": "Pantheon",
+      "alias": "Pantheon",
+      "file": "Pantheon.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/80/ability-icon/R",
+      "spellName": "Grand Starfall",
+      "spellKey": "r"
+    },
+    {
+      "id": 60080,
+      "name": "Pantheon",
+      "alias": "Jade_Pantheon",
+      "file": "Jade_Pantheon.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60080/ability-icon/R",
+      "spellName": "Grand Skyfall",
+      "spellKey": "r"
+    },
+    {
+      "id": 78,
+      "name": "Poppy",
+      "alias": "Poppy",
+      "file": "Poppy.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/78/ability-icon/R",
+      "spellName": "Keeper's Verdict",
+      "spellKey": "r"
+    },
+    {
+      "id": 60078,
+      "name": "Poppy",
+      "alias": "Jade_Poppy",
+      "file": "Jade_Poppy.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60078/ability-icon/R",
+      "spellName": "Diplomatic Immunity",
+      "spellKey": "r"
+    },
+    {
+      "id": 555,
+      "name": "Pyke",
+      "alias": "Pyke",
+      "file": "Pyke.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/555/ability-icon/R",
+      "spellName": "Death From Below",
+      "spellKey": "r"
+    },
+    {
+      "id": 246,
+      "name": "Qiyana",
+      "alias": "Qiyana",
+      "file": "Qiyana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/246/ability-icon/R",
+      "spellName": "Supreme Display of Talent",
+      "spellKey": "r"
+    },
+    {
+      "id": 133,
+      "name": "Quinn",
+      "alias": "Quinn",
+      "file": "Quinn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/133/ability-icon/R",
+      "spellName": "Behind Enemy Lines",
+      "spellKey": "r"
+    },
+    {
+      "id": 60133,
+      "name": "Quinn",
+      "alias": "Jade_Quinn",
+      "file": "Jade_Quinn.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60133/ability-icon/R",
+      "spellName": "Tag Team",
+      "spellKey": "r"
+    },
+    {
+      "id": 497,
+      "name": "Rakan",
+      "alias": "Rakan",
+      "file": "Rakan.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/497/ability-icon/R",
+      "spellName": "The Quickness",
+      "spellKey": "r"
+    },
+    {
+      "id": 33,
+      "name": "Rammus",
+      "alias": "Rammus",
+      "file": "Rammus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/33/ability-icon/R",
+      "spellName": "Soaring Slam",
+      "spellKey": "r"
+    },
+    {
+      "id": 60033,
+      "name": "Rammus",
+      "alias": "Jade_Rammus",
+      "file": "Jade_Rammus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60033/ability-icon/R",
+      "spellName": "Tremors",
+      "spellKey": "r"
+    },
+    {
+      "id": 421,
+      "name": "Rek'Sai",
+      "alias": "RekSai",
+      "file": "RekSai.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/421/ability-icon/R",
+      "spellName": "Void Rush",
+      "spellKey": "r"
+    },
+    {
+      "id": 526,
+      "name": "Rell",
+      "alias": "Rell",
+      "file": "Rell.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/526/ability-icon/R",
+      "spellName": "Magnet Storm",
+      "spellKey": "r"
+    },
+    {
+      "id": 888,
+      "name": "Renata Glasc",
+      "alias": "Renata",
+      "file": "Renata.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/888/ability-icon/R",
+      "spellName": "Hostile Takeover",
+      "spellKey": "r"
+    },
+    {
+      "id": 58,
+      "name": "Renekton",
+      "alias": "Renekton",
+      "file": "Renekton.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/58/ability-icon/R",
+      "spellName": "Dominus",
+      "spellKey": "r"
+    },
+    {
+      "id": 107,
+      "name": "Rengar",
+      "alias": "Rengar",
+      "file": "Rengar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/107/ability-icon/R",
+      "spellName": "Thrill of the Hunt",
+      "spellKey": "r"
+    },
+    {
+      "id": 92,
+      "name": "Riven",
+      "alias": "Riven",
+      "file": "Riven.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/92/ability-icon/R",
+      "spellName": "Blade of the Exile",
+      "spellKey": "r"
+    },
+    {
+      "id": 68,
+      "name": "Rumble",
+      "alias": "Rumble",
+      "file": "Rumble.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/68/ability-icon/R",
+      "spellName": "The Equalizer",
+      "spellKey": "r"
+    },
+    {
+      "id": 13,
+      "name": "Ryze",
+      "alias": "Ryze",
+      "file": "Ryze.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/13/ability-icon/R",
+      "spellName": "Realm Warp",
+      "spellKey": "r"
+    },
+    {
+      "id": 60013,
+      "name": "Ryze",
+      "alias": "Jade_Ryze",
+      "file": "Jade_Ryze.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60013/ability-icon/R",
+      "spellName": "Desperate Power",
+      "spellKey": "r"
+    },
+    {
+      "id": 360,
+      "name": "Samira",
+      "alias": "Samira",
+      "file": "Samira.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/360/ability-icon/R",
+      "spellName": "Inferno Trigger",
+      "spellKey": "r"
+    },
+    {
+      "id": 113,
+      "name": "Sejuani",
+      "alias": "Sejuani",
+      "file": "Sejuani.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/113/ability-icon/R",
+      "spellName": "Glacial Prison",
+      "spellKey": "r"
+    },
+    {
+      "id": 235,
+      "name": "Senna",
+      "alias": "Senna",
+      "file": "Senna.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/235/ability-icon/R",
+      "spellName": "Dawning Shadow",
+      "spellKey": "r"
+    },
+    {
+      "id": 147,
+      "name": "Seraphine",
+      "alias": "Seraphine",
+      "file": "Seraphine.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/147/ability-icon/R",
+      "spellName": "Encore",
+      "spellKey": "r"
+    },
+    {
+      "id": 875,
+      "name": "Sett",
+      "alias": "Sett",
+      "file": "Sett.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/875/ability-icon/R",
+      "spellName": "The Show Stopper",
+      "spellKey": "r"
+    },
+    {
+      "id": 35,
+      "name": "Shaco",
+      "alias": "Shaco",
+      "file": "Shaco.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/35/ability-icon/R",
+      "spellName": "Hallucinate",
+      "spellKey": "r"
+    },
+    {
+      "id": 60035,
+      "name": "Shaco",
+      "alias": "Jade_Shaco",
+      "file": "Jade_Shaco.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60035/ability-icon/R",
+      "spellName": "Hallucinate",
+      "spellKey": "r"
+    },
+    {
+      "id": 98,
+      "name": "Shen",
+      "alias": "Shen",
+      "file": "Shen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/98/ability-icon/R",
+      "spellName": "Stand United",
+      "spellKey": "r"
+    },
+    {
+      "id": 60098,
+      "name": "Shen",
+      "alias": "Jade_Shen",
+      "file": "Jade_Shen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60098/ability-icon/R",
+      "spellName": "Stand United",
+      "spellKey": "r"
+    },
+    {
+      "id": 102,
+      "name": "Shyvana",
+      "alias": "Shyvana",
+      "file": "Shyvana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/102/ability-icon/R",
+      "spellName": "Dragon's Descent",
+      "spellKey": "r"
+    },
+    {
+      "id": 60102,
+      "name": "Shyvana",
+      "alias": "Jade_Shyvana",
+      "file": "Jade_Shyvana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60102/ability-icon/R",
+      "spellName": "Dragon's Descent",
+      "spellKey": "r"
+    },
+    {
+      "id": 27,
+      "name": "Singed",
+      "alias": "Singed",
+      "file": "Singed.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/27/ability-icon/R",
+      "spellName": "Insanity Potion",
+      "spellKey": "r"
+    },
+    {
+      "id": 60027,
+      "name": "Singed",
+      "alias": "Jade_Singed",
+      "file": "Jade_Singed.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60027/ability-icon/R",
+      "spellName": "Insanity Potion",
+      "spellKey": "r"
+    },
+    {
+      "id": 14,
+      "name": "Sion",
+      "alias": "Sion",
+      "file": "Sion.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/14/ability-icon/R",
+      "spellName": "Unstoppable Onslaught",
+      "spellKey": "r"
+    },
+    {
+      "id": 60014,
+      "name": "Sion",
+      "alias": "Jade_Sion",
+      "file": "Jade_Sion.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60014/ability-icon/R",
+      "spellName": "Cannibalism",
+      "spellKey": "r"
+    },
+    {
+      "id": 15,
+      "name": "Sivir",
+      "alias": "Sivir",
+      "file": "Sivir.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/15/ability-icon/R",
+      "spellName": "On The Hunt",
+      "spellKey": "r"
+    },
+    {
+      "id": 60015,
+      "name": "Sivir",
+      "alias": "Jade_Sivir",
+      "file": "Jade_Sivir.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60015/ability-icon/R",
+      "spellName": "On The Hunt",
+      "spellKey": "r"
+    },
+    {
+      "id": 72,
+      "name": "Skarner",
+      "alias": "Skarner",
+      "file": "Skarner.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/72/ability-icon/R",
+      "spellName": "Impale",
+      "spellKey": "r"
+    },
+    {
+      "id": 60072,
+      "name": "Skarner",
+      "alias": "Jade_Skarner",
+      "file": "Jade_Skarner.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60072/ability-icon/R",
+      "spellName": "Impale",
+      "spellKey": "r"
+    },
+    {
+      "id": 901,
+      "name": "Smolder",
+      "alias": "Smolder",
+      "file": "Smolder.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/901/ability-icon/R",
+      "spellName": "MMOOOMMMM!",
+      "spellKey": "r"
+    },
+    {
+      "id": 37,
+      "name": "Sona",
+      "alias": "Sona",
+      "file": "Sona.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/37/ability-icon/R",
+      "spellName": "Crescendo",
+      "spellKey": "r"
+    },
+    {
+      "id": 60037,
+      "name": "Sona",
+      "alias": "Jade_Sona",
+      "file": "Jade_Sona.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60037/ability-icon/R",
+      "spellName": "Crescendo",
+      "spellKey": "r"
+    },
+    {
+      "id": 16,
+      "name": "Soraka",
+      "alias": "Soraka",
+      "file": "Soraka.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/16/ability-icon/R",
+      "spellName": "Wish",
+      "spellKey": "r"
+    },
+    {
+      "id": 60016,
+      "name": "Soraka",
+      "alias": "Jade_Soraka",
+      "file": "Jade_Soraka.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60016/ability-icon/R",
+      "spellName": "Wish",
+      "spellKey": "r"
+    },
+    {
+      "id": 50,
+      "name": "Swain",
+      "alias": "Swain",
+      "file": "Swain.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/50/ability-icon/R",
+      "spellName": "Demonic Ascension",
+      "spellKey": "r"
+    },
+    {
+      "id": 60050,
+      "name": "Swain",
+      "alias": "Jade_Swain",
+      "file": "Jade_Swain.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60050/ability-icon/R",
+      "spellName": "Ravenous Flock",
+      "spellKey": "r"
+    },
+    {
+      "id": 517,
+      "name": "Sylas",
+      "alias": "Sylas",
+      "file": "Sylas.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/517/ability-icon/R",
+      "spellName": "Hijack",
+      "spellKey": "r"
+    },
+    {
+      "id": 134,
+      "name": "Syndra",
+      "alias": "Syndra",
+      "file": "Syndra.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/134/ability-icon/R",
+      "spellName": "Unleashed Power",
+      "spellKey": "r"
+    },
+    {
+      "id": 223,
+      "name": "Tahm Kench",
+      "alias": "TahmKench",
+      "file": "TahmKench.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/223/ability-icon/R",
+      "spellName": "Devour",
+      "spellKey": "r"
+    },
+    {
+      "id": 163,
+      "name": "Taliyah",
+      "alias": "Taliyah",
+      "file": "Taliyah.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/163/ability-icon/R",
+      "spellName": "Weaver's Wall",
+      "spellKey": "r"
+    },
+    {
+      "id": 91,
+      "name": "Talon",
+      "alias": "Talon",
+      "file": "Talon.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/91/ability-icon/R",
+      "spellName": "Shadow Assault",
+      "spellKey": "r"
+    },
+    {
+      "id": 60091,
+      "name": "Talon",
+      "alias": "Jade_Talon",
+      "file": "Jade_Talon.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60091/ability-icon/R",
+      "spellName": "Shadow Assault",
+      "spellKey": "r"
+    },
+    {
+      "id": 44,
+      "name": "Taric",
+      "alias": "Taric",
+      "file": "Taric.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/44/ability-icon/R",
+      "spellName": "Cosmic Radiance",
+      "spellKey": "r"
+    },
+    {
+      "id": 60044,
+      "name": "Taric",
+      "alias": "Jade_Taric",
+      "file": "Jade_Taric.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60044/ability-icon/R",
+      "spellName": "Radiance",
+      "spellKey": "r"
+    },
+    {
+      "id": 17,
+      "name": "Teemo",
+      "alias": "Teemo",
+      "file": "Teemo.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/17/ability-icon/R",
+      "spellName": "Noxious Trap",
+      "spellKey": "r"
+    },
+    {
+      "id": 60017,
+      "name": "Teemo",
+      "alias": "Jade_Teemo",
+      "file": "Jade_Teemo.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60017/ability-icon/R",
+      "spellName": "Noxious Trap",
+      "spellKey": "r"
+    },
+    {
+      "id": 412,
+      "name": "Thresh",
+      "alias": "Thresh",
+      "file": "Thresh.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/412/ability-icon/R",
+      "spellName": "The Box",
+      "spellKey": "r"
+    },
+    {
+      "id": 18,
+      "name": "Tristana",
+      "alias": "Tristana",
+      "file": "Tristana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/18/ability-icon/R",
+      "spellName": "Buster Shot",
+      "spellKey": "r"
+    },
+    {
+      "id": 60018,
+      "name": "Tristana",
+      "alias": "Jade_Tristana",
+      "file": "Jade_Tristana.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60018/ability-icon/R",
+      "spellName": "Buster Shot",
+      "spellKey": "r"
+    },
+    {
+      "id": 48,
+      "name": "Trundle",
+      "alias": "Trundle",
+      "file": "Trundle.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/48/ability-icon/R",
+      "spellName": "Subjugate",
+      "spellKey": "r"
+    },
+    {
+      "id": 23,
+      "name": "Tryndamere",
+      "alias": "Tryndamere",
+      "file": "Tryndamere.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/23/ability-icon/R",
+      "spellName": "Undying Rage",
+      "spellKey": "r"
+    },
+    {
+      "id": 60023,
+      "name": "Tryndamere",
+      "alias": "Jade_Tryndamere",
+      "file": "Jade_Tryndamere.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60023/ability-icon/R",
+      "spellName": "Undying Rage",
+      "spellKey": "r"
+    },
+    {
+      "id": 4,
+      "name": "Twisted Fate",
+      "alias": "TwistedFate",
+      "file": "TwistedFate.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/4/ability-icon/R",
+      "spellName": "Destiny",
+      "spellKey": "r"
+    },
+    {
+      "id": 60004,
+      "name": "Twisted Fate",
+      "alias": "Jade_TwistedFate",
+      "file": "Jade_TwistedFate.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60004/ability-icon/R",
+      "spellName": "Destiny",
+      "spellKey": "r"
+    },
+    {
+      "id": 29,
+      "name": "Twitch",
+      "alias": "Twitch",
+      "file": "Twitch.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/29/ability-icon/R",
+      "spellName": "Spray and Pray",
+      "spellKey": "r"
+    },
+    {
+      "id": 60029,
+      "name": "Twitch",
+      "alias": "Jade_Twitch",
+      "file": "Jade_Twitch.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60029/ability-icon/R",
+      "spellName": "Spray and Pray",
+      "spellKey": "r"
+    },
+    {
+      "id": 77,
+      "name": "Udyr",
+      "alias": "Udyr",
+      "file": "Udyr.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/77/ability-icon/R",
+      "spellName": "Wingborne Storm",
+      "spellKey": "r"
+    },
+    {
+      "id": 60077,
+      "name": "Udyr",
+      "alias": "Jade_Udyr",
+      "file": "Jade_Udyr.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60077/ability-icon/R",
+      "spellName": "Phoenix Stance",
+      "spellKey": "r"
+    },
+    {
+      "id": 6,
+      "name": "Urgot",
+      "alias": "Urgot",
+      "file": "Urgot.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/6/ability-icon/R",
+      "spellName": "Fear Beyond Death",
+      "spellKey": "r"
+    },
+    {
+      "id": 60006,
+      "name": "Urgot",
+      "alias": "Jade_Urgot",
+      "file": "Jade_Urgot.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60006/ability-icon/R",
+      "spellName": "Hyper-Kinetic Position Reverser",
+      "spellKey": "r"
+    },
+    {
+      "id": 110,
+      "name": "Varus",
+      "alias": "Varus",
+      "file": "Varus.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/110/ability-icon/R",
+      "spellName": "Chain of Corruption",
+      "spellKey": "r"
+    },
+    {
+      "id": 67,
+      "name": "Vayne",
+      "alias": "Vayne",
+      "file": "Vayne.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/67/ability-icon/R",
+      "spellName": "Final Hour",
+      "spellKey": "r"
+    },
+    {
+      "id": 60067,
+      "name": "Vayne",
+      "alias": "Jade_Vayne",
+      "file": "Jade_Vayne.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60067/ability-icon/R",
+      "spellName": "Final Hour",
+      "spellKey": "r"
+    },
+    {
+      "id": 45,
+      "name": "Veigar",
+      "alias": "Veigar",
+      "file": "Veigar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/45/ability-icon/R",
+      "spellName": "Primordial Burst",
+      "spellKey": "r"
+    },
+    {
+      "id": 60045,
+      "name": "Veigar",
+      "alias": "Jade_Veigar",
+      "file": "Jade_Veigar.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60045/ability-icon/R",
+      "spellName": "Primordial Burst",
+      "spellKey": "r"
+    },
+    {
+      "id": 161,
+      "name": "Vel'Koz",
+      "alias": "Velkoz",
+      "file": "Velkoz.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/161/ability-icon/R",
+      "spellName": "Life Form Disintegration Ray",
+      "spellKey": "r"
+    },
+    {
+      "id": 711,
+      "name": "Vex",
+      "alias": "Vex",
+      "file": "Vex.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/711/ability-icon/R",
+      "spellName": "Shadow Surge",
+      "spellKey": "r"
+    },
+    {
+      "id": 254,
+      "name": "Vi",
+      "alias": "Vi",
+      "file": "Vi.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/254/ability-icon/R",
+      "spellName": "Cease and Desist",
+      "spellKey": "r"
+    },
+    {
+      "id": 234,
+      "name": "Viego",
+      "alias": "Viego",
+      "file": "Viego.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/234/ability-icon/R",
+      "spellName": "Heartbreaker",
+      "spellKey": "r"
+    },
+    {
+      "id": 112,
+      "name": "Viktor",
+      "alias": "Viktor",
+      "file": "Viktor.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/112/ability-icon/R",
+      "spellName": "Arcane Storm",
+      "spellKey": "r"
+    },
+    {
+      "id": 8,
+      "name": "Vladimir",
+      "alias": "Vladimir",
+      "file": "Vladimir.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/8/ability-icon/R",
+      "spellName": "Hemoplague",
+      "spellKey": "r"
+    },
+    {
+      "id": 106,
+      "name": "Volibear",
+      "alias": "Volibear",
+      "file": "Volibear.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/106/ability-icon/R",
+      "spellName": "Stormbringer",
+      "spellKey": "r"
+    },
+    {
+      "id": 60106,
+      "name": "Volibear",
+      "alias": "Jade_Volibear",
+      "file": "Jade_Volibear.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60106/ability-icon/R",
+      "spellName": "Thunder Claws",
+      "spellKey": "r"
+    },
+    {
+      "id": 19,
+      "name": "Warwick",
+      "alias": "Warwick",
+      "file": "Warwick.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/19/ability-icon/R",
+      "spellName": "Infinite Duress",
+      "spellKey": "r"
+    },
+    {
+      "id": 60019,
+      "name": "Warwick",
+      "alias": "Jade_Warwick",
+      "file": "Jade_Warwick.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60019/ability-icon/R",
+      "spellName": "Infinite Duress",
+      "spellKey": "r"
+    },
+    {
+      "id": 62,
+      "name": "Wukong",
+      "alias": "MonkeyKing",
+      "file": "MonkeyKing.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/62/ability-icon/R",
+      "spellName": "Cyclone",
+      "spellKey": "r"
+    },
+    {
+      "id": 60062,
+      "name": "Wukong",
+      "alias": "Jade_Wukong",
+      "file": "Jade_Wukong.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60062/ability-icon/R",
+      "spellName": "Cyclone",
+      "spellKey": "r"
+    },
+    {
+      "id": 498,
+      "name": "Xayah",
+      "alias": "Xayah",
+      "file": "Xayah.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/498/ability-icon/R",
+      "spellName": "Featherstorm",
+      "spellKey": "r"
+    },
+    {
+      "id": 101,
+      "name": "Xerath",
+      "alias": "Xerath",
+      "file": "Xerath.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/101/ability-icon/R",
+      "spellName": "Rite of the Arcane",
+      "spellKey": "r"
+    },
+    {
+      "id": 60101,
+      "name": "Xerath",
+      "alias": "Jade_Xerath",
+      "file": "Jade_Xerath.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60101/ability-icon/R",
+      "spellName": "Arcane Barrage",
+      "spellKey": "r"
+    },
+    {
+      "id": 5,
+      "name": "Xin Zhao",
+      "alias": "XinZhao",
+      "file": "XinZhao.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/5/ability-icon/R",
+      "spellName": "Crescent Guard",
+      "spellKey": "r"
+    },
+    {
+      "id": 60005,
+      "name": "Xin Zhao",
+      "alias": "Jade_XinZhao",
+      "file": "Jade_XinZhao.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60005/ability-icon/R",
+      "spellName": "Crescent Sweep",
+      "spellKey": "r"
+    },
+    {
+      "id": 157,
+      "name": "Yasuo",
+      "alias": "Yasuo",
+      "file": "Yasuo.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/157/ability-icon/R",
+      "spellName": "Last Breath",
+      "spellKey": "r"
+    },
+    {
+      "id": 777,
+      "name": "Yone",
+      "alias": "Yone",
+      "file": "Yone.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/777/ability-icon/R",
+      "spellName": "Fate Sealed",
+      "spellKey": "r"
+    },
+    {
+      "id": 83,
+      "name": "Yorick",
+      "alias": "Yorick",
+      "file": "Yorick.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/83/ability-icon/R",
+      "spellName": "Eulogy of the Isles",
+      "spellKey": "r"
+    },
+    {
+      "id": 60083,
+      "name": "Yorick",
+      "alias": "Jade_Yorick",
+      "file": "Jade_Yorick.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60083/ability-icon/R",
+      "spellName": "Omen of Death",
+      "spellKey": "r"
+    },
+    {
+      "id": 804,
+      "name": "Yunara",
+      "alias": "Yunara",
+      "file": "Yunara.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/804/ability-icon/R",
+      "spellName": "Transcend One's Self",
+      "spellKey": "r"
+    },
+    {
+      "id": 350,
+      "name": "Yuumi",
+      "alias": "Yuumi",
+      "file": "Yuumi.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/350/ability-icon/R",
+      "spellName": "Final Chapter",
+      "spellKey": "r"
+    },
+    {
+      "id": 904,
+      "name": "Zaahen",
+      "alias": "Zaahen",
+      "file": "Zaahen.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/904/ability-icon/R",
+      "spellName": "Grim Deliverance",
+      "spellKey": "r"
+    },
+    {
+      "id": 154,
+      "name": "Zac",
+      "alias": "Zac",
+      "file": "Zac.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/154/ability-icon/R",
+      "spellName": "Let's Bounce!",
+      "spellKey": "r"
+    },
+    {
+      "id": 238,
+      "name": "Zed",
+      "alias": "Zed",
+      "file": "Zed.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/238/ability-icon/R",
+      "spellName": "Death Mark",
+      "spellKey": "r"
+    },
+    {
+      "id": 221,
+      "name": "Zeri",
+      "alias": "Zeri",
+      "file": "Zeri.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/221/ability-icon/R",
+      "spellName": "Lightning Crash",
+      "spellKey": "r"
+    },
+    {
+      "id": 115,
+      "name": "Ziggs",
+      "alias": "Ziggs",
+      "file": "Ziggs.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/115/ability-icon/R",
+      "spellName": "Mega Inferno Bomb",
+      "spellKey": "r"
+    },
+    {
+      "id": 26,
+      "name": "Zilean",
+      "alias": "Zilean",
+      "file": "Zilean.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/26/ability-icon/R",
+      "spellName": "Chronoshift",
+      "spellKey": "r"
+    },
+    {
+      "id": 60026,
+      "name": "Zilean",
+      "alias": "Jade_Zilean",
+      "file": "Jade_Zilean.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/60026/ability-icon/R",
+      "spellName": "Chronoshift",
+      "spellKey": "r"
+    },
+    {
+      "id": 142,
+      "name": "Zoe",
+      "alias": "Zoe",
+      "file": "Zoe.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/142/ability-icon/R",
+      "spellName": "Portal Jump",
+      "spellKey": "r"
+    },
+    {
+      "id": 143,
+      "name": "Zyra",
+      "alias": "Zyra",
+      "file": "Zyra.png",
+      "url": "https://cdn.communitydragon.org/latest/champion/143/ability-icon/R",
+      "spellName": "Stranglethorns",
+      "spellKey": "r"
+    }
+  ]
+}
