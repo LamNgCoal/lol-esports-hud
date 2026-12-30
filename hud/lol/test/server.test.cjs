@@ -80,3 +80,20 @@ test('POST from a foreign Origin is rejected', async () => {
   const st = await get('/api/state');
   assert.equal(st.json.config.blueTag, 'LOCAL');
 });
+
+test('bottom table OCR drives laneDiffs and CS', async () => {
+  let r = await post('/api/ocr', {
+    source: 'screen',
+    bars: [],
+    playerGoldBlue: [8938, 8756, 8430, 10029, 9364],
+    playerGoldRed: [9608, 8895, 9892, 8988, 8773],
+    csBlue: [19, 16, 29, 17, 17],
+    csRed: [33, 8, 26, 9, 23],
+  });
+  assert.equal(r.status, 200);
+  const st = await get('/api/state');
+  assert.equal(st.json.sources.ocrTableFresh, true);
+  assert.deepEqual(st.json.laneDiffs, [-670, -139, -1462, 1041, 591]);
+  assert.deepEqual(st.json.players.slice(0, 5).map(p => p.cs), [19, 16, 29, 17, 17]);
+  assert.deepEqual(st.json.players.slice(5).map(p => p.cs), [33, 8, 26, 9, 23]);
+});

@@ -25,6 +25,9 @@
   let prevGold = { blue: null, red: null };
   let acceptedGold = { blue: null, red: null };
   const goldAt = { blue: 0, red: 0 };
+  let prevTable = null;
+  let acceptedTable = null;
+  let tableAt = 0;
 
   if (window.GoldReader?.loadModel) {
     window.GoldReader.loadModel().catch(e => { $('status').textContent = 'Lỗi tải model OCR vàng: ' + e.message; });
@@ -146,6 +149,44 @@
     }
   }
 
+  function captureRect(x, y, w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const gctx = c.getContext('2d');
+    gctx.drawImage(video, x, y, w, h, 0, 0, w, h);
+    const img = gctx.getImageData(0, 0, w, h);
+    return { data: img.data, width: w, height: h };
+  }
+
+  async function readBottomTable() {
+    if (!window.GoldReader?.readParenthesesGoldModel || !window.GoldReader?.readDigitsModel) return;
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh) return;
+    const sx = vw / 1919, sy = vh / 1079;
+    const goldBlue = [], goldRed = [], csBlue = [], csRed = [];
+    for (let i = 0; i < 5; i++) {
+      const y0 = Math.round((860 + i * 44) * sy);
+      const h = Math.max(12, Math.round(30 * sy));
+      const gl = captureRect(Math.round(660 * sx), y0, Math.round(105 * sx), h);
+      const gr = captureRect(Math.round(1174 * sx), y0, Math.round(94 * sx), h);
+      const cl = captureRect(Math.round(878 * sx), y0, Math.round(36 * sx), h);
+      const cr = captureRect(Math.round(1018 * sx), y0, Math.round(38 * sx), h);
+      const gL = await window.GoldReader.readParenthesesGoldModel(gl);
+      const gR = await window.GoldReader.readParenthesesGoldModel(gr);
+      const cL = await window.GoldReader.readDigitsModel(cl);
+      const cR = await window.GoldReader.readDigitsModel(cr);
+      if (!gL || !gR || !cL || !cR) return;
+      goldBlue.push(gL.value); goldRed.push(gR.value);
+      csBlue.push(cL.value); csRed.push(cR.value);
+    }
+    const next = { goldBlue, goldRed, csBlue, csRed };
+    if (prevTable && JSON.stringify(prevTable) === JSON.stringify(next)) {
+      acceptedTable = next;
+      tableAt = Date.now();
+    }
+    prevTable = next;
+  }
+
   async function step() {
     if (busy || video.readyState < 2) return;
     if (!streaming || !window.HudVision) { latestBars = []; drawOverlay(); return; }
@@ -174,6 +215,10 @@
 
       const nowMs = performance.now();
       if (nowMs - lastGoldCapture >= 500) { lastGoldCapture = nowMs; await readTopGold(); }
+      if (nowMs - (window.__lastTableCapture || 0) >= 1000) {
+        window.__lastTableCapture = nowMs;
+        await readBottomTable();
+      }
       const okCount = bars.filter(b => b.hp != null).length;
       const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
       const lockText = window.HudVision.isLocked?.() ? 'layout đã khóa' : 'đang dò layout';
@@ -182,6 +227,12 @@
       const payload = { source: sourceName, bars };
       if (acceptedGold.blue != null && Date.now() - goldAt.blue < 1500) payload.goldBlue = acceptedGold.blue;
       if (acceptedGold.red != null && Date.now() - goldAt.red < 1500) payload.goldRed = acceptedGold.red;
+      if (acceptedTable && Date.now() - tableAt < 1500) {
+        payload.playerGoldBlue = acceptedTable.goldBlue;
+        payload.playerGoldRed = acceptedTable.goldRed;
+        payload.csBlue = acceptedTable.csBlue;
+        payload.csRed = acceptedTable.csRed;
+      }
       fetch('api/ocr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

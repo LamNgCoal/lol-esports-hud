@@ -165,27 +165,74 @@
     return arr;
   }
 
-  async function readGoldModel(crop, side) {
-    if (!crop || !crop.data || !crop.width || !crop.height) return null;
+  function whiteMask(data, width, height, threshold = 100) {
+    const mask = new Uint8Array(width * height);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 4;
+        const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        if (lum > threshold) mask[y * width + x] = 1;
+      }
+    }
+    return mask;
+  }
+
+  async function runGlyphsModel(mask, width, comps) {
     const sess = await loadModel();
-    const mask = colorMask(crop.data, crop.width, crop.height, side);
-    const comps = components(mask, crop.width, crop.height);
-    if (!comps.length) return null;
     let text = '';
     for (const c of comps) {
-      const input = glyphModelInput(mask, crop.width, c);
+      const input = glyphModelInput(mask, width, c);
       const outputs = await sess.run({ input: new global.ort.Tensor('float32', input, [1, 1, 32, 32]) });
       const logits = outputs.logits?.data || outputs[sess.outputNames?.[0]]?.data;
-      if (!logits) return null;
+      if (!logits) continue;
       let best = 0;
       for (let i = 1; i < logits.length; i++) if (logits[i] > logits[best]) best = i;
       if (best >= 1) text += MODEL_CHARS[best - 1];
     }
+    return text;
+  }
+
+  async function readGoldModel(crop, side) {
+    if (!crop || !crop.data || !crop.width || !crop.height) return null;
+    await loadModel();
+    const mask = colorMask(crop.data, crop.width, crop.height, side);
+    const comps = components(mask, crop.width, crop.height);
+    if (!comps.length) return null;
+    const text = await runGlyphsModel(mask, crop.width, comps);
     const m = text.match(/^(\d+(?:\.\d+)?)(k?)$/i);
     if (!m) return null;
     const value = Number(m[1]) * (m[2].toLowerCase() === 'k' ? 1000 : 1);
     if (!Number.isFinite(value) || value <= 0) return null;
     return { text, value: Math.round(value), model: true };
+  }
+
+  async function readDigitsModel(crop, threshold = 100) {
+    if (!crop || !crop.data || !crop.width || !crop.height) return null;
+    const mask = whiteMask(crop.data, crop.width, crop.height, threshold);
+    const comps = components(mask, crop.width, crop.height);
+    if (!comps.length) return null;
+    const text = await runGlyphsModel(mask, crop.width, comps);
+    const digits = text.replace(/[^0-9]/g, '');
+    if (!digits) return null;
+    return { text, value: Number(digits) };
+  }
+
+  async function readParenthesesGoldModel(crop, threshold = 100) {
+    if (!crop || !crop.data || !crop.width || !crop.height) return null;
+    const mask = whiteMask(crop.data, crop.width, crop.height, threshold);
+    const comps = components(mask, crop.width, crop.height);
+    if (comps.length < 3) return null;
+    const maxH = Math.max(...comps.map(c => c.h));
+    // Parentheses are the narrow, tall glyphs; digit '1' is wider relative to height.
+    const parens = comps.filter(c => c.w <= Math.max(3, Math.round(maxH * 0.32)) && c.h >= maxH * 0.75).sort((a, b) => a.x - b.x);
+    if (parens.length < 2) return null;
+    const left = parens[0], right = parens[parens.length - 1];
+    const inner = comps.filter(c => c.x > left.x && c.x < right.x && c !== left && c !== right);
+    if (!inner.length) return null;
+    const text = await runGlyphsModel(mask, crop.width, inner);
+    const digits = text.replace(/[^0-9]/g, '');
+    if (!digits) return null;
+    return { text, value: Number(digits), model: true };
   }
 
   function readTopStrip(crop) {
@@ -239,5 +286,5 @@
     return out;
   }
 
-  global.GoldReader = { readGold, readTopStrip, readGoldModel, loadModel };
+  global.GoldReader = { readGold, readTopStrip, readGoldModel, readDigitsModel, readParenthesesGoldModel, loadModel };
 })(typeof window !== 'undefined' ? window : globalThis);

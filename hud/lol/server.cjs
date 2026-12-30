@@ -161,6 +161,11 @@ const state = {
     goldRedAt: 0,
     goldBlue: null,
     goldRed: null,
+    tableAt: 0,
+    playerGoldBlue: [],
+    playerGoldRed: [],
+    csBlue: [],
+    csRed: [],
     blueKills: null,
     redKills: null,
     gameClock: null,   // "17:30"
@@ -466,6 +471,7 @@ function buildPublicState() {
   const ocrFresh = state.ocr.updatedAt > 0 && (now - state.ocr.updatedAt) <= OCR_TTL_MS;
   const goldBlueFresh = state.ocr.goldBlueAt > 0 && (now - state.ocr.goldBlueAt) <= OCR_TTL_MS;
   const goldRedFresh = state.ocr.goldRedAt > 0 && (now - state.ocr.goldRedAt) <= OCR_TTL_MS;
+  const tableFresh = state.ocr.tableAt > 0 && (now - state.ocr.tableAt) <= OCR_TTL_MS;
   const live = state.live;
   const me = state.manualEvents;
 
@@ -504,8 +510,12 @@ function buildPublicState() {
     };
     const bar = ocrFresh ? (state.ocr.bars[i] || null) : null;
     const manaKind = (bar && bar.manaKind && bar.manaKind !== 'unknown') ? bar.manaKind : (base.manaKind || 'mana');
+    const tableGold = tableFresh ? Number((i < 5 ? state.ocr.playerGoldBlue[i] : state.ocr.playerGoldRed[i - 5]) || 0) : null;
+    const tableCs = tableFresh ? Number((i < 5 ? state.ocr.csBlue[i] : state.ocr.csRed[i - 5]) || 0) : null;
     return {
       ...base,
+      gold: tableFresh && tableGold != null ? tableGold : base.gold,
+      cs: tableFresh && tableCs != null ? tableCs : base.cs,
       hp: bar && typeof bar.hp === 'number' ? bar.hp : base.hp,
       mana: bar && typeof bar.mana === 'number' ? bar.mana : (manaKind === 'none' ? null : base.mana),
       manaKind,
@@ -515,7 +525,9 @@ function buildPublicState() {
   });
 
   // Lane gold differences (Blue - Red for each of 5 roles)
-  const laneDiffs = Array.from({ length: 5 }, (_, i) => (players[i]?.gold || 0) - (players[i + 5]?.gold || 0));
+  const laneDiffs = tableFresh
+    ? Array.from({ length: 5 }, (_, i) => (state.ocr.playerGoldBlue[i] || 0) - (state.ocr.playerGoldRed[i] || 0))
+    : Array.from({ length: 5 }, (_, i) => (players[i]?.gold || 0) - (players[i + 5]?.gold || 0));
 
   return {
     updatedAt: now,
@@ -526,6 +538,7 @@ function buildPublicState() {
       ocrGoldFresh: goldBlueFresh || goldRedFresh,
       ocrGoldBlueFresh: goldBlueFresh,
       ocrGoldRedFresh: goldRedFresh,
+      ocrTableFresh: tableFresh,
       ocrSource: ocrFresh ? state.ocr.source : null,
       ocrAgeMs: state.ocr.updatedAt ? now - state.ocr.updatedAt : null,
     },
@@ -705,6 +718,15 @@ const server = http.createServer(async (req, res) => {
     const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
     if (num(body.goldBlue)) { state.ocr.goldBlue = Math.round(body.goldBlue); state.ocr.goldBlueAt = Date.now(); }
     if (num(body.goldRed)) { state.ocr.goldRed = Math.round(body.goldRed); state.ocr.goldRedAt = Date.now(); }
+    const arr5 = (v) => Array.isArray(v) && v.length === 5 &&
+      v.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n < 1e7);
+    if (arr5(body.playerGoldBlue) && arr5(body.playerGoldRed) && arr5(body.csBlue) && arr5(body.csRed)) {
+      state.ocr.playerGoldBlue = body.playerGoldBlue.map(v => Math.round(v));
+      state.ocr.playerGoldRed = body.playerGoldRed.map(v => Math.round(v));
+      state.ocr.csBlue = body.csBlue.map(v => Math.round(v));
+      state.ocr.csRed = body.csRed.map(v => Math.round(v));
+      state.ocr.tableAt = Date.now();
+    }
     if (num(body.blueKills) && Number.isInteger(body.blueKills)) state.ocr.blueKills = body.blueKills;
     if (num(body.redKills) && Number.isInteger(body.redKills)) state.ocr.redKills = body.redKills;
     if (typeof body.gameClock === 'string' && /^\d{1,3}:\d{2}$/.test(body.gameClock)) state.ocr.gameClock = body.gameClock;
