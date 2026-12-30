@@ -474,6 +474,10 @@ function buildPublicState() {
   const goldRedFresh = state.ocr.goldRedAt > 0 && (now - state.ocr.goldRedAt) <= OCR_TTL_MS;
   const tableFresh = state.ocr.tableAt > 0 && (now - state.ocr.tableAt) <= TABLE_TTL_MS;
   const live = state.live;
+  // Some ARAM/live feeds expose creepScore in rounded blocks of 10. Treat the
+  // API as real only when it carries non-block values; otherwise use OCR.
+  const apiCsReal = live.mode === 'live' && Array.isArray(live.players) &&
+    live.players.some(p => Number.isFinite(p?.cs) && p.cs > 0 && p.cs % 10 !== 0);
   const me = state.manualEvents;
 
   const blueGold = (goldBlueFresh && state.ocr.goldBlue != null) ? state.ocr.goldBlue : live.blueGold;
@@ -511,12 +515,15 @@ function buildPublicState() {
     };
     const bar = ocrFresh ? (state.ocr.bars[i] || null) : null;
     const manaKind = (bar && bar.manaKind && bar.manaKind !== 'unknown') ? bar.manaKind : (base.manaKind || 'mana');
-    const tableGold = tableFresh ? Number((i < 5 ? state.ocr.playerGoldBlue[i] : state.ocr.playerGoldRed[i - 5]) || 0) : null;
-    const tableCs = tableFresh ? Number((i < 5 ? state.ocr.csBlue[i] : state.ocr.csRed[i - 5]) || 0) : null;
+    const rawTableGold = i < 5 ? state.ocr.playerGoldBlue[i] : state.ocr.playerGoldRed[i - 5];
+    const rawTableCs = i < 5 ? state.ocr.csBlue[i] : state.ocr.csRed[i - 5];
+    const tableGold = tableFresh && typeof rawTableGold === 'number' ? rawTableGold : null;
+    const tableCs = tableFresh && typeof rawTableCs === 'number' ? rawTableCs : null;
     return {
       ...base,
       gold: tableFresh && tableGold != null ? tableGold : base.gold,
-      cs: tableFresh && tableCs != null ? tableCs : base.cs,
+      // Live Client API is authoritative while it has a real CS value; OCR is the fallback.
+      cs: tableFresh && tableCs != null && !apiCsReal ? tableCs : base.cs,
       hp: bar && typeof bar.hp === 'number' ? bar.hp : base.hp,
       mana: bar && typeof bar.mana === 'number' ? bar.mana : (manaKind === 'none' ? null : base.mana),
       manaKind,
@@ -722,12 +729,12 @@ const server = http.createServer(async (req, res) => {
     if (num(body.goldBlue)) { state.ocr.goldBlue = Math.round(body.goldBlue); state.ocr.goldBlueAt = Date.now(); }
     if (num(body.goldRed)) { state.ocr.goldRed = Math.round(body.goldRed); state.ocr.goldRedAt = Date.now(); }
     const arr5 = (v) => Array.isArray(v) && v.length === 5 &&
-      v.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n < 1e7);
+      v.every(n => n === null || (typeof n === 'number' && Number.isFinite(n) && n >= 0 && n < 1e7));
     if (arr5(body.playerGoldBlue) && arr5(body.playerGoldRed) && arr5(body.csBlue) && arr5(body.csRed)) {
-      state.ocr.playerGoldBlue = body.playerGoldBlue.map(v => Math.round(v));
-      state.ocr.playerGoldRed = body.playerGoldRed.map(v => Math.round(v));
-      state.ocr.csBlue = body.csBlue.map(v => Math.round(v));
-      state.ocr.csRed = body.csRed.map(v => Math.round(v));
+      state.ocr.playerGoldBlue = body.playerGoldBlue.map(v => v == null ? null : Math.round(v));
+      state.ocr.playerGoldRed = body.playerGoldRed.map(v => v == null ? null : Math.round(v));
+      state.ocr.csBlue = body.csBlue.map(v => v == null ? null : Math.round(v));
+      state.ocr.csRed = body.csRed.map(v => v == null ? null : Math.round(v));
       state.ocr.tableAt = Date.now();
     }
     if (num(body.blueKills) && Number.isInteger(body.blueKills)) state.ocr.blueKills = body.blueKills;

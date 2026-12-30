@@ -27,6 +27,11 @@
   const goldAt = { blue: 0, red: 0 };
   let acceptedTable = null;
   let tableAt = 0;
+  let latestUtility = null;
+  let latestUtilityBoxes = [];
+  let lastUtilityCapture = 0;
+  const utilCanvas = document.createElement('canvas');
+  const utilCtx = utilCanvas.getContext('2d', { willReadFrequently: true });
 
   if (window.GoldReader?.loadModel) {
     window.GoldReader.loadModel().catch(e => { $('status').textContent = 'Lỗi tải model OCR vàng: ' + e.message; });
@@ -48,6 +53,10 @@
         ctx.strokeRect(b.manaBox.x * sx, b.manaBox.y * sy, b.manaBox.w * sx, b.manaBox.h * sy);
       }
     }
+    for (const u of latestUtilityBoxes) {
+      ctx.strokeStyle = u.kind === 'ult' ? '#34d399' : '#f59e0b';
+      ctx.strokeRect(u.x * sx, u.y * sy, u.w * sx, u.h * sy);
+    }
     ctx.restore();
   }
 
@@ -58,6 +67,8 @@
 
   function clearLayout() {
     latestBars = [];
+    latestUtility = null;
+    latestUtilityBoxes = [];
     crop = null;
     drawOverlay();
     if (window.HudVision?.resetLayout) window.HudVision.resetLayout();
@@ -157,41 +168,53 @@
     return { data: img.data, width: w, height: h };
   }
 
-  function rectLum(img) {
-    if (!img || !img.data || !img.width || !img.height) return 0;
-    let sum = 0;
-    for (let y = 0; y < img.height; y++) {
-      for (let x = 0; x < img.width; x++) {
-        const i = (y * img.width + x) * 4;
-        sum += 0.299 * img.data[i] + 0.587 * img.data[i + 1] + 0.114 * img.data[i + 2];
-      }
-    }
-    return sum / (img.width * img.height);
-  }
-
   function readUtilityFromFrame() {
     const vw = video.videoWidth, vh = video.videoHeight;
-    if (!vw || !vh) return [];
-    const layout = window.HudVision?.getLayout?.();
+    if (!vw || !vh || !window.HudVision?.isLocked?.()) return null;
+    const layout = window.HudVision.getLayout?.();
+    if (!layout) return null;
     const sx = vw / 1920, sy = vh / 1080;
+    const boxes = [];
     const out = [];
+    const stats = (x, y, w, h) => {
+      const rw = Math.max(2, Math.round(w)), rh = Math.max(2, Math.round(h));
+      const rx = Math.max(0, Math.min(vw - 1, Math.round(x)));
+      const ry = Math.max(0, Math.min(vh - 1, Math.round(y)));
+      const cw = Math.min(rw, vw - rx), ch = Math.min(rh, vh - ry);
+      utilCanvas.width = cw; utilCanvas.height = ch;
+      utilCtx.drawImage(video, rx, ry, cw, ch, 0, 0, cw, ch);
+      const d = utilCtx.getImageData(0, 0, cw, ch).data;
+      let lum = 0, sat = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        lum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        sat += mx ? (mx - mn) / mx : 0;
+      }
+      const n = cw * ch || 1;
+      return { lum: lum / n, sat: sat / n };
+    };
     for (const side of ['blue', 'red']) {
-      const sl = layout?.[side] || null;
-      const barX = sl?.barX ?? Math.round((side === 'blue' ? 31 : 1847) * sx);
-      const barW = sl?.barW ?? Math.round((side === 'blue' ? 41 : 38) * sx);
-      const rows = Array.from({ length: 5 }, (_, i) => sl?.rows?.[i]?.top ?? Math.round((206 + 103 * i) * sy));
-      const u = sl?.pitch ? sl.pitch / 103 : sy;
+      const sl = layout[side];
+      if (!sl) return null;
+      const barX = sl.barX, barW = sl.barW;
+      const u = sl.pitch / 103;
       for (let i = 0; i < 5; i++) {
-        const top = rows[i];
+        const top = sl.rows[i]?.top ?? (206 + 103 * i) * sy;
         const spellX = side === 'blue' ? barX - 29 * sx : barX + barW + 10 * sx;
         const ultX = side === 'blue' ? barX + barW - 12 * sx : barX - 10 * sx;
         const w = Math.max(8, Math.round(22 * sx)), hIcon = Math.max(7, Math.round(18 * sy));
-        const spell1 = rectLum(captureRect(Math.round(spellX), Math.round(top - 54 * u), w, hIcon));
-        const spell2 = rectLum(captureRect(Math.round(spellX), Math.round(top - 33 * sy), w, hIcon));
-        const ult = rectLum(captureRect(Math.round(ultX), Math.round(top - 57 * u), Math.round(22 * sx), Math.round(22 * sy)));
-        out.push({ ultReady: ult > 42, spellsReady: [spell1 > 40, spell2 > 40] });
+        const s1 = stats(spellX, top - 54 * u, w, hIcon);
+        const s2 = stats(spellX, top - 33 * u, w, hIcon);
+        const ult = stats(ultX, top - 57 * u, Math.round(22 * sx), Math.round(22 * sy));
+        const ultBox = { x: Math.round(ultX), y: Math.round(top - 57 * u), w: Math.round(22 * sx), h: Math.round(22 * sy), kind: 'ult', side };
+        const sp1Box = { x: Math.round(spellX), y: Math.round(top - 54 * u), w, h: hIcon, kind: 'spell', side };
+        const sp2Box = { x: Math.round(spellX), y: Math.round(top - 33 * u), w, h: hIcon, kind: 'spell', side };
+        boxes.push(ultBox, sp1Box, sp2Box);
+        out.push({ ultReady: ult.lum > 42 && ult.sat > 40, spellsReady: [s1.lum > 40 && s1.sat > 35, s2.lum > 40 && s2.sat > 35] });
       }
     }
+    latestUtilityBoxes = boxes;
     return out;
   }
 
@@ -202,7 +225,7 @@
     const sx = vw / 1919, sy = vh / 1079;
     const next = acceptedTable
       ? { goldBlue: [...acceptedTable.goldBlue], goldRed: [...acceptedTable.goldRed], csBlue: [...acceptedTable.csBlue], csRed: [...acceptedTable.csRed] }
-      : { goldBlue: Array(5).fill(0), goldRed: Array(5).fill(0), csBlue: Array(5).fill(0), csRed: Array(5).fill(0) };
+      : { goldBlue: Array(5).fill(null), goldRed: Array(5).fill(null), csBlue: Array(5).fill(null), csRed: Array(5).fill(null) };
     let updated = 0;
     for (let i = 0; i < 5; i++) {
       const y0 = Math.round((860 + i * 44) * sy);
@@ -247,7 +270,12 @@
         latestBars = [];
       }
       drawOverlay();
-      const util = readUtilityFromFrame();
+      const nowMs = performance.now();
+      if (nowMs - lastUtilityCapture >= 250) {
+        lastUtilityCapture = nowMs;
+        latestUtility = readUtilityFromFrame();
+      }
+      const util = latestUtility || [];
       const bars = Array.from({ length: 10 }, (_, i) => ({
         hp: typeof barsRaw[i]?.hp === 'number' ? barsRaw[i].hp : null,
         mana: typeof barsRaw[i]?.mana === 'number' ? barsRaw[i].mana : null,
@@ -256,7 +284,6 @@
         spellsReady: Array.isArray(util[i]?.spellsReady) ? util[i].spellsReady : [],
       }));
 
-      const nowMs = performance.now();
       if (nowMs - lastGoldCapture >= 1000) { lastGoldCapture = nowMs; await readTopGold(); }
       if (nowMs - (window.__lastTableCapture || 0) >= 1000) {
         window.__lastTableCapture = nowMs;
