@@ -95,8 +95,12 @@
     $('gold-blue').textContent = fmtK(s.blueGold);
     $('gold-red').textContent = fmtK(s.redGold);
     const diff = (Number(s.blueGold) || 0) - (Number(s.redGold) || 0);
-    $('gold-diff-blue').textContent = diff >= 500 ? `+${fmtK(diff)}` : '';
-    $('gold-diff-red').textContent = diff <= -500 ? `+${fmtK(-diff)}` : '';
+    const diffEl = $('gold-diff-center');
+    if (diffEl) {
+      const a = Math.abs(diff);
+      diffEl.textContent = a < 100 ? '' : diff > 0 ? `◀ +${fmtK(a)}` : `+${fmtK(a)} ▶`;
+      diffEl.style.color = diff > 0 ? '#7fb4ff' : '#ff8a94';
+    }
     $('game-clock').textContent = s.gameClockText || fmtClock(s.gameTime);
     $('grubs-blue').textContent = s.grubsBlue ?? 0;
     $('grubs-red').textContent = s.grubsRed ?? 0;

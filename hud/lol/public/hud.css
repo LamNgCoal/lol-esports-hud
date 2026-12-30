@@ -93,7 +93,9 @@ body.bg-arena { background: radial-gradient(circle at 50% 42%, rgb(24 42 58 / 85
 .soul-badge { --soul-color: #38bdf8; display: inline-flex; align-items: center; gap: 5px; height: 23px; padding: 0 8px 0 5px; border-radius: 999px; background: color-mix(in srgb, var(--soul-color) 18%, rgb(10 12 18)); border: 1px solid color-mix(in srgb, var(--soul-color) 60%, transparent); color: #fff; font: 800 10px/1 var(--num); letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
 .soul-badge[hidden] { display: none; }
 .soul-badge img { width: 15px; height: 15px; flex: none; object-fit: contain; display: block; }
-.sb-row2 .time { width: 104px; flex: none; text-align: center; font-size: 23px; font-weight: 700; color: #f0f4fa; border-inline: 1px solid rgb(255 255 255 / 12%); font-variant-numeric: tabular-nums; }
+.sb-row2 .time-wrap { width: 104px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-inline: 1px solid rgb(255 255 255 / 12%); }
+.sb-row2 .time-wrap .time { width: auto; border-inline: 0; font-size: 22px; line-height: 1; }
+#gold-diff-center { min-height: 12px; margin-top: 2px; font: 700 11px/1 var(--num); color: #7fb4ff; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* BOTTOM 5v5 SCOREBOARD (bảng đồ theo mẫu lol-hud-overlay: bỏ vàng cá nhân, thêm ảnh mắt tầm nhìn, KDA/CS sát giữa, thanh máu/mana dài) */
 #bottom { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 1180px; height: 230px; display: flex; background: var(--panel-solid); border: 1px solid rgb(255 255 255 / 12%); border-bottom: 0; border-radius: 6px 6px 0 0; box-shadow: 0 -8px 24px rgb(0 0 0 / 55%); overflow: hidden; font-family: var(--num); }
@@ -163,4 +165,3 @@ body.bg-arena { background: radial-gradient(circle at 50% 42%, rgb(24 42 58 / 85
 .nums .kda { font-size: 14px; color: #ffffff; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 #debug-pill { position: absolute; right: 16px; top: 14px; padding: 5px 10px; border-radius: 6px; background: rgb(10 14 22 / 86%); border: 1px solid var(--line); font-size: 12px; color: #cbd5e1; }
-
