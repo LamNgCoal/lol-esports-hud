@@ -180,10 +180,10 @@
       csBlue.push(cL.value); csRed.push(cR.value);
     }
     const next = { goldBlue, goldRed, csBlue, csRed };
-    if (prevTable && JSON.stringify(prevTable) === JSON.stringify(next)) {
-      acceptedTable = next;
-      tableAt = Date.now();
-    }
+    // Table values (notably gold/CS) change continuously; requiring two
+    // identical reads made this path never become fresh during a live game.
+    acceptedTable = next;
+    tableAt = Date.now();
     prevTable = next;
   }
 
@@ -214,15 +214,15 @@
       }));
 
       const nowMs = performance.now();
-      if (nowMs - lastGoldCapture >= 500) { lastGoldCapture = nowMs; await readTopGold(); }
-      if (nowMs - (window.__lastTableCapture || 0) >= 1000) {
+      if (nowMs - lastGoldCapture >= 1000) { lastGoldCapture = nowMs; await readTopGold(); }
+      if (nowMs - (window.__lastTableCapture || 0) >= 2000) {
         window.__lastTableCapture = nowMs;
         await readBottomTable();
       }
       const okCount = bars.filter(b => b.hp != null).length;
       const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
       const lockText = window.HudVision.isLocked?.() ? 'layout đã khóa' : 'đang dò layout';
-      $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr · vàng: ${prevGold.blue ?? '✗'} / ${prevGold.red ?? '✗'}`;
+      $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr · vàng: ${prevGold.blue ?? '✗'} / ${prevGold.red ?? '✗'} · bảng: ${acceptedTable && Date.now() - tableAt < 1500 ? 'ok' : '✗'}`;
 
       const payload = { source: sourceName, bars };
       if (acceptedGold.blue != null && Date.now() - goldAt.blue < 1500) payload.goldBlue = acceptedGold.blue;
