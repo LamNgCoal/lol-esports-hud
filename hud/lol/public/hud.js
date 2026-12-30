@@ -215,6 +215,7 @@
           ${p.champIcon ? `<img src="${esc(p.champIcon)}" alt="${esc(p.champion)}" onerror="this.style.visibility='hidden'">` : ''}
           <span class="lv">${p.level || 1}</span>
           <span class="ult-dot${p.ultReady ? ' ready' : ''}"></span>
+          ${p.isDead ? `<span class="respawn">${Math.max(0, Math.ceil(Number(p.respawnTimer) || 0))}</span>` : ''}
         </div>
         <div class="who">
           <div class="name">${esc(p.name || '—')}</div>

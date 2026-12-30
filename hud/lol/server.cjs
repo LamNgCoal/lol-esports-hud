@@ -103,7 +103,7 @@ function resolveSpellIcon(spell) {
     const local = raw.match(/SummonerSpell_Summoner([A-Za-z0-9]+)/) || raw.match(/Summoner(?!Spell)([A-Za-z0-9]+)/);
     if (local) return `/game-data/icons/spells/Summoner${local[1]}.png`;
   }
-  return '';
+  return '/lol/spell-unknown.svg';
 }
 
 const ITEM_GOLD = new Map((readJsonSafe(path.join(GAME_DATA, 'items.json'), { items: [] }).items || []).map(it => [Number(it.id), Number(it.goldTotal)]));
