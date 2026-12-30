@@ -1,0 +1,127 @@
+[
+  {
+    "clip": "viper-seg-1.mp4",
+    "t": 0.5,
+    "frame": "viper-seg-1_000.5.png"
+  },
+  {
+    "clip": "viper-seg-1.mp4",
+    "t": 3.5,
+    "frame": "viper-seg-1_003.5.png"
+  },
+  {
+    "clip": "viper-seg-1.mp4",
+    "t": 6.5,
+    "frame": "viper-seg-1_006.5.png"
+  },
+  {
+    "clip": "viper-seg-1.mp4",
+    "t": 9.5,
+    "frame": "viper-seg-1_009.5.png"
+  },
+  {
+    "clip": "viper-seg-1.mp4",
+    "t": 12.5,
+    "frame": "viper-seg-1_012.5.png"
+  },
+  {
+    "clip": "viper-seg-2.mp4",
+    "t": 0.5,
+    "frame": "viper-seg-2_000.5.png"
+  },
+  {
+    "clip": "viper-seg-2.mp4",
+    "t": 3.5,
+    "frame": "viper-seg-2_003.5.png"
+  },
+  {
+    "clip": "viper-seg-2.mp4",
+    "t": 6.5,
+    "frame": "viper-seg-2_006.5.png"
+  },
+  {
+    "clip": "viper-seg-2.mp4",
+    "t": 9.5,
+    "frame": "viper-seg-2_009.5.png"
+  },
+  {
+    "clip": "viper-seg-2.mp4",
+    "t": 12.5,
+    "frame": "viper-seg-2_012.5.png"
+  },
+  {
+    "clip": "viper-seg-3.mp4",
+    "t": 0.5,
+    "frame": "viper-seg-3_000.5.png"
+  },
+  {
+    "clip": "viper-seg-3.mp4",
+    "t": 3.5,
+    "frame": "viper-seg-3_003.5.png"
+  },
+  {
+    "clip": "viper-seg-3.mp4",
+    "t": 6.5,
+    "frame": "viper-seg-3_006.5.png"
+  },
+  {
+    "clip": "viper-seg-3.mp4",
+    "t": 9.5,
+    "frame": "viper-seg-3_009.5.png"
+  },
+  {
+    "clip": "viper-seg-3.mp4",
+    "t": 12.5,
+    "frame": "viper-seg-3_012.5.png"
+  },
+  {
+    "clip": "viper-seg-4.mp4",
+    "t": 0.5,
+    "frame": "viper-seg-4_000.5.png"
+  },
+  {
+    "clip": "viper-seg-4.mp4",
+    "t": 3.5,
+    "frame": "viper-seg-4_003.5.png"
+  },
+  {
+    "clip": "viper-seg-4.mp4",
+    "t": 6.5,
+    "frame": "viper-seg-4_006.5.png"
+  },
+  {
+    "clip": "viper-seg-4.mp4",
+    "t": 9.5,
+    "frame": "viper-seg-4_009.5.png"
+  },
+  {
+    "clip": "viper-seg-4.mp4",
+    "t": 12.5,
+    "frame": "viper-seg-4_012.5.png"
+  },
+  {
+    "clip": "viper-seg-5.mp4",
+    "t": 0.5,
+    "frame": "viper-seg-5_000.5.png"
+  },
+  {
+    "clip": "viper-seg-5.mp4",
+    "t": 3.5,
+    "frame": "viper-seg-5_003.5.png"
+  },
+  {
+    "clip": "viper-seg-5.mp4",
+    "t": 6.5,
+    "frame": "viper-seg-5_006.5.png"
+  },
+  {
+    "clip": "viper-seg-5.mp4",
+    "t": 9.5,
+    "frame": "viper-seg-5_009.5.png"
+  },
+  {
+    "clip": "viper-seg-5.mp4",
+    "t": 12.5,
+    "frame": "viper-seg-5_012.5.png"
+  }
+]

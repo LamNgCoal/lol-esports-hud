@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So bố cục HUD LMHT · bản phác</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#191919; color:#fafafa; font:16px/1.5 system-ui,sans-serif }
+main { max-width:1400px; padding:30px clamp(16px,4vw,46px); margin:auto }
+h1 { font-size:clamp(24px,4vw,38px); line-height:1.15; margin:0 }
+header p, figcaption {color:#ddd}
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin:24px 0 }
+@media (max-width:950px) { .grid {grid-template-columns:1fr} }
+figure { margin:0; min-width:0; padding:14px; border:1px solid #999; border-radius:6px; background:#202020 }
+h2 {font-size:1.13rem; margin:0 0 10px}
+svg { display:block; width:100%; height:auto }
+.board {fill:#111;stroke:#aaa;stroke-width:2}
+.fixed {fill:#e5e5e5;stroke:#fff;stroke-width:2}
+.toggle {fill:#363636;stroke:#fff;stroke-width:2;stroke-dasharray:6 5}
+.keep {fill:#373737;stroke:#bbb;stroke-width:2}
+svg text {font:600 32px system-ui,sans-serif;fill:#111;text-anchor:middle}
+svg text.white {fill:#fff}
+figcaption {padding-top:10px}
+.legend b {display:inline-block;margin-right:18px}
+</style>
+<main>
+<header>
+<h1>Khung HUD trong trận · 1920 × 1080</h1>
+<p>Hai phương án trắng đen để so bố cục. Nhãn và khối minh họa vị trí tương đối; chưa phải KV và chưa phải tọa độ lấy dữ liệu OCR.</p>
+</header>
+<div class="grid">
+<figure>
+<h2>A · Gọn trong giao tranh</h2>
+<svg viewBox="0 0 1920 1080" role="img" aria-label="Thanh tỷ số trên cùng, bảng 10 tuyển thủ và thẻ sự kiện hiện khi cần, bản đồ giữ góc phải dưới">
+<rect class="board" x="2" y="2" width="1916" height="1076"/>
+<rect class="fixed" x="420" y="20" width="1080" height="105" rx="10"/>
+<text x="960" y="85">TỶ SỐ · VÀNG · TRỤ · ĐỒNG HỒ</text>
+<rect class="fixed" x="660" y="143" width="600" height="63" rx="8"/>
+<text x="960" y="186">RỒNG · BARON · MỤC TIÊU</text>
+<rect class="toggle" x="58" y="224" width="380" height="134" rx="8"/>
+<text class="white" x="248" y="300">THẺ SỰ KIỆN</text>
+<text class="white" x="960" y="515">HÌNH TRẬN</text>
+<rect class="toggle" x="412" y="815" width="1010" height="235" rx="9"/>
+<text class="white" x="917" y="940">BẢNG 10 TUYỂN THỦ KHI CẦN</text>
+<rect class="keep" x="1512" y="676" width="378" height="374" rx="9"/>
+<text class="white" x="1701" y="875">MINIMAP GỐC</text>
+</svg>
+<figcaption>Luôn có thông tin hai đội và mục tiêu. Chi tiết trang bị, K/D/A và CS mở khi bình luận cần so sánh.</figcaption>
+</figure>
+<figure>
+<h2>B · Luôn theo dõi thông tin 10 tuyển thủ</h2>
+<svg viewBox="0 0 1920 1080" role="img" aria-label="Thanh tỷ số trên cùng, bảng 10 tuyển thủ luôn mở ở dưới, bản đồ giữ góc phải dưới">
+<rect class="board" x="2" y="2" width="1916" height="1076"/>
+<rect class="fixed" x="420" y="20" width="1080" height="105" rx="10"/>
+<text x="960" y="85">TỶ SỐ · VÀNG · TRỤ · ĐỒNG HỒ</text>
+<rect class="fixed" x="660" y="143" width="600" height="63" rx="8"/>
+<text x="960" y="186">RỒNG · BARON · MỤC TIÊU</text>
+<rect class="toggle" x="58" y="224" width="380" height="134" rx="8"/>
+<text class="white" x="248" y="300">THẺ SỰ KIỆN</text>
+<text class="white" x="960" y="515">HÌNH TRẬN</text>
+<rect class="fixed" x="244" y="815" width="1192" height="235" rx="9"/>
+<text x="840" y="916">BẢNG 10 TUYỂN THỦ LUÔN HIỆN</text>
+<text x="840" y="973">TƯỚNG · CS · K/D/A · TRANG BỊ</text>
+<rect class="keep" x="1512" y="676" width="378" height="374" rx="9"/>
+<text class="white" x="1701" y="875">MINIMAP GỐC</text>
+</svg>
+<figcaption>Giảm thao tác bật bảng và dễ đọc dữ liệu tuyển thủ mọi lúc. Phần đáy hình bị chiếm nhiều hơn.</figcaption>
+</figure>
+</div>
+<p class="legend"><b>Ô sáng: luôn hiện</b><b>Viền gạch: bật khi cần</b><b>Minimap: giữ vùng hình gốc</b></p>
+<p>Hai cách có thể dùng cùng một khung: một cảnh mặc định và một nút bật/tắt bảng chi tiết. Bố cục thật cần đối chiếu với hình observer trước khi dùng trên sóng.</p>
+</main>
+</html>

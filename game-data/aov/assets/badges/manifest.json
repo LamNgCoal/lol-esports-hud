@@ -1,0 +1,197 @@
+{
+  "source": "game-data/aov/badges.json",
+  "generatedAt": "2026-12-30T05:57:55.322Z",
+  "branches": [
+    {
+      "branch": "Thành khởi nguyên",
+      "slug": "thanh-khoi-nguyen",
+      "background": "/game-data/aov/assets/badges/thanh-khoi-nguyen-bg.jpg",
+      "skills": [
+        {
+          "group": 1,
+          "name": "Quả cầu băng sương",
+          "file": "/game-data/aov/assets/badges/thanh-khoi-nguyen-g1-qu-c-u-b-ng-s-ng.png"
+        },
+        {
+          "group": 1,
+          "name": "Siêu hồi máu",
+          "file": "/game-data/aov/assets/badges/thanh-khoi-nguyen-g1-si-u-h-i-m-u.png"
+        },
+        {
+          "group": 1,
+          "name": "Mật ngữ",
+          "file": "/game-data/aov/assets/badges/thanh-khoi-nguyen-g1-m-t-ng.png"
+        },
+        {
+          "group": 2,
+          "name": "Uy áp",
+          "file": "/game-data/aov/assets/badges/thanh-khoi-nguyen-g2-uy-p.png"
+        },
+        {
+          "group": 2,
+          "name": "Thợ săn",
+          "file": "/game-data/aov/assets/badges/thanh-khoi-nguyen-g2-th-s-n.png"
+        },
+        {
+          "group": 3,
+          "name": "Chuyển sinh",
+          "file": "/game-data/aov/assets/badges/thanh-khoi-nguyen-g3-chuy-n-sinh.png"
+        },
+        {
+          "group": 3,
+          "name": "Luyện kim",
+          "file": "/game-data/aov/assets/badges/thanh-khoi-nguyen-g3-luy-n-kim.png"
+        }
+      ],
+      "errors": [],
+      "backgroundMobile": "/game-data/aov/assets/badges/thanh-khoi-nguyen-bg-mobile.jpg"
+    },
+    {
+      "branch": "Tháp quang minh",
+      "slug": "thap-quang-minh",
+      "background": "/game-data/aov/assets/badges/thap-quang-minh-bg.jpg",
+      "skills": [
+        {
+          "group": 1,
+          "name": "Tương phản",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g1-t-ng-ph-n.png"
+        },
+        {
+          "group": 1,
+          "name": "Sung mãn",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g1-sung-m-n.png"
+        },
+        {
+          "group": 1,
+          "name": "Thánh châu",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g1-th-nh-ch-u.png"
+        },
+        {
+          "group": 2,
+          "name": "Xuyên tâm",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g2-xuy-n-t-m.png"
+        },
+        {
+          "group": 2,
+          "name": "Bí quyết",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g2-b-quy-t.png"
+        },
+        {
+          "group": 3,
+          "name": "Thánh thuẫn",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g3-th-nh-thu-n.png"
+        },
+        {
+          "group": 3,
+          "name": "Thần quang",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g3-th-n-quang.png"
+        },
+        {
+          "group": 3,
+          "name": "Tinh linh",
+          "file": "/game-data/aov/assets/badges/thap-quang-minh-g3-tinh-linh.png"
+        }
+      ],
+      "errors": [],
+      "backgroundMobile": "/game-data/aov/assets/badges/thap-quang-minh-bg-mobile.jpg"
+    },
+    {
+      "branch": "Vực hỗn mang",
+      "slug": "vuc-hon-mang",
+      "background": "/game-data/aov/assets/badges/vuc-hon-mang-bg.jpg",
+      "skills": [
+        {
+          "group": 1,
+          "name": "Ma hỏa",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g1-ma-h-a.png"
+        },
+        {
+          "group": 1,
+          "name": "Dư ảnh",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g1-d-nh.png"
+        },
+        {
+          "group": 1,
+          "name": "Hấp huyết",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g1-h-p-huy-t.png"
+        },
+        {
+          "group": 2,
+          "name": "Cố thủ",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g2-c-th.png"
+        },
+        {
+          "group": 2,
+          "name": "Cường công",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g2-c-ng-c-ng.png"
+        },
+        {
+          "group": 3,
+          "name": "Ma tính",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g3-ma-t-nh.png"
+        },
+        {
+          "group": 3,
+          "name": "Ma chú",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g3-ma-ch.png"
+        },
+        {
+          "group": 3,
+          "name": "Đấu khí",
+          "file": "/game-data/aov/assets/badges/vuc-hon-mang-g3-u-kh.png"
+        }
+      ],
+      "errors": [],
+      "backgroundMobile": "/game-data/aov/assets/badges/vuc-hon-mang-bg-mobile.jpg"
+    },
+    {
+      "branch": "Rừng nguyên sinh",
+      "slug": "rung-nguyen-sinh",
+      "background": "/game-data/aov/assets/badges/rung-nguyen-sinh-bg.jpg",
+      "skills": [
+        {
+          "group": 1,
+          "name": "Canh gác",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g1-canh-g-c.png"
+        },
+        {
+          "group": 1,
+          "name": "Ám kích",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g1-m-k-ch.png"
+        },
+        {
+          "group": 1,
+          "name": "Nhạy bén",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g1-nh-y-b-n.png"
+        },
+        {
+          "group": 2,
+          "name": "Sinh tồn",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g2-sinh-t-n.png"
+        },
+        {
+          "group": 2,
+          "name": "Bơm máu",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g2-b-m-m-u.png"
+        },
+        {
+          "group": 3,
+          "name": "Du hiệp",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g3-du-hi-p.png"
+        },
+        {
+          "group": 3,
+          "name": "Mộc giáp",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g3-m-c-gi-p.png"
+        },
+        {
+          "group": 3,
+          "name": "Trói buộc",
+          "file": "/game-data/aov/assets/badges/rung-nguyen-sinh-g3-tr-i-bu-c.png"
+        }
+      ],
+      "errors": [],
+      "backgroundMobile": "/game-data/aov/assets/badges/rung-nguyen-sinh-bg-mobile.jpg"
+    }
+  ]
+}

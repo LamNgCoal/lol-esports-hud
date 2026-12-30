@@ -2,13 +2,13 @@
 
 This web-kit contains code and data copied from two MIT-licensed projects
 (the user asked to reuse whatever can legally be reused: "cái gì ăn cắp được
-ăn cắp đi"). The original license terms are reproduced below; copies of upstream source
-are no longer vendored in this repo.
+ăn cắp đi"). The original license files and copied sources are kept under
+`third_party/`; the full MIT terms are reproduced below.
 
 | Project | Copyright | Commit copied | License | What was reused |
 |---|---|---|---|---|
-| [RCVolus/lol-pick-ban-ui](https://github.com/RCVolus/lol-pick-ban-ui) | (c) 2020 Riot Community Volunteers | `6ee10241fdea37c17d5d5ff38115c00689ce2fc7` | MIT | `recordings/tournament-draft.json` → `fixtures/tournament-draft.json`; LCU types and `backend/state/converter.ts` as the reference for `lib/draft.cjs` (`fromLcuSession`). |
-| [shoronpou/lol-broadcast-jp](https://github.com/shoronpou/lol-broadcast-jp) | (c) 2026 shoronpou | `1c5573fbc1356404f7026107ddd6bd8fd0984fbf` | MIT | `src/server/draft.ts` → ported to `lib/draft-machine.cjs`; `draft-fixture.ts` + `tests/draft.test.ts` → ported to `test/manual-draft*.test.cjs`; `draft-http.ts` → `/api/draft/*` shape. |
+| [RCVolus/lol-pick-ban-ui](https://github.com/RCVolus/lol-pick-ban-ui) | (c) 2020 Riot Community Volunteers | `6ee10241fdea37c17d5d5ff38115c00689ce2fc7` | MIT | `recordings/tournament-draft.json` → `fixtures/tournament-draft.json`; LCU types and `backend/state/converter.ts` as the reference for `lib/draft.cjs` (`fromLcuSession`). Other recordings + types are archived under `third_party/lol-pick-ban-ui/`. |
+| [shoronpou/lol-broadcast-jp](https://github.com/shoronpou/lol-broadcast-jp) | (c) 2026 shoronpou | `1c5573fbc1356404f7026107ddd6bd8fd0984fbf` | MIT | `src/server/draft.ts` → ported to `lib/draft-machine.cjs`; `draft-fixture.ts` + `tests/draft.test.ts` → ported to `test/manual-draft*.test.cjs`; `draft-http.ts` → `/api/draft/*` shape. Reference files (`lcu.ts`, `liveclient.ts`, `cooldown-reader.ts`, `overlay/draft.*`) are archived under `third_party/lol-broadcast-jp/`. |
 
 ## Sources with NO license (internal use only)
 
@@ -17,12 +17,18 @@ copied or ported at the project owner's explicit request and must stay
 **internal** (do not publish or redistribute until the authors permit it):
 
 - **McJanrey/Chud-Hud-Manager** — `"license": "UNLICENSED"`, no LICENSE file.
-  Ports live in `lib/fields-chud.cjs`, `lib/draft-history.cjs`.
-- **KJHelgason/shark-league-broadcast** — no LICENSE file. Ports live in `lib/vision.cjs` and `lib/gold-reader.cjs`.
-- **LoL HUD Overlay** (lolhud.penguinwokrs.app) — closed-source app 1.3.2. UI served at `public/lol-hud-overlay/` and `public/lol-hud-overlay-nocam/`
-  (`/lol-hud-overlay/`, `/lol-hud-overlay-nocam/`).
+  Under `third_party/chud-hud-manager/`; ports live in `lib/fields-chud.cjs`,
+  `lib/draft-history.cjs`.
+- **KJHelgason/shark-league-broadcast** — no LICENSE file. Under
+  `third_party/shark-league-broadcast/`; ports live in `lib/vision.cjs` and
+  `lib/gold-reader.cjs`.
+- **LoL HUD Overlay** (lolhud.penguinwokrs.app) — closed-source app 1.3.2. Under
+  `third_party/lol-hud-overlay/` and `public/lol-hud-overlay*/` (the overlay UI
+  served at `/lol-hud-overlay/` and `/lol-hud-overlay-nocam/`).
 
-Upstream repo/history is recorded in `web-kit/README.md` and `rulebooks/sources.md`.
+The untouched copy (for diffing) lives in `third_party/lol-hud-overlay/web/` and
+`third_party/chud-hud-manager/` / `third_party/shark-league-broadcast/`. See
+`third_party/README.md` for the exact file list and commits.
 
 ---
 

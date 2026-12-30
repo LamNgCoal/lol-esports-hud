@@ -1,0 +1,276 @@
+{
+  "exact": 39,
+  "total": 50,
+  "report": {
+    "t00.0.png": {
+      "game_clock": {
+        "truth": "17:30",
+        "pred": "17..30",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.5K",
+        "pred": "30.5K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.0K",
+        "pred": "32.0K",
+        "components": 5
+      }
+    },
+    "t01.0.png": {
+      "game_clock": {
+        "truth": "17:31",
+        "pred": "17..31",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.6K",
+        "pred": "30.6K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.1K",
+        "pred": "32.1K",
+        "components": 5
+      }
+    },
+    "t02.0.png": {
+      "game_clock": {
+        "truth": "17:32",
+        "pred": "17..32",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.6K",
+        "pred": "30.6K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.2K",
+        "pred": "32.2K",
+        "components": 5
+      }
+    },
+    "t05.0.png": {
+      "game_clock": {
+        "truth": "17:35",
+        "pred": "17..35",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.7K",
+        "pred": "30.7K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.3K",
+        "pred": "32.3K",
+        "components": 5
+      }
+    },
+    "t07.0.png": {
+      "game_clock": {
+        "truth": "17:37",
+        "pred": "17..37",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.7K",
+        "pred": "30.7K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.3K",
+        "pred": "32.3K",
+        "components": 5
+      }
+    },
+    "t10.0.png": {
+      "game_clock": {
+        "truth": "17:40",
+        "pred": "17..40",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.8K",
+        "pred": "30.8K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.4K",
+        "pred": "32.4K",
+        "components": 5
+      }
+    },
+    "t13.0.png": {
+      "game_clock": {
+        "truth": "17:43",
+        "pred": "17..43",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.9K",
+        "pred": "30.9K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.5K",
+        "pred": "32.5K",
+        "components": 5
+      }
+    },
+    "t15.0.png": {
+      "game_clock": {
+        "truth": "17:45",
+        "pred": "17..45",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "30.9K",
+        "pred": "30.9K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.6K",
+        "pred": "32.6K",
+        "components": 5
+      }
+    },
+    "t17.0.png": {
+      "game_clock": {
+        "truth": "17:47",
+        "pred": "17..47",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "31.0K",
+        "pred": "31.0K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.6K",
+        "pred": "32.7K",
+        "components": 5
+      }
+    },
+    "t17.9.png": {
+      "game_clock": {
+        "truth": "17:48",
+        "pred": "17..48",
+        "components": 6
+      },
+      "blue_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "red_kills": {
+        "truth": "4",
+        "pred": "4",
+        "components": 1
+      },
+      "blue_gold": {
+        "truth": "31.1K",
+        "pred": "31.1K",
+        "components": 5
+      },
+      "red_gold": {
+        "truth": "32.7K",
+        "pred": "32.7K",
+        "components": 5
+      }
+    }
+  }
+}

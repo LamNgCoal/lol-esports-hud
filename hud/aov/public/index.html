@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Liên Quân HUD · Scoreboard + OCR</title>
+  <link rel="stylesheet" href="hud.css">
+  <link rel="stylesheet" href="dark.css">
+</head>
+<body>
+  <div id="stage" aria-label="AOV Broadcast HUD 1920×1080">
+    <!-- BẢNG ĐỒ LIÊN QUÂN 5v5 (đúng theo mẫu người dùng gửi) -->
+    <section id="aov-board" aria-label="Bảng thông số Liên Quân">
+      <div class="col blue" id="col-blue"></div>
+      <div class="col diff" id="col-diff"></div>
+      <div class="col red" id="col-red"></div>
+    </section>
+
+    <div id="debug-pill" hidden></div>
+  </div>
+  <script src="hud.js"></script>
+</body>
+</html>

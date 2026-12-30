@@ -1,0 +1,2038 @@
+{
+  "source": "MLuc24/lien-quan-data catalog; images downloaded from lienquan.garena.vn URLs",
+  "downloadedAt": "2026-12-30T05:26:17.287Z",
+  "groups": {
+    "heroes": {
+      "count": 130,
+      "ok": 130,
+      "fail": 0,
+      "bytes": 1925273,
+      "items": [
+        {
+          "name": "Airi",
+          "slug": "airi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/04999ff87145b9005694ffd78e1530a660017059a8fc11.jpg",
+          "file": "/game-data/aov/assets/heroes/airi.jpg",
+          "error": null,
+          "bytes": 7875
+        },
+        {
+          "name": "Aleister",
+          "slug": "aleister",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/15600.jpg",
+          "file": "/game-data/aov/assets/heroes/aleister.jpg",
+          "error": null,
+          "bytes": 14016
+        },
+        {
+          "name": "Alice",
+          "slug": "alice",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b9dd8e24c0fbad107475f6e31f5e36365847d373da15b1.png",
+          "file": "/game-data/aov/assets/heroes/alice.png",
+          "error": null,
+          "bytes": 41589
+        },
+        {
+          "name": "Allain",
+          "slug": "allain",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3aa1f0f335f87801117dbfa1d69b072b5ef1f1c297fe21.jpg",
+          "file": "/game-data/aov/assets/heroes/allain.jpg",
+          "error": null,
+          "bytes": 8303
+        },
+        {
+          "name": "Amily",
+          "slug": "amily",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/65b8d8e674af00ee4ecbb4030e8fac385b88ea13824d31.jpg",
+          "file": "/game-data/aov/assets/heroes/amily.jpg",
+          "error": null,
+          "bytes": 8771
+        },
+        {
+          "name": "Annette",
+          "slug": "annette",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/17f4f562b9121128b4aff9e7b41644185f041e77964551.jpg",
+          "file": "/game-data/aov/assets/heroes/annette.jpg",
+          "error": null,
+          "bytes": 9280
+        },
+        {
+          "name": "Aoi",
+          "slug": "aoi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f1db425eba8ea88e5d4d8427c1706bcf6100183de1cc11.jpeg",
+          "file": "/game-data/aov/assets/heroes/aoi.jpeg",
+          "error": null,
+          "bytes": 84482
+        },
+        {
+          "name": "Arduin",
+          "slug": "arduin",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8ac7305489de39cfaa10eb13f5a7824559bb7d0c7f2cc1.jpg",
+          "file": "/game-data/aov/assets/heroes/arduin.jpg",
+          "error": null,
+          "bytes": 7926
+        },
+        {
+          "name": "Arthur",
+          "slug": "arthur",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/06/Honeyview_Arthur_111-e1718875297358.jpg",
+          "file": "/game-data/aov/assets/heroes/arthur.jpg",
+          "error": null,
+          "bytes": 5584
+        },
+        {
+          "name": "Arum",
+          "slug": "arum",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7faf7c96faeb8721b936e323becb57265afea9c3c8b281.jpg",
+          "file": "/game-data/aov/assets/heroes/arum.jpg",
+          "error": null,
+          "bytes": 7883
+        },
+        {
+          "name": "Astrid",
+          "slug": "astrid",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/91a969152f4340611e12e4eeb96a9aa259e021a48fbe91.jpg",
+          "file": "/game-data/aov/assets/heroes/astrid.jpg",
+          "error": null,
+          "bytes": 8225
+        },
+        {
+          "name": "Ata",
+          "slug": "ata",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/71f7a36c0dd250ce0affeffcf14360f45e57c0420b4b61.jpg",
+          "file": "/game-data/aov/assets/heroes/ata.jpg",
+          "error": null,
+          "bytes": 9655
+        },
+        {
+          "name": "Aya",
+          "slug": "aya",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d4510fa53f153c5e259543597c96bb88658d3efcbcd0f1.jpg",
+          "file": "/game-data/aov/assets/heroes/aya.jpg",
+          "error": null,
+          "bytes": 20487
+        },
+        {
+          "name": "Azzen’Ka",
+          "slug": "azzenka",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/12700_B51-1.jpg",
+          "file": "/game-data/aov/assets/heroes/azzenka.jpg",
+          "error": null,
+          "bytes": 11495
+        },
+        {
+          "name": "Baldum",
+          "slug": "baldum",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e751e70db18557783c2d23c9e5383e095b6bb947482b11.jpg",
+          "file": "/game-data/aov/assets/heroes/baldum.jpg",
+          "error": null,
+          "bytes": 8791
+        },
+        {
+          "name": "Bijan",
+          "slug": "bijan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/856d30cb10953b9480dce5c5470bf81c658d50d87305a1.jpg",
+          "file": "/game-data/aov/assets/heroes/bijan.jpg",
+          "error": null,
+          "bytes": 25977
+        },
+        {
+          "name": "Billow",
+          "slug": "billow",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/01/59900-2.jpg",
+          "file": "/game-data/aov/assets/heroes/billow.jpg",
+          "error": null,
+          "bytes": 20175
+        },
+        {
+          "name": "Biron",
+          "slug": "biron",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/10/biron-artwork-1.jpg",
+          "file": "/game-data/aov/assets/heroes/biron.jpg",
+          "error": null,
+          "bytes": 10679
+        },
+        {
+          "name": "Bolt Baron",
+          "slug": "bolt-baron",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/11/bolt-baron-225.jpg",
+          "file": "/game-data/aov/assets/heroes/bolt-baron.jpg",
+          "error": null,
+          "bytes": 10507
+        },
+        {
+          "name": "Bonnie",
+          "slug": "bonnie",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a2ed1b1815df9c719e4f9b4be5eb3a74658d4cd7d3ef61.jpg",
+          "file": "/game-data/aov/assets/heroes/bonnie.jpg",
+          "error": null,
+          "bytes": 22905
+        },
+        {
+          "name": "Bright",
+          "slug": "bright",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0045a9d59dc140647f4fa67b446c732c5fc55919650441.jpg",
+          "file": "/game-data/aov/assets/heroes/bright.jpg",
+          "error": null,
+          "bytes": 8595
+        },
+        {
+          "name": "Butterfly",
+          "slug": "butterfly",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/769a9fe6cb9b9725127a094bb6dd36545f0ed6543592e1.jpg",
+          "file": "/game-data/aov/assets/heroes/butterfly.jpg",
+          "error": null,
+          "bytes": 9161
+        },
+        {
+          "name": "Capheny",
+          "slug": "capheny",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5c3212f3d7a6f95ad04a309d4d1f340a5ca5c222bda911.jpg",
+          "file": "/game-data/aov/assets/heroes/capheny.jpg",
+          "error": null,
+          "bytes": 6584
+        },
+        {
+          "name": "Celica",
+          "slug": "celica",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/194741793e21d4392965d4d63515e78b5d6fa738d07e61.jpg",
+          "file": "/game-data/aov/assets/heroes/celica.jpg",
+          "error": null,
+          "bytes": 8107
+        },
+        {
+          "name": "Charlotte",
+          "slug": "charlotte",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/07/20600s.jpg",
+          "file": "/game-data/aov/assets/heroes/charlotte.jpg",
+          "error": null,
+          "bytes": 14041
+        },
+        {
+          "name": "Chaugnar",
+          "slug": "chaugnar",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3eb3c69cef807c5706a98cc4b799619b5b3456990e6501.jpg",
+          "file": "/game-data/aov/assets/heroes/chaugnar.jpg",
+          "error": null,
+          "bytes": 7996
+        },
+        {
+          "name": "Cresht",
+          "slug": "cresht",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/04b0a1140d89b8ef0cd4a655753bbb895c4938662bc9f1.jpg",
+          "file": "/game-data/aov/assets/heroes/cresht.jpg",
+          "error": null,
+          "bytes": 7780
+        },
+        {
+          "name": "D’Arcy",
+          "slug": "darcy",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/903191ed8212c2c6c91f1f6f0a677a565c6102d8ecf4a1.jpg",
+          "file": "/game-data/aov/assets/heroes/darcy.jpg",
+          "error": null,
+          "bytes": 7817
+        },
+        {
+          "name": "Dextra",
+          "slug": "dextra",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/38f3158929eb4b95500db65559e52d525fc5244a521d11.jpg",
+          "file": "/game-data/aov/assets/heroes/dextra.jpg",
+          "error": null,
+          "bytes": 7153
+        },
+        {
+          "name": "Dirak",
+          "slug": "dirak",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ab0b68ebd2e8df3116d91231ec0e55fc5e16e1f05c8701-1.jpg",
+          "file": "/game-data/aov/assets/heroes/dirak.jpg",
+          "error": null,
+          "bytes": 15850
+        },
+        {
+          "name": "Dolia",
+          "slug": "dolia",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/07/15900s.jpg",
+          "file": "/game-data/aov/assets/heroes/dolia.jpg",
+          "error": null,
+          "bytes": 16197
+        },
+        {
+          "name": "Dyadia",
+          "slug": "dyadia",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2026/01/SeaTalk_IMG_20260119_104427.jpg",
+          "file": "/game-data/aov/assets/heroes/dyadia.jpg",
+          "error": null,
+          "bytes": 22409
+        },
+        {
+          "name": "Điêu Thuyền",
+          "slug": "dieu-thuyen",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d93ee5059a95c391548419e69b6b9d1a5d2564f4eba891.jpg",
+          "file": "/game-data/aov/assets/heroes/dieu-thuyen.jpg",
+          "error": null,
+          "bytes": 7966
+        },
+        {
+          "name": "Edras",
+          "slug": "11596",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/10/edrashead-2.jpg",
+          "file": "/game-data/aov/assets/heroes/11596.jpg",
+          "error": null,
+          "bytes": 10126
+        },
+        {
+          "name": "Eland’orr",
+          "slug": "elandorr",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/060f8e35db2f7fb1be51d7e5bdd1724a5db174d49d9de1.jpg",
+          "file": "/game-data/aov/assets/heroes/elandorr.jpg",
+          "error": null,
+          "bytes": 8662
+        },
+        {
+          "name": "Elsu",
+          "slug": "elsu",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/449789489494c0f108a3db5db3098e585bc98d17e666b1.jpg",
+          "file": "/game-data/aov/assets/heroes/elsu.jpg",
+          "error": null,
+          "bytes": 12647
+        },
+        {
+          "name": "Enzo",
+          "slug": "enzo",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/81d7c827262287ce87639f3bfa048f5a5d149a6d571091.jpg",
+          "file": "/game-data/aov/assets/heroes/enzo.jpg",
+          "error": null,
+          "bytes": 6549
+        },
+        {
+          "name": "Erin",
+          "slug": "erin",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a1d3b1c36a643cb6d58c704139a2c24d65af7afac34cb1.jpg",
+          "file": "/game-data/aov/assets/heroes/erin.jpg",
+          "error": null,
+          "bytes": 22525
+        },
+        {
+          "name": "Errol",
+          "slug": "errol",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5067bb53ba6435e11cc8777645d8de115cc136a9ca3b31.jpg",
+          "file": "/game-data/aov/assets/heroes/errol.jpg",
+          "error": null,
+          "bytes": 8702
+        },
+        {
+          "name": "Evita",
+          "slug": "evita",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2026/10/200x200.jpeg",
+          "file": "/game-data/aov/assets/heroes/evita.jpeg",
+          "error": null,
+          "bytes": 13875
+        },
+        {
+          "name": "Fennik",
+          "slug": "fennik",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ab3f51a9731ffa085fd56a87139b8a775860e26837e191.jpg",
+          "file": "/game-data/aov/assets/heroes/fennik.jpg",
+          "error": null,
+          "bytes": 8619
+        },
+        {
+          "name": "Florentino",
+          "slug": "florentino",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/9527c1cbad1c0656d0a4adf1dcec38e35c25f62d77d671.jpg",
+          "file": "/game-data/aov/assets/heroes/florentino.jpg",
+          "error": null,
+          "bytes": 7315
+        },
+        {
+          "name": "Flowborn",
+          "slug": "flowborn-2-ph-p-s",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2026/04/IMG-SQR-0200x0200-080148-2.jpg",
+          "file": "/game-data/aov/assets/heroes/flowborn-2-ph-p-s.jpg",
+          "error": null,
+          "bytes": 17216
+        },
+        {
+          "name": "Flowborn",
+          "slug": "flowborn-x-th",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2026/04/IMG-SQR-0200x0200-080150-ket-thuc.jpg",
+          "file": "/game-data/aov/assets/heroes/flowborn-x-th.jpg",
+          "error": null,
+          "bytes": 17249
+        },
+        {
+          "name": "Gildur",
+          "slug": "gildur",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/10800_B40-1.jpg",
+          "file": "/game-data/aov/assets/heroes/gildur.jpg",
+          "error": null,
+          "bytes": 20488
+        },
+        {
+          "name": "Goverra",
+          "slug": "goverra",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/07/goverra-1.jpg",
+          "file": "/game-data/aov/assets/heroes/goverra.jpg",
+          "error": null,
+          "bytes": 13464
+        },
+        {
+          "name": "Grakk",
+          "slug": "grakk",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/040403525e2882c0e3a6794c31976c89585357ba19a351.png",
+          "file": "/game-data/aov/assets/heroes/grakk.png",
+          "error": null,
+          "bytes": 21551
+        },
+        {
+          "name": "Hayate",
+          "slug": "hayate",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/02c8e3d1db8ee8f32913b478884f33e05c8f254a7686f1.jpg",
+          "file": "/game-data/aov/assets/heroes/hayate.jpg",
+          "error": null,
+          "bytes": 6710
+        },
+        {
+          "name": "Heino",
+          "slug": "heino",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/04/heino-2.jpg",
+          "file": "/game-data/aov/assets/heroes/heino.jpg",
+          "error": null,
+          "bytes": 12434
+        },
+        {
+          "name": "Helen",
+          "slug": "helen",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e645dfa331fa48d593b33352e1f8030e636e1b3e19b951.jpg",
+          "file": "/game-data/aov/assets/heroes/helen.jpg",
+          "error": null,
+          "bytes": 11702
+        },
+        {
+          "name": "Iggy",
+          "slug": "iggy",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b4563fbfd5756caeea04b7ef488ee39f60fffd803e9ab1.jpeg",
+          "file": "/game-data/aov/assets/heroes/iggy.jpeg",
+          "error": null,
+          "bytes": 211096
+        },
+        {
+          "name": "Ignis",
+          "slug": "ignis",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a2c0e8ef7742c926f9bb10fbab12b03d5970da7009dc11.jpg",
+          "file": "/game-data/aov/assets/heroes/ignis.jpg",
+          "error": null,
+          "bytes": 7395
+        },
+        {
+          "name": "Ilumia",
+          "slug": "ilumia",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7ae8bcd437d0787c9f3bb9aa54907ede5ef5e858aff141.jpg",
+          "file": "/game-data/aov/assets/heroes/ilumia.jpg",
+          "error": null,
+          "bytes": 9158
+        },
+        {
+          "name": "Ishar",
+          "slug": "ishar",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1009dcdfe78de2f6bc7fbdaea21cabc05df2198341d451.jpg",
+          "file": "/game-data/aov/assets/heroes/ishar.jpg",
+          "error": null,
+          "bytes": 8251
+        },
+        {
+          "name": "Jinna",
+          "slug": "jinna",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f3b0dc924b34f76c9265adb57758817a5b752794c417a1.jpg",
+          "file": "/game-data/aov/assets/heroes/jinna.jpg",
+          "error": null,
+          "bytes": 10141
+        },
+        {
+          "name": "Kahlii",
+          "slug": "kahlii",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fe313975ef498b33a7bf995a05d6f8b75847d42a599181.png",
+          "file": "/game-data/aov/assets/heroes/kahlii.png",
+          "error": null,
+          "bytes": 39739
+        },
+        {
+          "name": "Kaine",
+          "slug": "kaine",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/bb649e26633a61d78f7147d56c0828c6658d3bb600ae01.jpg",
+          "file": "/game-data/aov/assets/heroes/kaine.jpg",
+          "error": null,
+          "bytes": 19968
+        },
+        {
+          "name": "Keera",
+          "slug": "keera",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8491520381ab2a66489a6c5e1ec98e785e452a5c9fd3c1.jpg",
+          "file": "/game-data/aov/assets/heroes/keera.jpg",
+          "error": null,
+          "bytes": 8914
+        },
+        {
+          "name": "Kil’Groth",
+          "slug": "kilgroth",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4dd76a3f07965ade3c71b89874b64b935a29291ca4a111.gif",
+          "file": "/game-data/aov/assets/heroes/kilgroth.gif",
+          "error": null,
+          "bytes": 9843
+        },
+        {
+          "name": "Kriknak",
+          "slug": "kriknak",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0dac2ca73eb28c03de2e43f85e868df458e710b5baeb41.png",
+          "file": "/game-data/aov/assets/heroes/kriknak.png",
+          "error": null,
+          "bytes": 24586
+        },
+        {
+          "name": "Krixi",
+          "slug": "krixi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7f04b1fd7f0520dd1ccbd1caad6faf1a5847d3f72e85b1.png",
+          "file": "/game-data/aov/assets/heroes/krixi.png",
+          "error": null,
+          "bytes": 41003
+        },
+        {
+          "name": "Krizzix",
+          "slug": "krizzix",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a7e49f01ef9804d479cb6537a9b51dee5db6c75c945151.png",
+          "file": "/game-data/aov/assets/heroes/krizzix.png",
+          "error": null,
+          "bytes": 36737
+        },
+        {
+          "name": "Lauriel",
+          "slug": "lauriel",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18d4327ac2e366a736a060be082bbbef5943917dab8d81.jpg",
+          "file": "/game-data/aov/assets/heroes/lauriel.jpg",
+          "error": null,
+          "bytes": 7978
+        },
+        {
+          "name": "Laville",
+          "slug": "laville",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c30059d2dc46ed31b72a4b02aa9e61f75eb136829228d1.jpg",
+          "file": "/game-data/aov/assets/heroes/laville.jpg",
+          "error": null,
+          "bytes": 8940
+        },
+        {
+          "name": "Liliana",
+          "slug": "liliana",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/28b06811cb721a8ecb28d6a1db401e745a9fd3a39ae401.jpg",
+          "file": "/game-data/aov/assets/heroes/liliana.jpg",
+          "error": null,
+          "bytes": 7050
+        },
+        {
+          "name": "Lindis",
+          "slug": "lindis",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4b2928793044600d4ca60ec95fb31f205a73d88927ca01.jpg",
+          "file": "/game-data/aov/assets/heroes/lindis.jpg",
+          "error": null,
+          "bytes": 6473
+        },
+        {
+          "name": "Lorion",
+          "slug": "lorion",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dab2c45af3206cd0ac30b450357aa8ce5fc5264d71f451.jpg",
+          "file": "/game-data/aov/assets/heroes/lorion.jpg",
+          "error": null,
+          "bytes": 8584
+        },
+        {
+          "name": "Lumburr",
+          "slug": "lumburr",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/119dc57d5a3a59b520b93a42301ffb135e7dedbf1c28a1.jpg",
+          "file": "/game-data/aov/assets/heroes/lumburr.jpg",
+          "error": null,
+          "bytes": 8271
+        },
+        {
+          "name": "Lữ Bố",
+          "slug": "lu-bo",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ecbf2434edb2b16cc0d5b286a88ab4335d2565110472b1.jpg",
+          "file": "/game-data/aov/assets/heroes/lu-bo.jpg",
+          "error": null,
+          "bytes": 7519
+        },
+        {
+          "name": "Maloch",
+          "slug": "maloch",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/752c4c954aa4a8f05a1b0be72aa5dc895c0def4d435aa1.jpg",
+          "file": "/game-data/aov/assets/heroes/maloch.jpg",
+          "error": null,
+          "bytes": 8584
+        },
+        {
+          "name": "Marja",
+          "slug": "marja",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1303e95b29e784888ae02d97848aed775b2b84e0372771.jpg",
+          "file": "/game-data/aov/assets/heroes/marja.jpg",
+          "error": null,
+          "bytes": 9066
+        },
+        {
+          "name": "Max",
+          "slug": "max",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18000_B52-1.jpg",
+          "file": "/game-data/aov/assets/heroes/max.jpg",
+          "error": null,
+          "bytes": 12140
+        },
+        {
+          "name": "Mganga",
+          "slug": "mganga",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/053654897539713c86a745376bc8e8125d25652cf33f01.jpg",
+          "file": "/game-data/aov/assets/heroes/mganga.jpg",
+          "error": null,
+          "bytes": 8569
+        },
+        {
+          "name": "Mina",
+          "slug": "mina",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/09d93eb47007482254115f99686694d25847d3e83fdf41.png",
+          "file": "/game-data/aov/assets/heroes/mina.png",
+          "error": null,
+          "bytes": 42183
+        },
+        {
+          "name": "Ming",
+          "slug": "ming",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/58ba051be8f5ab56c0ea840ceb29c489658d529e847cf1.jpg",
+          "file": "/game-data/aov/assets/heroes/ming.jpg",
+          "error": null,
+          "bytes": 17984
+        },
+        {
+          "name": "Moren",
+          "slug": "moren",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/acqqwc-1.jpg",
+          "file": "/game-data/aov/assets/heroes/moren.jpg",
+          "error": null,
+          "bytes": 13745
+        },
+        {
+          "name": "Murad",
+          "slug": "murad",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7dba55e7f433ab78ac6bd2cdfeec13495983e122346461.jpg",
+          "file": "/game-data/aov/assets/heroes/murad.jpg",
+          "error": null,
+          "bytes": 5735
+        },
+        {
+          "name": "Nakroth",
+          "slug": "nakroth",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c7b840bdacd7e5a8b83af72ccd9ca1815ec64fdc5ffeb1.jpg",
+          "file": "/game-data/aov/assets/heroes/nakroth.jpg",
+          "error": null,
+          "bytes": 9310
+        },
+        {
+          "name": "Natalya",
+          "slug": "natalya",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a450850337d6a5d19250b1d1e39692f15eccc530c915e1.jpg",
+          "file": "/game-data/aov/assets/heroes/natalya.jpg",
+          "error": null,
+          "bytes": 7193
+        },
+        {
+          "name": "Ngộ Không",
+          "slug": "ngo-khong",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aea009bf921dd684d19ee76c0c1441215ef5c39d1bd6b1.jpg",
+          "file": "/game-data/aov/assets/heroes/ngo-khong.jpg",
+          "error": null,
+          "bytes": 10206
+        },
+        {
+          "name": "Omega",
+          "slug": "omega",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/cb7b811e7978882aefac079de6c93daf5fbcc5716f8ad1.jpg",
+          "file": "/game-data/aov/assets/heroes/omega.jpg",
+          "error": null,
+          "bytes": 7196
+        },
+        {
+          "name": "Omen",
+          "slug": "omen",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/00a78d4f7222a428cd06b45252f88a565a73df2c56ad81.jpg",
+          "file": "/game-data/aov/assets/heroes/omen.jpg",
+          "error": null,
+          "bytes": 8375
+        },
+        {
+          "name": "Ormarr",
+          "slug": "ormarr",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fd2a04f2b129ef58988f2d311eac83e45b6d0919e7d901.jpg",
+          "file": "/game-data/aov/assets/heroes/ormarr.jpg",
+          "error": null,
+          "bytes": 10180
+        },
+        {
+          "name": "Paine",
+          "slug": "paine",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/47861c6d53d72d0dbea2d1dba0b0e0365e8ade6f180931.jpg",
+          "file": "/game-data/aov/assets/heroes/paine.jpg",
+          "error": null,
+          "bytes": 8271
+        },
+        {
+          "name": "Preyta",
+          "slug": "preyta",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/p1.jpeg",
+          "file": "/game-data/aov/assets/heroes/preyta.jpeg",
+          "error": null,
+          "bytes": 15466
+        },
+        {
+          "name": "Qi",
+          "slug": "qi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6da178e8a2c2871aeb856bec0f669ccd5d5684e01acd31.jpg",
+          "file": "/game-data/aov/assets/heroes/qi.jpg",
+          "error": null,
+          "bytes": 8410
+        },
+        {
+          "name": "Quillen",
+          "slug": "quillen",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f6004ed060dcff380fc5b13574986bbc5bf778bc905561.jpg",
+          "file": "/game-data/aov/assets/heroes/quillen.jpg",
+          "error": null,
+          "bytes": 8471
+        },
+        {
+          "name": "Raz",
+          "slug": "raz",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6b79035779ab9195c76d91b3f2e7ca79591e6857831601.jpg",
+          "file": "/game-data/aov/assets/heroes/raz.jpg",
+          "error": null,
+          "bytes": 7788
+        },
+        {
+          "name": "Richter",
+          "slug": "richter",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e6e08d2cc322676442cf420e4aefb6d85bd7d7620754b1.jpg",
+          "file": "/game-data/aov/assets/heroes/richter.jpg",
+          "error": null,
+          "bytes": 8216
+        },
+        {
+          "name": "Rouie",
+          "slug": "rouie",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7f7ce6b3593a8ea52de5fa3be55469f85eb1402d093b71.jpg",
+          "file": "/game-data/aov/assets/heroes/rouie.jpg",
+          "error": null,
+          "bytes": 8529
+        },
+        {
+          "name": "Rourke",
+          "slug": "rourke",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/749d47479eb9744d656b5e7c59f213555b1914bf90d291.jpg",
+          "file": "/game-data/aov/assets/heroes/rourke.jpg",
+          "error": null,
+          "bytes": 6992
+        },
+        {
+          "name": "Roxie",
+          "slug": "roxie",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/51400-1.jpg",
+          "file": "/game-data/aov/assets/heroes/roxie.jpg",
+          "error": null,
+          "bytes": 11648
+        },
+        {
+          "name": "Ryoma",
+          "slug": "ryoma",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2f3fe854b98e664415c024a1e9f0396259d9b9ddb39921.jpg",
+          "file": "/game-data/aov/assets/heroes/ryoma.jpg",
+          "error": null,
+          "bytes": 7262
+        },
+        {
+          "name": "Sephera",
+          "slug": "sephera",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/eef053fb25793d536185559e8bf5a82d5c132caaa102e1.jpg",
+          "file": "/game-data/aov/assets/heroes/sephera.jpg",
+          "error": null,
+          "bytes": 7621
+        },
+        {
+          "name": "Sinestrea",
+          "slug": "sinestrea",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/680ef284724e077237f33cfc2d8fa72d5fa194bad60f31.jpg",
+          "file": "/game-data/aov/assets/heroes/sinestrea.jpg",
+          "error": null,
+          "bytes": 7066
+        },
+        {
+          "name": "Skud",
+          "slug": "skud",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2b128ebef47ab5a8a2ae9d3db754cd585ee5e21149f621.jpg",
+          "file": "/game-data/aov/assets/heroes/skud.jpg",
+          "error": null,
+          "bytes": 9319
+        },
+        {
+          "name": "Slimz",
+          "slug": "slimz",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/122fe2fc229ca42dcbe6946db07ccd435b345a87702a11.png",
+          "file": "/game-data/aov/assets/heroes/slimz.png",
+          "error": null,
+          "bytes": 25091
+        },
+        {
+          "name": "Stuart",
+          "slug": "stuart",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aaba7b63f6e2f5577fbb3465925c8026658d3d704767f1.jpg",
+          "file": "/game-data/aov/assets/heroes/stuart.jpg",
+          "error": null,
+          "bytes": 19251
+        },
+        {
+          "name": "Superman",
+          "slug": "superman",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3310a88f1a679a6940e2f6e0da287c415a02b6ac709e01.jpg",
+          "file": "/game-data/aov/assets/heroes/superman.jpg",
+          "error": null,
+          "bytes": 6917
+        },
+        {
+          "name": "Taara",
+          "slug": "taara",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f69423f533b12cbcd8ab15a7127e1e445e79e0b77e4ec1.jpg",
+          "file": "/game-data/aov/assets/heroes/taara.jpg",
+          "error": null,
+          "bytes": 10323
+        },
+        {
+          "name": "Tachi",
+          "slug": "tachi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ea94a6f76e867283974c8ced9d3aa2c5658d3150230cf1.jpg",
+          "file": "/game-data/aov/assets/heroes/tachi.jpg",
+          "error": null,
+          "bytes": 23074
+        },
+        {
+          "name": "Tamyn",
+          "slug": "tamyn",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2026/07/SeaTalk_IMG_20260722_163230-1.jpg",
+          "file": "/game-data/aov/assets/heroes/tamyn.jpg",
+          "error": null,
+          "bytes": 73524
+        },
+        {
+          "name": "TeeMee",
+          "slug": "teemee",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d048143eef92ff2734c99f53b46e19db5a4dabef8a0fe1.jpg",
+          "file": "/game-data/aov/assets/heroes/teemee.jpg",
+          "error": null,
+          "bytes": 7687
+        },
+        {
+          "name": "Teeri",
+          "slug": "teeri",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3499773a79087475e48194e0fd02e27d658d428c2cbe51.jpg",
+          "file": "/game-data/aov/assets/heroes/teeri.jpg",
+          "error": null,
+          "bytes": 9729
+        },
+        {
+          "name": "Tel’Annas",
+          "slug": "telannas",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5064b1bbcb8dcac94f88292537d6c35459e96577aa90c1.jpg",
+          "file": "/game-data/aov/assets/heroes/telannas.jpg",
+          "error": null,
+          "bytes": 8105
+        },
+        {
+          "name": "Thane",
+          "slug": "thane",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/71e488144b7dc9f13d40321ce0556efc5847d39f2071a1.png",
+          "file": "/game-data/aov/assets/heroes/thane.png",
+          "error": null,
+          "bytes": 43093
+        },
+        {
+          "name": "The Flash",
+          "slug": "the-flash",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dbb8d783c711cc0d2961e72cc8ed122c5ad9685dd58c11.jpg",
+          "file": "/game-data/aov/assets/heroes/the-flash.jpg",
+          "error": null,
+          "bytes": 8663
+        },
+        {
+          "name": "Thorne",
+          "slug": "thorne",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dd8031b80a4fc5978cdd4886a65a6eb35f5070fd5d0221.jpg",
+          "file": "/game-data/aov/assets/heroes/thorne.jpg",
+          "error": null,
+          "bytes": 7873
+        },
+        {
+          "name": "Toro",
+          "slug": "toro",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ffd2c29391b67831e97a0b16534a65d45ef5921c2bcb41.jpg",
+          "file": "/game-data/aov/assets/heroes/toro.jpg",
+          "error": null,
+          "bytes": 10895
+        },
+        {
+          "name": "Triệu Vân",
+          "slug": "trieu-van",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d7088075d6e144e11f476782718320865d256521539c41.jpg",
+          "file": "/game-data/aov/assets/heroes/trieu-van.jpg",
+          "error": null,
+          "bytes": 11198
+        },
+        {
+          "name": "Tulen",
+          "slug": "tulen",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/07210c9e529faa7766ba324bd86b75165a81722f3eab81.jpg",
+          "file": "/game-data/aov/assets/heroes/tulen.jpg",
+          "error": null,
+          "bytes": 5799
+        },
+        {
+          "name": "Valhein",
+          "slug": "valhein",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4b36c6e5e2d1ce9dd9e2841d2902043c5ee04efeb2f2d1.jpg",
+          "file": "/game-data/aov/assets/heroes/valhein.jpg",
+          "error": null,
+          "bytes": 9643
+        },
+        {
+          "name": "Veera",
+          "slug": "veera",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/82a7e1d31f6b20d3faa502e1a215b76c6595119091e7a2-e1718879982854.jpg",
+          "file": "/game-data/aov/assets/heroes/veera.jpg",
+          "error": null,
+          "bytes": 21900
+        },
+        {
+          "name": "Veres",
+          "slug": "veres",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/46c5f246040b9e750779aa41ffcbeaa15c3f06d63ce241.jpg",
+          "file": "/game-data/aov/assets/heroes/veres.jpg",
+          "error": null,
+          "bytes": 8660
+        },
+        {
+          "name": "Violet",
+          "slug": "violet",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f91d8c95b3b0c11c6fe5b8ac20e48cbd5d25650254d571.jpg",
+          "file": "/game-data/aov/assets/heroes/violet.jpg",
+          "error": null,
+          "bytes": 8139
+        },
+        {
+          "name": "Volkath",
+          "slug": "volkath",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/219b09a656af5274629409109ea2802d5d9472fe58bd81.jpg",
+          "file": "/game-data/aov/assets/heroes/volkath.jpg",
+          "error": null,
+          "bytes": 7081
+        },
+        {
+          "name": "Wiro",
+          "slug": "wiro",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/61015ea8f83c0a833833297bb927ccd35be3c4834cd261.jpg",
+          "file": "/game-data/aov/assets/heroes/wiro.jpg",
+          "error": null,
+          "bytes": 5599
+        },
+        {
+          "name": "Wisp",
+          "slug": "wisp",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f3a7fe63c79a26ea789064ea3361781f5aec0b6084aa01.jpg",
+          "file": "/game-data/aov/assets/heroes/wisp.jpg",
+          "error": null,
+          "bytes": 6564
+        },
+        {
+          "name": "Wonder Woman",
+          "slug": "wonder-woman",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/108ae03944a6aa1eb4313a2baa64efcd5a0e6c1551db11.jpg",
+          "file": "/game-data/aov/assets/heroes/wonder-woman.jpg",
+          "error": null,
+          "bytes": 6706
+        },
+        {
+          "name": "Xeniel",
+          "slug": "xeniel",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a56369ce162e24700689527a54d89b755a179e8628f391.jpg",
+          "file": "/game-data/aov/assets/heroes/xeniel.jpg",
+          "error": null,
+          "bytes": 8422
+        },
+        {
+          "name": "Y’bneth",
+          "slug": "ybneth",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/173809566ede28d1fee0731e43a1912c5b98deb97c82f1.jpg",
+          "file": "/game-data/aov/assets/heroes/ybneth.jpg",
+          "error": null,
+          "bytes": 8806
+        },
+        {
+          "name": "Yan",
+          "slug": "yan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f9471319a98fac8dce266dc86cd1efea658d4042ae0051.jpg",
+          "file": "/game-data/aov/assets/heroes/yan.jpg",
+          "error": null,
+          "bytes": 22794
+        },
+        {
+          "name": "Yena",
+          "slug": "yena",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/61fa157164bf9d99e65bf40b802fb5745cfe1cd72c4671.jpg",
+          "file": "/game-data/aov/assets/heroes/yena.jpg",
+          "error": null,
+          "bytes": 10476
+        },
+        {
+          "name": "Yorn",
+          "slug": "yorn",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/44086d0bc26a170b21038a7cbf9413365c4938b95b2f91.jpg",
+          "file": "/game-data/aov/assets/heroes/yorn.jpg",
+          "error": null,
+          "bytes": 7597
+        },
+        {
+          "name": "Yue",
+          "slug": "yue",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3ee26051086fee856dc6df74811e9e35658d4142ce14c1.jpg",
+          "file": "/game-data/aov/assets/heroes/yue.jpg",
+          "error": null,
+          "bytes": 7090
+        },
+        {
+          "name": "Zata",
+          "slug": "zata",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fcd5c439a7cc37896ab98d568b662bec5ec66637da75d1.jpg",
+          "file": "/game-data/aov/assets/heroes/zata.jpg",
+          "error": null,
+          "bytes": 7575
+        },
+        {
+          "name": "Zephys",
+          "slug": "zephys",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/zephys-1.jpg",
+          "file": "/game-data/aov/assets/heroes/zephys.jpg",
+          "error": null,
+          "bytes": 11791
+        },
+        {
+          "name": "Zill",
+          "slug": "zill",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b1a6c37ad9558ac5767e25ded5b6fcf759966ca7c1d431.jpg",
+          "file": "/game-data/aov/assets/heroes/zill.jpg",
+          "error": null,
+          "bytes": 6504
+        },
+        {
+          "name": "Zip",
+          "slug": "zip",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e0f8f382d1be41adc8947bf1b849479b5d3823c7418f71.jpg",
+          "file": "/game-data/aov/assets/heroes/zip.jpg",
+          "error": null,
+          "bytes": 8957
+        },
+        {
+          "name": "Zuka",
+          "slug": "zuka",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d5166c51f37b444810f2ae3df056920d5c4938c59a4821.jpg",
+          "file": "/game-data/aov/assets/heroes/zuka.jpg",
+          "error": null,
+          "bytes": 8481
+        }
+      ]
+    },
+    "items": {
+      "count": 112,
+      "ok": 112,
+      "fail": 0,
+      "bytes": 3353499,
+      "items": [
+        {
+          "name": "Chùy băng sương",
+          "slug": "chuy-bang-suong",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/07/Chuy-bang-suong.png",
+          "file": "/game-data/aov/assets/items/chuy-bang-suong.png",
+          "error": null,
+          "bytes": 356396
+        },
+        {
+          "name": "Huyết ảnh đao",
+          "slug": "huyet-anh-dao",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/07/Huyet-dao.png",
+          "file": "/game-data/aov/assets/items/huyet-anh-dao.png",
+          "error": null,
+          "bytes": 322822
+        },
+        {
+          "name": "Thệ ước Carano",
+          "slug": "the-uoc-carano",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/07/The-uoc-Carano.jpg",
+          "file": "/game-data/aov/assets/items/the-uoc-carano.jpg",
+          "error": null,
+          "bytes": 48071
+        },
+        {
+          "name": "Ma pháp trường bào",
+          "slug": "ma-phap-truong-bao",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/07/Ma-phap-truong-bao-1.jpg",
+          "file": "/game-data/aov/assets/items/ma-phap-truong-bao.jpg",
+          "error": null,
+          "bytes": 50102
+        },
+        {
+          "name": "Cầu chiêm tinh",
+          "slug": "cau-chiem-tinh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/11/cau-chiem-tinh.png",
+          "file": "/game-data/aov/assets/items/cau-chiem-tinh.png",
+          "error": null,
+          "bytes": 18984
+        },
+        {
+          "name": "Diệt thần cung",
+          "slug": "diet-than-cung",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/11/diet-than-cung.png",
+          "file": "/game-data/aov/assets/items/diet-than-cung.png",
+          "error": null,
+          "bytes": 94369
+        },
+        {
+          "name": "Huyết cung",
+          "slug": "huyet-cung",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/11/huyet-cung.png",
+          "file": "/game-data/aov/assets/items/huyet-cung.png",
+          "error": null,
+          "bytes": 70127
+        },
+        {
+          "name": "Liệt hoả thần tốc",
+          "slug": "liet-hoa-than-toc",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16237.png",
+          "file": "/game-data/aov/assets/items/liet-hoa-than-toc.png",
+          "error": null,
+          "bytes": 20801
+        },
+        {
+          "name": "Liệt hoả mở trói",
+          "slug": "liet-hoa-mo-troi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16234.png",
+          "file": "/game-data/aov/assets/items/liet-hoa-mo-troi.png",
+          "error": null,
+          "bytes": 20930
+        },
+        {
+          "name": "Liệt hoả hồi huyết",
+          "slug": "liet-hoa-hoi-huyet",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16236.png",
+          "file": "/game-data/aov/assets/items/liet-hoa-hoi-huyet.png",
+          "error": null,
+          "bytes": 20556
+        },
+        {
+          "name": "Liệt hoả ma nhãn",
+          "slug": "liet-hoa-ma-nhan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16232.png",
+          "file": "/game-data/aov/assets/items/liet-hoa-ma-nhan.png",
+          "error": null,
+          "bytes": 21615
+        },
+        {
+          "name": "Liệt hoả thần khiên",
+          "slug": "liet-hoa-than-khien",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16231.png",
+          "file": "/game-data/aov/assets/items/liet-hoa-than-khien.png",
+          "error": null,
+          "bytes": 20890
+        },
+        {
+          "name": "Đại địa hồi huyết",
+          "slug": "dai-dia-hoi-huyet",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16216.png",
+          "file": "/game-data/aov/assets/items/dai-dia-hoi-huyet.png",
+          "error": null,
+          "bytes": 20825
+        },
+        {
+          "name": "Đại địa ma nhãn",
+          "slug": "dai-dia-ma-nhan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16212.png",
+          "file": "/game-data/aov/assets/items/dai-dia-ma-nhan.png",
+          "error": null,
+          "bytes": 22192
+        },
+        {
+          "name": "Đại địa thần khiên",
+          "slug": "dai-dia-than-khien",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16211.png",
+          "file": "/game-data/aov/assets/items/dai-dia-than-khien.png",
+          "error": null,
+          "bytes": 21301
+        },
+        {
+          "name": "Đại địa Mở trói",
+          "slug": "dai-dia-mo-troi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16214.png",
+          "file": "/game-data/aov/assets/items/dai-dia-mo-troi.png",
+          "error": null,
+          "bytes": 21612
+        },
+        {
+          "name": "Đại địa thần tốc",
+          "slug": "dai-dia-than-toc",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16217.png",
+          "file": "/game-data/aov/assets/items/dai-dia-than-toc.png",
+          "error": null,
+          "bytes": 22542
+        },
+        {
+          "name": "Hoả hệ bảo thạch",
+          "slug": "hoa-he-bao-thach",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2級輔助裝-法.png",
+          "file": "/game-data/aov/assets/items/hoa-he-bao-thach.png",
+          "error": null,
+          "bytes": 20523
+        },
+        {
+          "name": "Thổ hệ bảo thạch",
+          "slug": "tho-he-bao-thach",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2級輔助裝-坦.png",
+          "file": "/game-data/aov/assets/items/tho-he-bao-thach.png",
+          "error": null,
+          "bytes": 19912
+        },
+        {
+          "name": "Nguyên tố bảo thạch",
+          "slug": "nguyen-to-bao-thach",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icona78636f147efe1ac850a5495c044a9565ef2df9dd61a31.png",
+          "file": "/game-data/aov/assets/items/nguyen-to-bao-thach.png",
+          "error": null,
+          "bytes": 11145
+        },
+        {
+          "name": "Giày Hermes",
+          "slug": "giay-hermes",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b86b4a1e5a5c3801f0c11fd76a8cbe0c5875f18bcc5ec1.png",
+          "file": "/game-data/aov/assets/items/giay-hermes.png",
+          "error": null,
+          "bytes": 24717
+        },
+        {
+          "name": "Giày du mục",
+          "slug": "giay-du-muc",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3ff001f7078fc0b3f77e9ec7b283e2735875f14d9d0a31.png",
+          "file": "/game-data/aov/assets/items/giay-du-muc.png",
+          "error": null,
+          "bytes": 21448
+        },
+        {
+          "name": "Giày phù thủy",
+          "slug": "giay-phu-thuy",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/85bfb0396118e0b32f1e3f4b34911d235875f11c6208c1.png",
+          "file": "/game-data/aov/assets/items/giay-phu-thuy.png",
+          "error": null,
+          "bytes": 22500
+        },
+        {
+          "name": "Giày thuật sĩ",
+          "slug": "giay-thuat-si",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/114e22fe9d424beb6fe4aca5c456c5c35875f0f2d82ec1.png",
+          "file": "/game-data/aov/assets/items/giay-thuat-si.png",
+          "error": null,
+          "bytes": 21443
+        },
+        {
+          "name": "Giày kiên cường",
+          "slug": "giay-kien-cuong",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3a856551539a716067add52f8fc65bc65875f0c7db9e51.png",
+          "file": "/game-data/aov/assets/items/giay-kien-cuong.png",
+          "error": null,
+          "bytes": 23780
+        },
+        {
+          "name": "Giày hộ vệ",
+          "slug": "giay-ho-ve",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0b2a528cdd009437b1635def58e353675875f09318ffd1.png",
+          "file": "/game-data/aov/assets/items/giay-ho-ve.png",
+          "error": null,
+          "bytes": 21750
+        },
+        {
+          "name": "Giày thép",
+          "slug": "giay-thep",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/de8cb12606b2dd64c2a2ae53225453395875f0551a9091.png",
+          "file": "/game-data/aov/assets/items/giay-thep.png",
+          "error": null,
+          "bytes": 17665
+        },
+        {
+          "name": "Nham thuẫn",
+          "slug": "nham-thuan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icone5253595746abc893db9abe7568410315ef414f03aac11.png",
+          "file": "/game-data/aov/assets/items/nham-thuan.png",
+          "error": null,
+          "bytes": 24697
+        },
+        {
+          "name": "Phù chú trường sinh",
+          "slug": "phu-chu-truong-sinh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icond155d1aa807b4022dd22a16cfa171d5f5853665105cd41.png",
+          "file": "/game-data/aov/assets/items/phu-chu-truong-sinh.png",
+          "error": null,
+          "bytes": 24580
+        },
+        {
+          "name": "Áo choàng băng giá",
+          "slug": "ao-choang-bang-gia",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon55eaf54151e5f99b1442aceb380cb3cf58536633305011.png",
+          "file": "/game-data/aov/assets/items/ao-choang-bang-gia.png",
+          "error": null,
+          "bytes": 24584
+        },
+        {
+          "name": "Giáp hộ mệnh",
+          "slug": "giap-ho-menh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon6b6c892834f3b9840bec892627dbeedb5b87c72793cd01.png",
+          "file": "/game-data/aov/assets/items/giap-ho-menh.png",
+          "error": null,
+          "bytes": 23145
+        },
+        {
+          "name": "Huân chương Troy",
+          "slug": "huan-chuong-troy",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7c7e5cbc16a0a12b0363ffec0dd4bbe0583eb735ebea21.png",
+          "file": "/game-data/aov/assets/items/huan-chuong-troy.png",
+          "error": null,
+          "bytes": 21191
+        },
+        {
+          "name": "Giáp Gaia",
+          "slug": "giap-gaia",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/9f2d442bf8b0f7597bd23de1af9c1ba9583eb6859264b1.png",
+          "file": "/game-data/aov/assets/items/giap-gaia.png",
+          "error": null,
+          "bytes": 25795
+        },
+        {
+          "name": "Khiên huyền thoại",
+          "slug": "khien-huyen-thoai",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/22878b0202ea24b883044a9c642d5536583eb618cf2971.png",
+          "file": "/game-data/aov/assets/items/khien-huyen-thoai.png",
+          "error": null,
+          "bytes": 23916
+        },
+        {
+          "name": "Khiên thất truyền",
+          "slug": "khien-that-truyen",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/098ae164502918650b6334ce885d7d71583eb5aa4f7e31.png",
+          "file": "/game-data/aov/assets/items/khien-that-truyen.png",
+          "error": null,
+          "bytes": 26359
+        },
+        {
+          "name": "Áo choàng thần Ra",
+          "slug": "ao-choang-than-ra",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconc412f57b9e56e33473ff1a7c87f64c3c5c8b6e31b77f71.png",
+          "file": "/game-data/aov/assets/items/ao-choang-than-ra.png",
+          "error": null,
+          "bytes": 27201
+        },
+        {
+          "name": "Giáp cuồng nộ",
+          "slug": "giap-cuong-no",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f1221bb1919f19d0ffd7aa3b9d521248583eb5022028c1.png",
+          "file": "/game-data/aov/assets/items/giap-cuong-no.png",
+          "error": null,
+          "bytes": 26350
+        },
+        {
+          "name": "Hercule thịnh nộ",
+          "slug": "hercule-thinh-no",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconce863be5ae7f9884727b453959c033e159eebee5cca801.png",
+          "file": "/game-data/aov/assets/items/hercule-thinh-no.png",
+          "error": null,
+          "bytes": 27092
+        },
+        {
+          "name": "Giáp thống khổ",
+          "slug": "giap-thong-kho",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1daf820a0922c35d2b4dfe54082d35f2583eb43c655ad1.png",
+          "file": "/game-data/aov/assets/items/giap-thong-kho.png",
+          "error": null,
+          "bytes": 23003
+        },
+        {
+          "name": "Giáp hiệp sĩ",
+          "slug": "giap-hiep-si",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8126b39e85bcfef53fad3131bafc2cd5583eb36918dac1.png",
+          "file": "/game-data/aov/assets/items/giap-hiep-si.png",
+          "error": null,
+          "bytes": 25343
+        },
+        {
+          "name": "Găng bạch kim",
+          "slug": "gang-bach-kim",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f38b144529e66db02a901c175847440b583eb3271e7d01.png",
+          "file": "/game-data/aov/assets/items/gang-bach-kim.png",
+          "error": null,
+          "bytes": 20956
+        },
+        {
+          "name": "Đai kháng phép",
+          "slug": "dai-khang-phep",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/72ed5eddefd9d571f0db1fc9527d2f22583eb2fa338c81.png",
+          "file": "/game-data/aov/assets/items/dai-khang-phep.png",
+          "error": null,
+          "bytes": 19812
+        },
+        {
+          "name": "Tim Incubus",
+          "slug": "tim-incubus",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d0d241f0a2a236806b000ff5241f9802583eb2a658eed1.png",
+          "file": "/game-data/aov/assets/items/tim-incubus.png",
+          "error": null,
+          "bytes": 24893
+        },
+        {
+          "name": "Giáp chân",
+          "slug": "giap-chan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b776c4c957f4e6f1e947e06686743a8c583eb243203f71.png",
+          "file": "/game-data/aov/assets/items/giap-chan.png",
+          "error": null,
+          "bytes": 22861
+        },
+        {
+          "name": "Dây chuyền hồng ngọc",
+          "slug": "day-chuyen-hong-ngoc",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconc297c6ca61d3e8715eea595918f2b1d15ef49a36db0c01.png",
+          "file": "/game-data/aov/assets/items/day-chuyen-hong-ngoc.png",
+          "error": null,
+          "bytes": 14615
+        },
+        {
+          "name": "Bùa sức mạnh",
+          "slug": "bua-suc-manh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon9b4b623c7f5f3db68735401591039e6e59eec0dfee3aa1.png",
+          "file": "/game-data/aov/assets/items/bua-suc-manh.png",
+          "error": null,
+          "bytes": 17277
+        },
+        {
+          "name": "Găng giác đấu",
+          "slug": "gang-giac-dau",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon60c31461246a65b82f647310a13cc35b5ef41468c818d1.png",
+          "file": "/game-data/aov/assets/items/gang-giac-dau.png",
+          "error": null,
+          "bytes": 16104
+        },
+        {
+          "name": "Giáp nhẹ",
+          "slug": "giap-nhe",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1e01e847498a4e8ac12a56b22189783d583eb1929d05a1.png",
+          "file": "/game-data/aov/assets/items/giap-nhe.png",
+          "error": null,
+          "bytes": 18493
+        },
+        {
+          "name": "Nhẫn hồng ngọc",
+          "slug": "nhan-hong-ngoc",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon84752d478c1737c85f2eb77a063cb11a5ef4145c956231.png",
+          "file": "/game-data/aov/assets/items/nhan-hong-ngoc.png",
+          "error": null,
+          "bytes": 15300
+        },
+        {
+          "name": "Xuyên tâm lệnh",
+          "slug": "xuyen-tam-lenh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a93be23a737e4619fa8539820f25a8725e453576be69c1.png",
+          "file": "/game-data/aov/assets/items/xuyen-tam-lenh.png",
+          "error": null,
+          "bytes": 20006
+        },
+        {
+          "name": "Băng nhẫn Skadi",
+          "slug": "bang-nhan-skadi",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ff28203912b57f6855013cad060d0f8f5e45355793b4d1.png",
+          "file": "/game-data/aov/assets/items/bang-nhan-skadi.png",
+          "error": null,
+          "bytes": 22038
+        },
+        {
+          "name": "Quả cầu băng sương",
+          "slug": "qua-cau-bang-suong",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconf30f58d64f6de018d472a24497b8e8475ef414dc8c8931.png",
+          "file": "/game-data/aov/assets/items/qua-cau-bang-suong.png",
+          "error": null,
+          "bytes": 23415
+        },
+        {
+          "name": "Mặt nạ Berith",
+          "slug": "mat-na-berith",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/722dfa95e17bc0ae4fca1370b39db24e583eb4a552d901.png",
+          "file": "/game-data/aov/assets/items/mat-na-berith.png",
+          "error": null,
+          "bytes": 24818
+        },
+        {
+          "name": "Trượng băng",
+          "slug": "truong-bang",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18a94ba7877043520ad478e08bc4b0bc583eb43f03b4d1.png",
+          "file": "/game-data/aov/assets/items/truong-bang.png",
+          "error": null,
+          "bytes": 22864
+        },
+        {
+          "name": "Thập Tự Kiếm",
+          "slug": "thap-tu-kiem",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icona69219340114945bffc9ee0648b76df659eebed145bd21.png",
+          "file": "/game-data/aov/assets/items/thap-tu-kiem.png",
+          "error": null,
+          "bytes": 23777
+        },
+        {
+          "name": "Quyền trượng Rhea",
+          "slug": "quyen-truong-rhea",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2eabc8620f02b21582e3b88ea1f95f40583eb3ad4c2941.png",
+          "file": "/game-data/aov/assets/items/quyen-truong-rhea.png",
+          "error": null,
+          "bytes": 26700
+        },
+        {
+          "name": "Ngọc đại pháp sư",
+          "slug": "ngoc-dai-phap-su",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5e2bc1f8eb06b085df149928bb6db37f583eb34e349451.png",
+          "file": "/game-data/aov/assets/items/ngoc-dai-phap-su.png",
+          "error": null,
+          "bytes": 25820
+        },
+        {
+          "name": "Vương miện Hecate",
+          "slug": "vuong-mien-hecate",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/29845a83cf9ddd3d17e0fcd07aabe61e583eb2e7b1a651.png",
+          "file": "/game-data/aov/assets/items/vuong-mien-hecate.png",
+          "error": null,
+          "bytes": 22577
+        },
+        {
+          "name": "Trượng bùng nổ",
+          "slug": "truong-bung-no",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3cdbf8caaf2dc260fd962f5d31c074c5583eb2abdcb021.png",
+          "file": "/game-data/aov/assets/items/truong-bung-no.png",
+          "error": null,
+          "bytes": 25542
+        },
+        {
+          "name": "Sách thánh",
+          "slug": "sach-thanh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/13b087b42ee35a7138a782d260cff7c9583eb099e321d1.png",
+          "file": "/game-data/aov/assets/items/sach-thanh.png",
+          "error": null,
+          "bytes": 26052
+        },
+        {
+          "name": "Gươm hiền triết",
+          "slug": "guom-hien-triet",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a9f9ae5e132e65a1711d6c59bb616dff583eb0417f88d1.png",
+          "file": "/game-data/aov/assets/items/guom-hien-triet.png",
+          "error": null,
+          "bytes": 16381
+        },
+        {
+          "name": "Gươm tận thế",
+          "slug": "guom-tan-the",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fae96e865899f2e3e2cda185b58aee12583eafaae4a281.png",
+          "file": "/game-data/aov/assets/items/guom-tan-the.png",
+          "error": null,
+          "bytes": 21952
+        },
+        {
+          "name": "Sách Truy Hồn",
+          "slug": "sach-truy-hon",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c9420fcfd346612dd10cfc7cc3ca9b575965da11b6b361.png",
+          "file": "/game-data/aov/assets/items/sach-truy-hon.png",
+          "error": null,
+          "bytes": 23924
+        },
+        {
+          "name": "Dây chuyền lục bảo",
+          "slug": "day-chuyen-luc-bao",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon8103b0d6e1a14ff19e46c13910e854115976f9749f2ac1.png",
+          "file": "/game-data/aov/assets/items/day-chuyen-luc-bao.png",
+          "error": null,
+          "bytes": 24261
+        },
+        {
+          "name": "Trượng hỗn mang",
+          "slug": "truong-hon-mang",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconb1d589bb71a28a6cb2c3f9f5bbb2e5a05976f9dd872e81.png",
+          "file": "/game-data/aov/assets/items/truong-hon-mang.png",
+          "error": null,
+          "bytes": 24907
+        },
+        {
+          "name": "Huyết trượng",
+          "slug": "huyet-truong",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d9e5acef68f2f58e65fbb98a8be457ff583eb23412f3a1.png",
+          "file": "/game-data/aov/assets/items/huyet-truong.png",
+          "error": null,
+          "bytes": 22514
+        },
+        {
+          "name": "Vòng đức hạnh",
+          "slug": "vong-duc-hanh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/87e8108995142053f4c9404279233a20583eb207e77931.png",
+          "file": "/game-data/aov/assets/items/vong-duc-hanh.png",
+          "error": null,
+          "bytes": 22434
+        },
+        {
+          "name": "Phượng hoàng lệ",
+          "slug": "phuong-hoang-le",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16bdc639fcd2451b890a545c4b09f6e1583eb1c5c672e1.png",
+          "file": "/game-data/aov/assets/items/phuong-hoang-le.png",
+          "error": null,
+          "bytes": 20783
+        },
+        {
+          "name": "Mặt nạ ma quái",
+          "slug": "mat-na-ma-quai",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/77650eb45ea686167327f9128590dc53583eb194634c31.png",
+          "file": "/game-data/aov/assets/items/mat-na-ma-quai.png",
+          "error": null,
+          "bytes": 19618
+        },
+        {
+          "name": "Gươm nguyên tố",
+          "slug": "guom-nguyen-to",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/73bcd25e5a2f1139dec8c7b09c8b8650583eb15c7cce91.png",
+          "file": "/game-data/aov/assets/items/guom-nguyen-to.png",
+          "error": null,
+          "bytes": 21031
+        },
+        {
+          "name": "Sớ ma thuật",
+          "slug": "so-ma-thuat",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/585ee3fa8a1f94fd26d8e0336e534609583eb11f66eac1.png",
+          "file": "/game-data/aov/assets/items/so-ma-thuat.png",
+          "error": null,
+          "bytes": 21193
+        },
+        {
+          "name": "Nhẫn ma pháp",
+          "slug": "nhan-ma-phap",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/447da6386d8e761eea825726bd9bf224583eb1046a87b1.png",
+          "file": "/game-data/aov/assets/items/nhan-ma-phap.png",
+          "error": null,
+          "bytes": 19436
+        },
+        {
+          "name": "Sách cổ",
+          "slug": "sach-co",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a1f23877567b4d9b450624aa7b6a99f9583eb0df82d641.png",
+          "file": "/game-data/aov/assets/items/sach-co.png",
+          "error": null,
+          "bytes": 21468
+        },
+        {
+          "name": "Dây chuyền ma thuật",
+          "slug": "day-chuyen-ma-thuat",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon43d3c483d428cf8f1e7a4b03fff7356b5ef4143e8db341.png",
+          "file": "/game-data/aov/assets/items/day-chuyen-ma-thuat.png",
+          "error": null,
+          "bytes": 12994
+        },
+        {
+          "name": "Nhẫn Lapis",
+          "slug": "nhan-lapis",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icona33a692bf196ac687212c8bd472e4a655ef4142a343721.png",
+          "file": "/game-data/aov/assets/items/nhan-lapis.png",
+          "error": null,
+          "bytes": 15549
+        },
+        {
+          "name": "Sách phép",
+          "slug": "sach-phep",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1108678613455e7b64ca9507065db8d5583eb07ed42e91.png",
+          "file": "/game-data/aov/assets/items/sach-phep.png",
+          "error": null,
+          "bytes": 26079
+        },
+        {
+          "name": "Cung Bão Tố",
+          "slug": "cung-bao-to",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8f835e52d8078207bb955bc2657867ba5ac48dd56f1791.png",
+          "file": "/game-data/aov/assets/items/cung-bao-to.png",
+          "error": null,
+          "bytes": 22629
+        },
+        {
+          "name": "Kiếm truy hồn",
+          "slug": "kiem-truy-hon",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/962f75587871dfe385b2eed0071fd80f5875efc662a801.png",
+          "file": "/game-data/aov/assets/items/kiem-truy-hon.png",
+          "error": null,
+          "bytes": 24257
+        },
+        {
+          "name": "Rìu Leviathan",
+          "slug": "riu-leviathan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5cbcea0c03cb8fbcffef6706943b59095875ef42bc1b91.png",
+          "file": "/game-data/aov/assets/items/riu-leviathan.png",
+          "error": null,
+          "bytes": 26257
+        },
+        {
+          "name": "Gươm Loki",
+          "slug": "guom-loki",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e0c0df64d8c799425e512a41035121625875eeb337a461.png",
+          "file": "/game-data/aov/assets/items/guom-loki.png",
+          "error": null,
+          "bytes": 24093
+        },
+        {
+          "name": "Cung Gió Lốc",
+          "slug": "cung-gio-loc",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3e4d4da0fbaef18cc27b280233abd8585ac48ccdb8a361.png",
+          "file": "/game-data/aov/assets/items/cung-gio-loc.png",
+          "error": null,
+          "bytes": 17661
+        },
+        {
+          "name": "Đao truy kích",
+          "slug": "dao-truy-kich",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/65a0e3833daa8a27a33a72e7e4e7494e5875ed8cb51931.png",
+          "file": "/game-data/aov/assets/items/dao-truy-kich.png",
+          "error": null,
+          "bytes": 22916
+        },
+        {
+          "name": "Rìu Gnoll",
+          "slug": "riu-gnoll",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/059cb0940752f504cfa9c07a88362cf45875ed3ea79971.png",
+          "file": "/game-data/aov/assets/items/riu-gnoll.png",
+          "error": null,
+          "bytes": 25897
+        },
+        {
+          "name": "Gươm hiến tế",
+          "slug": "guom-hien-te",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/13ecad971cf548f39cbf6d46243665725875ecda3ef671.png",
+          "file": "/game-data/aov/assets/items/guom-hien-te.png",
+          "error": null,
+          "bytes": 23110
+        },
+        {
+          "name": "Rựa thợ săn",
+          "slug": "rua-tho-san",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconfaba84adb480e565d9815a2b898bb8995bcd9218e940c1.jpg",
+          "file": "/game-data/aov/assets/items/rua-tho-san.jpg",
+          "error": null,
+          "bytes": 4027
+        },
+        {
+          "name": "Xạ Nhật Cung",
+          "slug": "xa-nhat-cung",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon6bc7c27ebfd950b0fe16493db552c983658d55e7787b81.png",
+          "file": "/game-data/aov/assets/items/xa-nhat-cung.png",
+          "error": null,
+          "bytes": 68793
+        },
+        {
+          "name": "Thương Xuyên Phá",
+          "slug": "thuong-xuyen-pha",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b3d3556b6bd3eaf5e90b966647b6d8a75976bb54845d91.png",
+          "file": "/game-data/aov/assets/items/thuong-xuyen-pha.png",
+          "error": null,
+          "bytes": 25536
+        },
+        {
+          "name": "Vuốt Hung Tàn",
+          "slug": "vuot-hung-tan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c65bf282a71890970ac6880b773460945965d91139a151.png",
+          "file": "/game-data/aov/assets/items/vuot-hung-tan.png",
+          "error": null,
+          "bytes": 24697
+        },
+        {
+          "name": "Cung tà ma",
+          "slug": "cung-ta-ma",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconcaa38dc0fdd84ce09ed77e83e1cfb2eb5ef414c91c8131.png",
+          "file": "/game-data/aov/assets/items/cung-ta-ma.png",
+          "error": null,
+          "bytes": 20732
+        },
+        {
+          "name": "Thương khung kiếm",
+          "slug": "thuong-khung-kiem",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6db8867b63ea27f159d706fc6a85783e658d54fc54c591.png",
+          "file": "/game-data/aov/assets/items/thuong-khung-kiem.png",
+          "error": null,
+          "bytes": 74141
+        },
+        {
+          "name": "Nanh Fenrir",
+          "slug": "nanh-fenrir",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7ccbeb5a9d92d6616b38fb9f8a6d697f583eb0099ad9e1.png",
+          "file": "/game-data/aov/assets/items/nanh-fenrir.png",
+          "error": null,
+          "bytes": 22750
+        },
+        {
+          "name": "Song đao bão táp",
+          "slug": "song-dao-bao-tap",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/42d4233ea5d7ed2db0af6ae09c5686d9583eafd6a6f201.png",
+          "file": "/game-data/aov/assets/items/song-dao-bao-tap.png",
+          "error": null,
+          "bytes": 22623
+        },
+        {
+          "name": "Gươm sấm sét",
+          "slug": "guom-sam-set",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f2ae054a4509ca5bfbf6c1246d6a0e7d583eaf9d711da1.png",
+          "file": "/game-data/aov/assets/items/guom-sam-set.png",
+          "error": null,
+          "bytes": 25873
+        },
+        {
+          "name": "Phức hợp kiếm",
+          "slug": "phuc-hop-kiem",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2ed0a1b9762b0eaed6ef8c26f69fabb0583eaf5e888731.png",
+          "file": "/game-data/aov/assets/items/phuc-hop-kiem.png",
+          "error": null,
+          "bytes": 24475
+        },
+        {
+          "name": "Quỷ Kiếm",
+          "slug": "quy-kiem",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dac326474d6d7eb4b8f77074edb8b8cf583eaefc61eff1.png",
+          "file": "/game-data/aov/assets/items/quy-kiem.png",
+          "error": null,
+          "bytes": 23144
+        },
+        {
+          "name": "Kiếm Muramasa",
+          "slug": "kiem-muramasa",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icone607457dda37172782dc9180e3cd036a59eebe79887cd1.png",
+          "file": "/game-data/aov/assets/items/kiem-muramasa.png",
+          "error": null,
+          "bytes": 24139
+        },
+        {
+          "name": "Thánh kiếm",
+          "slug": "thanh-kiem",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon48a62735ee508f6a920e823fafd9b21159eebea8e613f1.png",
+          "file": "/game-data/aov/assets/items/thanh-kiem.png",
+          "error": null,
+          "bytes": 26705
+        },
+        {
+          "name": "Kiếm Fafnir",
+          "slug": "kiem-fafnir",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/96fd7b63339a3f0e510781f375eb356d583ead06b76221.png",
+          "file": "/game-data/aov/assets/items/kiem-fafnir.png",
+          "error": null,
+          "bytes": 22641
+        },
+        {
+          "name": "Thương Longinus",
+          "slug": "thuong-longinus",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e31c3c90f650c04ebdb29ea2ca200265583eacda186ed1.png",
+          "file": "/game-data/aov/assets/items/thuong-longinus.png",
+          "error": null,
+          "bytes": 20901
+        },
+        {
+          "name": "Đao Truy Hồn",
+          "slug": "dao-truy-hon",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon39afcfcf7b6f28bebbf64b598f7f586b59f0056b0a4811.png",
+          "file": "/game-data/aov/assets/items/dao-truy-hon.png",
+          "error": null,
+          "bytes": 23087
+        },
+        {
+          "name": "Liềm Đoạt Mệnh",
+          "slug": "liem-doat-menh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6e4830c854d7f71dd8ad51b25d9abffd5965d8cb4027d1.png",
+          "file": "/game-data/aov/assets/items/liem-doat-menh.png",
+          "error": null,
+          "bytes": 24156
+        },
+        {
+          "name": "Gươm Uriel",
+          "slug": "guom-uriel",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icone8e8d84ac94fa585c3a9661cce80fbf159eebe5b292891.png",
+          "file": "/game-data/aov/assets/items/guom-uriel.png",
+          "error": null,
+          "bytes": 24593
+        },
+        {
+          "name": "Phi tiêu",
+          "slug": "phi-tieu",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2621c9b1fed23acd4be27b91dfa78e38583eac94287361.png",
+          "file": "/game-data/aov/assets/items/phi-tieu.png",
+          "error": null,
+          "bytes": 17402
+        },
+        {
+          "name": "Thương đấu sĩ",
+          "slug": "thuong-dau-si",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/90f53ba831f13f5a01df70376b561701583eabc0c7d101.png",
+          "file": "/game-data/aov/assets/items/thuong-dau-si.png",
+          "error": null,
+          "bytes": 23852
+        },
+        {
+          "name": "Song đao",
+          "slug": "song-dao",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a1f25b14e89dff8b8512abda77f54c3c583eab9aa21001.png",
+          "file": "/game-data/aov/assets/items/song-dao.png",
+          "error": null,
+          "bytes": 23684
+        },
+        {
+          "name": "Chùy cổ",
+          "slug": "chuy-co",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/184d423b3a6e763b0238f31b0f9b28f5583eab794ea9b1.png",
+          "file": "/game-data/aov/assets/items/chuy-co.png",
+          "error": null,
+          "bytes": 18224
+        },
+        {
+          "name": "Kiếm dài",
+          "slug": "kiem-dai",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/05beffe85dbc5379e596f4719db29918583eab4bd2b8b1.png",
+          "file": "/game-data/aov/assets/items/kiem-dai.png",
+          "error": null,
+          "bytes": 21472
+        },
+        {
+          "name": "Chùy xích",
+          "slug": "chuy-xich",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a888ca6d4b74729819ffa78263621f7c583eab330ef401.png",
+          "file": "/game-data/aov/assets/items/chuy-xich.png",
+          "error": null,
+          "bytes": 16881
+        },
+        {
+          "name": "Chùy máu",
+          "slug": "chuy-mau",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon3b486c0c20f8e67265b3ccd88aa0cc615ef413d98e41b1.png",
+          "file": "/game-data/aov/assets/items/chuy-mau.png",
+          "error": null,
+          "bytes": 21201
+        },
+        {
+          "name": "Găng tay",
+          "slug": "gang-tay",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconad6ef58a9c119afbe9fce74b3025b1c95ef413c1a087b1.png",
+          "file": "/game-data/aov/assets/items/gang-tay.png",
+          "error": null,
+          "bytes": 17671
+        },
+        {
+          "name": "Dao găm",
+          "slug": "dao-gam",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d0892f500e089e6e24d02a65ba5fe048583eaaa57aa961.png",
+          "file": "/game-data/aov/assets/items/dao-gam.png",
+          "error": null,
+          "bytes": 17251
+        },
+        {
+          "name": "Kiếm ngắn",
+          "slug": "kiem-ngan",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon2e47616ebfaf6569b90f705b86600dc55ef41367e43541.png",
+          "file": "/game-data/aov/assets/items/kiem-ngan.png",
+          "error": null,
+          "bytes": 15310
+        }
+      ]
+    },
+    "spells": {
+      "count": 9,
+      "ok": 9,
+      "fail": 0,
+      "bytes": 257345,
+      "items": [
+        {
+          "name": "Suy nhược",
+          "slug": "suy-nhuoc",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2025/01/suy-nhuoc.png",
+          "file": "/game-data/aov/assets/spells/suy-nhuoc.png",
+          "error": null,
+          "bytes": 29261
+        },
+        {
+          "name": "Tốc biến",
+          "slug": "toc-bien",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2d41ed133babae2334cb5233638e2641583ec26ce508f1.png",
+          "file": "/game-data/aov/assets/spells/toc-bien.png",
+          "error": null,
+          "bytes": 31488
+        },
+        {
+          "name": "Thanh tẩy",
+          "slug": "thanh-tay",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4de38676e937df626d8625ba1a33cbda583ec235e29471.png",
+          "file": "/game-data/aov/assets/spells/thanh-tay.png",
+          "error": null,
+          "bytes": 25147
+        },
+        {
+          "name": "Ngất ngư",
+          "slug": "ngat-ngu",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1c36aaa1eca62d155428fce070031ad1583ec20f05ffc1.png",
+          "file": "/game-data/aov/assets/spells/ngat-ngu.png",
+          "error": null,
+          "bytes": 28080
+        },
+        {
+          "name": "Cấp cứu",
+          "slug": "cap-cuu",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aa3e3334f3d9e532a68f60e436be30cd583ec1cfbb5ff1.png",
+          "file": "/game-data/aov/assets/spells/cap-cuu.png",
+          "error": null,
+          "bytes": 29188
+        },
+        {
+          "name": "Gầm thét",
+          "slug": "gam-thet",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2b16ae85950d367b7a60d8481a381118583ec1a8456911.png",
+          "file": "/game-data/aov/assets/spells/gam-thet.png",
+          "error": null,
+          "bytes": 30158
+        },
+        {
+          "name": "Trừng trị",
+          "slug": "trung-tri",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/13d652f7da1ac0e05374ce62dc3e8dee583ec18be52611.png",
+          "file": "/game-data/aov/assets/spells/trung-tri.png",
+          "error": null,
+          "bytes": 26274
+        },
+        {
+          "name": "Bộc phá",
+          "slug": "boc-pha",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/cc5125aca6d0af36e8e9faebc9d840d6583ec165cad261.png",
+          "file": "/game-data/aov/assets/spells/boc-pha.png",
+          "error": null,
+          "bytes": 28816
+        },
+        {
+          "name": "Tốc hành",
+          "slug": "toc-hanh",
+          "url": "https://lienquan.garena.vn/wp-content/uploads/2024/05/011f068e44af36e08efb5814d395f3ee583ec145170121.png",
+          "file": "/game-data/aov/assets/spells/toc-hanh.png",
+          "error": null,
+          "bytes": 28933
+        }
+      ]
+    }
+  }
+}

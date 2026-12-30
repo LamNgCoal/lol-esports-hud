@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Liên Quân · Control & Test FX</title>
+  <style>
+    body { margin: 0; background: #0b0f17; color: #e5e7eb; font-family: "Segoe UI", system-ui, sans-serif; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto 16px; }
+    a { color: #93c5fd; margin-left: 14px; text-decoration: none; font-size: 13px; }
+    .card { max-width: 960px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    button { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button.kill { background: #991b1b; border-color: #ef4444; }
+    button.lvl { background: #854d0e; border-color: #facc15; }
+    button.buy { background: #065f46; border-color: #34d399; }
+    button.sell { background: #374151; border-color: #9ca3af; }
+    select { background: #0b1220; border: 1px solid #334155; color: #fff; padding: 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Liên Quân · Test hiệu ứng (Kill · Level Up · Mua · Bán)</strong>
+    <nav><a href="./?bg=arena&debug=1" target="_blank">Xem HUD</a><a href="ocr" target="_blank">Bind OCR</a></nav>
+  </header>
+  <div class="card">
+    <div class="row">
+      <label>Chọn tuyển thủ:
+        <select id="playerIdx">
+          <option value="0">Xanh 1 · SGP Jiro</option><option value="1">Xanh 2 · SGP Bang</option>
+          <option value="2">Xanh 3 · SGP Fish</option><option value="3">Xanh 4 · SGP Red</option>
+          <option value="4">Xanh 5 · SGP Khoa</option><option value="5">Đỏ 1 · VGM BirdLB</option>
+          <option value="6">Đỏ 2 · VGM QuangHai</option><option value="7">Đỏ 3 · VGM Maris</option>
+          <option value="8">Đỏ 4 · VGM HoangTD</option><option value="9">Đỏ 5 · VGM Han</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button class="kill" data-act="kill">⚔️ +1 Kill (FX quét sáng)</button>
+      <button class="lvl" data-act="level">⬆️ Level Up (FX vàng)</button>
+      <button class="buy" data-act="buy">🛒 Mua đồ (FX pop-in)</button>
+      <button class="sell" data-act="sell">💸 Bán đồ (FX fade đỏ)</button>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fetch('api/fx-test', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idx: Number(document.getElementById('playerIdx').value), action: btn.dataset.act }),
+        });
+      });
+    });
+  </script>
+</body>
+</html>

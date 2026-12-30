@@ -25,7 +25,7 @@ Biến môi trường: `PORT` (default 7780), `HOST` (127.0.0.1), `LIVE_PORT` (2
 | Nguồn | Cách hoạt động | Ghi chú |
 |---|---|---|
 | **LCU draft** | Đọc `lockfile` (LeagueClient:pid:port:password:https) → HTTPS `127.0.0.1:<port>/lol-champ-select/v1/session`, poll 1 s, `rejectUnauthorized:false` chỉ local | Giống Chud Hud (`draft.js`) và pick-ban-ui (`league-connect`). Cần LeagueClient chạy + vào champ select. |
-| **Replay draft (test)** | `fixtures/tournament-draft.json` (copy từ RCVolus/lol-pick-ban-ui, MIT) | `/api/replay/list` → `tournament-draft` (262 điểm); `/api/replay/start` → tự chạy 1 điểm/giây; `pause`, `next` (bước 1 điểm), `stop`. Các recording cũ khác của pick-ban-ui chỉ có 1 ban hoàn chỉnh nên không đưa vào replay. |
+| **Replay draft (test)** | `fixtures/tournament-draft.json` (copy từ RCVolus/lol-pick-ban-ui, MIT) | `/api/replay/list` → `tournament-draft` (262 điểm); `/api/replay/start` → tự chạy 1 điểm/giây; `pause`, `next` (bước 1 điểm), `stop`. Các recording cũ khác của pick-ban-ui chỉ có 1 ban hoàn chỉnh nên không đưa vào replay (vẫn lưu ở `third_party/`). |
 | **Draft thủ công** | State machine port từ `shoronpou/lol-broadcast-jp` `src/server/draft.ts` (MIT) → `lib/draft-machine.cjs` | `POST /api/draft/cmd` (`start`, `hover`, `lock`, `ban`, `pass` qua `ban` + `champ:null`, `undo`, `skip`, `next`, `deadline`, `swap`, `setRole`, `snapshot`, `reset`); `GET /api/draft`; `POST /api/draft/stop`. Có generation/revision, `commandId` chống gửi trùng, ẩn hover đối thủ ở mode `normal`. Không cần LCU. |
 | **Live Client API** | `https://127.0.0.1:2999/liveclientdata/allgamedata`, poll 1 s | Spectator **không có** `activeplayer` (HP/mana chỉ có cho 1 người khi tự chơi); team kills/gold/clock lấy từ `allPlayers.scores` + `currentGold` (fixture demo) / `gameData`. Offline → fixture `fixtures/liveclient-demo.json`. |
 | **Video HUD bars** | Trang `/video`: `<video>` 1920×1080 → canvas mỗi 250 ms → `HudBarOcr.readBars(...,{preset:'spectator'})` → `POST /api/bars` | Chỉ dùng HUD bên trái/phải chuẩn spectator (x=32..71 / x=1848..1887, hàng y=206+103·i). Không dùng LCK, không dùng ảnh tĩnh. |
@@ -40,7 +40,7 @@ Phần chưa có (ghi rõ để không hiểu nhầm): **champion/spell/items/le
    - `render()` có cache chữ ký (config/live/sources, players, draft) nên chỉ cập nhật DOM khi dữ liệu đổi (không còn innerHTML mỗi 500 ms).
    - Bảng players rộng 1220 px, nền `.985` + scrim 80 px để không lộ scoreboard gốc của game.
 
-2. **LoL HUD Overlay (UI nguồn đóng, dùng nội bộ)** — `/lol-hud-overlay/` (bản A, còn 2 ô camera) và `/lol-hud-overlay-nocam/` (bản B, ẩn 2 ô camera). Dữ liệu lấy qua `/lolhud-api/*` (adapter cung cấp allgamedata, hud, teams, read/top, ảnh LCU/DD relay). Thanh HP/Mana + gold cá nhân + spell + ngọc đã nối.
+2. **LoL HUD Overlay (UI nguồn đóng, dùng nội bộ)** — `/lol-hud-overlay/` (bản A, còn 2 ô camera) và `/lol-hud-overlay-nocam/` (bản B, ẩn 2 ô camera). Dữ liệu lấy qua `/lolhud-api/*` (adapter cung cấp allgamedata, hud, teams, read/top, ảnh LCU/DD relay). Thanh HP/Mana + gold cá nhân + spell + ngọc đã nối. Bản gốc chưa sửa: `third_party/lol-hud-overlay/web/`. (Bản `/lol-hud-overlay-original/` đã bỏ.)
 
 ## Mô hình draft (code MIT đã copy/port)
 
@@ -51,7 +51,7 @@ Phần chưa có (ghi rõ để không hiểu nhầm): **champion/spell/items/le
 
 ## Bê từ 3 nguồn không license vào code (theo lệnh chủ dự án)
 
-Đây là **port thuật toán/data** thành module của web-kit (không import file gốc); nguồn + commit nằm trong `THIRD-PARTY-NOTICES.md`. Vì 3 repo này không có giấy phép (Chud `UNLICENSED`, shark không LICENSE, LoL HUD Overlay closed-source), phần port này để **dùng nội bộ**; không phát hành công khai khi chưa xin phép tác giả.
+Đây là **port thuật toán/data** thành module của web-kit (không import file gốc); nguồn + commit + `SOURCE.md` nằm ở `third_party/`. Vì 3 repo này không có giấy phép (Chud `UNLICENSED`, shark không LICENSE, LoL HUD Overlay closed-source), phần port này để **dùng nội bộ**; không phát hành công khai khi chưa xin phép tác giả.
 
 | Nguồn | Tinh hoa bê vào | File trong web-kit |
 |---|---|---|
@@ -82,14 +82,15 @@ cd lol-esports-hud/web-kit
 node --test test/*.test.cjs      # 45 unit tests (draft thường + state machine port + vision/gold/fields-chud/history + server)
 node test/e2e.cjs                # 14 e2e (Playwright/Edge) — replay draft + video bars → overlay
 node test/e2e-manual.cjs         # 16 e2e — draft thủ công từ control room → overlay (start → 20 lượt → swap/role → LIVE → stop)
+node ../legacy/ui-trial/hud-preview/bar-ocr-test.cjs   # video-only bar OCR (Viper clips)
 ```
 
 Screenshots: `screens/overlay-bars.png`, `overlay-draft.png`, `overlay-manual.png`, `control.png`, `control-manual.png`, `video.png`.
 
 ## Credits & license
 
-- **Đã tham chiếu/port code/data MIT** (commit + license tổng hợp ở `THIRD-PARTY-NOTICES.md`):
+- **Đã copy code/data MIT** (license + commit + file gốc lưu ở `third_party/`, tổng hợp ở `THIRD-PARTY-NOTICES.md`):
   - **RCVolus/lol-pick-ban-ui** (MIT, commit `6ee10241…`): `recordings/tournament-draft.json` → `fixtures/`; `converter.ts`/types làm gốc cho `lib/draft.cjs`.
-  - **shoronpou/lol-broadcast-jp** (MIT, commit `1c5573fb…`): `draft.ts` → `lib/draft-machine.cjs`; `draft-fixture.ts` + `tests/draft.test.ts` → test port; `draft-http.ts` → `/api/draft/*`.
-- **KHÔNG copy source code, nhưng CÓ copy UI/config** (dùng nội bộ, chờ phép tác giả nếu phát hành công khai): **LoL HUD Overlay** → `public/lol-hud-overlay/` (bản A, giữ camera), `public/lol-hud-overlay-nocam/` (bản B, bỏ camera); **Chud-Hud-Manager** (`UNLICENSED`) → `lib/fields-chud.cjs`, `lib/draft-history.cjs` (port thuật toán); **shark-league-broadcast** (no LICENSE) → `lib/vision.cjs`, `lib/gold-reader.cjs` (port thuật toán). Xem `THIRD-PARTY-NOTICES.md` mục "Sources with NO license (internal use only)".
+  - **shoronpou/lol-broadcast-jp** (MIT, commit `1c5573fb…`): `draft.ts` → `lib/draft-machine.cjs`; `draft-fixture.ts` + `tests/draft.test.ts` → test port; `draft-http.ts` → `/api/draft/*`; source gốc lưu ở `third_party/lol-broadcast-jp/`.
+- **KHÔNG copy source code, nhưng CÓ copy UI/config** (dùng nội bộ, chờ phép tác giả nếu phát hành công khai): **LoL HUD Overlay** → `public/lol-hud-overlay/` (bản A, giữ camera), `public/lol-hud-overlay-nocam/` (bản B, bỏ camera), `public/lol-hud-overlay-original/` (gốc chưa sửa), `third_party/lol-hud-overlay/web/` (bản lưu); **Chud-Hud-Manager** (`UNLICENSED`) → `lib/fields-chud.cjs`, `lib/draft-history.cjs` (port thuật toán); **shark-league-broadcast** (no LICENSE) → `lib/vision.cjs`, `lib/gold-reader.cjs` (port thuật toán) + `third_party/shark-league-broadcast/`. Xem `THIRD-PARTY-NOTICES.md` mục "Sources with NO license (internal use only)".
 - Không đọc bộ nhớ game, không can thiệp client; chỉ dùng local LCU lockfile, Live Client API local, và pixel HUD hiển thị.

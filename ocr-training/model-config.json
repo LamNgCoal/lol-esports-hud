@@ -1,0 +1,72 @@
+{
+  "model": "ocr_glyph_cnn.onnx",
+  "chars": "0123456789:.kK",
+  "input": [
+    1,
+    32,
+    32
+  ],
+  "mean": 0,
+  "scale": 1,
+  "threshold": 140,
+  "minArea": 4,
+  "colonMerge": {
+    "wMax": 5,
+    "hMax": 5,
+    "dxMax": 3,
+    "dyMin": 2,
+    "dyMax": 12
+  },
+  "fields": {
+    "game_clock": {
+      "type": "clock",
+      "regions": [
+        934,
+        78,
+        62,
+        26
+      ]
+    },
+    "blue_kills": {
+      "type": "int",
+      "regions": [
+        878,
+        18,
+        44,
+        36
+      ]
+    },
+    "red_kills": {
+      "type": "int",
+      "regions": [
+        998,
+        18,
+        44,
+        36
+      ]
+    },
+    "blue_gold": {
+      "type": "gold",
+      "regions": [
+        760,
+        26,
+        78,
+        30
+      ]
+    },
+    "red_gold": {
+      "type": "gold",
+      "regions": [
+        1084,
+        26,
+        78,
+        30
+      ]
+    }
+  },
+  "trained_at": "2026-12-16",
+  "real_crop_exact": "39/50",
+  "reviewed_clock_exact": "10/10",
+  "real_validation_extra": "44/45 (with simple split heuristics; 14s clock needs gating)",
+  "note": "Custom glyph CNN trained locally from LCK sample frames + synthetic fonts; run with ORT Web WASM. Demo/education only; validate in real app."
+}

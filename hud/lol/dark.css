@@ -1,0 +1,2 @@
+/* HUD dark theme: only darken preview background, keep OBS background transparent */
+.bg-arena, body.bg-arena { background: #020304 !important; }

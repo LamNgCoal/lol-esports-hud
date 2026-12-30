@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-30 — v1.0.0-beta.1 (bản beta đầu tiên)
+
+### Cấu trúc mới
+- Gom root còn 6 thư mục chính: `hud/`, `game-data/`, `web-kit/`, `ocr-training/`, `docs/`, `legacy/`.
+- `hud/` là gateway chung một cổng **3088**: `/lol/*` (7880) và `/aov/*` (7900), dashboard tại `/`.
+- Mount dùng chung một chỗ: `/game-data/*` → `game-data/`, `/obj-icons/*` → `hud/lol/public/obj-icons/`.
+- `hud/lol/` lấy bản `hud-live/` mới nhất + `dark.css`; `hud/aov/` lấy bản `aov-hud/` mới nhất (badge thật, bỏ SVG giả) + `dark.css`.
+- Tài liệu gom vào `docs/`: `research/`, `rulebooks/`, `screens/`, `brief-phong-van.md`, `wireframe-hud.html`.
+- Bản cũ/tham khảo gom vào `legacy/` (không đưa vào Git); backup ngoài Git trong `backup/`.
+
+### UI & dữ liệu
+- Nền preview HUD dùng đen sâu `#020304`, giữ trong suốt cho OBS.
+- AOV dùng ảnh phù hiệu thật từ `game-data/aov/assets/badges/` (4 nhánh, 11 phù hiệu bậc 3).
+- Thêm catalog local AOV: 130 tướng, 112 trang bị, 9 phép bổ trợ, kèm ảnh local 291 file.
+- Web-kit giữ cổng 7780, link HUD đổi sang `http://127.0.0.1:3088/lol/`.
+
+### Kiểm thử
+- `web-kit`: 46/46 unit tests pass.
+- `hud/aov`: badge integration test pass.
+- Trình duyệt: 6 trang `/lol/`, `/lol/control`, `/lol/ocr`, `/aov/`, `/aov/control`, `/aov/ocr` không có 404/pageerror; SSE hoạt động.
+
 ## 2026-12-28 — Dọn repo & bản cập nhật LoL HUD
 
 ### Thêm mới

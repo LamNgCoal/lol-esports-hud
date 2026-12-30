@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ORT glyph test</title></head>
+<body>
+<script src="ort.min.js"></script>
+<script>
+const CHARS = '0123456789:.kK';
+async function loadImage(url) {
+  const img = new Image();
+  await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+  return ctx.getImageData(0, 0, img.width, img.height);
+}
+function components(mask, w, h) {
+  const seen = new Uint8Array(w * h); const out = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (!mask[i] || seen[i]) continue;
+    const stack = [i]; seen[i] = 1; let x0=x,x1=x,y0=y,y1=y,n=0;
+    while (stack.length) {
+      const k = stack.pop(), cx = k % w, cy = (k / w) | 0;
+      n++; if (cx<x0) x0=cx; if (cx>x1) x1=cx; if (cy<y0) y0=cy; if (cy>y1) y1=cy;
+      for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const nx=cx+dx, ny=cy+dy; if (nx<0||ny<0||nx>=w||ny>=h) continue;
+        const nk=ny*w+nx; if (mask[nk] && !seen[nk]) { seen[nk]=1; stack.push(nk); }
+      }
+    }
+    out.push({x:x0,y:y0,w:x1-x0+1,h:y1-y0+1,area:n});
+  }
+  out.sort((a,b)=>a.x-b.x); return out;
+}
+function mergeColon(comps) {
+  const out=[]; let i=0;
+  while (i<comps.length) {
+    const a=comps[i];
+    if (i+1<comps.length) {
+      const b=comps[i+1];
+      if (a.w<=5 && a.h<=5 && b.w<=5 && b.h<=5 && Math.abs(a.x-b.x)<=3 && b.y-a.y>=2 && b.y-a.y<=12) {
+        const x=Math.min(a.x,b.x), y=Math.min(a.y,b.y);
+        out.push({x, y, w:Math.max(a.x+a.w,b.x+b.w)-x, h:Math.max(a.y+a.h,b.y+b.h)-y, area:a.area+b.area}); i+=2; continue;
+      }
+    }
+    out.push(a); i++;
+  }
+  return out;
+}
+function glyphTensor(mask, w, comp) {
+  const side = Math.max(comp.w, comp.h) + 8;
+  const c = document.createElement('canvas'); c.width = c.height = side;
+  const ctx = c.getContext('2d'); ctx.fillStyle='#000'; ctx.fillRect(0,0,side,side);
+  const x0 = ((side-comp.w)/2)|0, y0 = ((side-comp.h)/2)|0;
+  const id = ctx.createImageData(comp.w, comp.h);
+  for (let y=0;y<comp.h;y++) for (let x=0;x<comp.w;x++) {
+    const v = mask[(comp.y+y)*w + comp.x+x] ? 255 : 0;
+    const k=(y*comp.w+x)*4; id.data[k]=id.data[k+1]=id.data[k+2]=v; id.data[k+3]=255;
+  }
+  ctx.putImageData(id, x0, y0);
+  const small = document.createElement('canvas'); small.width=32; small.height=32;
+  const sctx=small.getContext('2d'); sctx.imageSmoothingEnabled=true; sctx.drawImage(c,0,0,32,32);
+  const data=sctx.getImageData(0,0,32,32).data; const arr=new Float32Array(32*32);
+  for (let i=0;i<arr.length;i++) arr[i]=data[i*4]/255;
+  return arr;
+}
+window.runTest = async function(){
+  const ortEnv = ort.env;
+  ortEnv.wasm.wasmPaths = './';
+  ortEnv.wasm.numThreads = 1;
+  const sess = await ort.InferenceSession.create('./ocr_glyph_cnn.onnx', {executionProviders:['wasm']});
+  const regions={game_clock:{x:934,y:78,w:62,h:26},blue_kills:{x:878,y:18,w:44,h:36},red_kills:{x:998,y:18,w:44,h:36},blue_gold:{x:760,y:26,w:78,h:30},red_gold:{x:1084,y:26,w:78,h:30}};
+  const frames=['t00.0','t01.0','t02.0','t03.0','t04.0','t05.0','t07.0','t08.0','t09.0','t10.0','t11.0','t12.0','t13.0','t14.0','t15.0','t16.0','t17.0','t17.5','t17.9'];
+  const out={};
+  for (const fname of frames) {
+    const img=await loadImage(`dataset/${fname.startsWith('t03.0')||fname.startsWith('t04.0')||fname.startsWith('t08.0')||fname.startsWith('t09.0')||fname.startsWith('t11.0')||fname.startsWith('t12.0')||fname.startsWith('t14.0')||fname.startsWith('t16.0')||fname.startsWith('t17.5') ? 'extra_'+fname : fname}.png`);
+    const w=img.width,h=img.height; const g=new Uint8Array(w*h);
+    for(let i=0;i<w*h;i++){ g[i]=(0.299*img.data[i*4]+0.587*img.data[i*4+1]+0.114*img.data[i*4+2])>140?1:0; }
+    out[fname]={};
+    for(const [field,r] of Object.entries(regions)){
+      // crop mask to region
+      const m=new Uint8Array(r.w*r.h);
+      for(let y=0;y<r.h;y++) for(let x=0;x<r.w;x++) m[y*r.w+x]=g[(r.y+y)*w+r.x+x];
+      const comps=mergeColon(components(m,r.w,r.h).filter(c=>c.area>=4));
+      let text='';
+      for(const c of comps){
+        const input=glyphTensor(m,r.w,c);
+        const t=new ort.Tensor('float32',input,[1,1,32,32]);
+        const res=await sess.run({input:t}); const p=res.logits.data; let best=0; for(let i=1;i<p.length;i++) if(p[i]>p[best]) best=i;
+        text += best>=1 ? CHARS[best-1] : '';
+      }
+      out[fname][field]=text;
+    }
+  }
+  return out;
+};
+</script>
+</body>
+</html>

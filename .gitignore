@@ -1,6 +1,7 @@
 # ---- lol-esports-hud ----
 # Backups / snapshots (kept out of version control)
 backup/
+legacy/
 *.zip
 cleanup_backup_*/
 
@@ -9,8 +10,8 @@ node_modules/
 npm-debug.log*
 
 # Rust / Tauri build output
-desktop/src-tauri/target/
-desktop/dist/
+legacy/desktop/src-tauri/target/
+legacy/desktop/dist/
 target/
 
 # Generated outputs (overlay reads these live, they are rebuilt every second)
@@ -38,15 +39,15 @@ Thumbs.db
 desktop.ini
 
 # Heavy files kept on disk only (legacy desktop / drafts / samples)
-desktop/web/samples/*.mp4
-desktop/web/ocr/*.wasm
-desktop/web/game-data-assets.bin
-hud-v2-preview/
+legacy/desktop/web/samples/*.mp4
+legacy/desktop/web/ocr/*.wasm
+legacy/desktop/web/game-data-assets.bin
+legacy/hud-v2-preview/
 ocr-training/*.wasm
 web-kit/third_party/shark-league-broadcast/broadcast/sim/*.jsonl
 
-
-aov-live/
-
-
+# AOV live: sample videos/frames stay local; OCR wasm stays local (heavy)
 game-data/sample-video/aov/
+
+# Legacy reference is kept on disk, not in git
+legacy/reference/

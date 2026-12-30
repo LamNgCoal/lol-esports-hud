@@ -1,0 +1,2536 @@
+{
+  "source": "MLuc24/lien-quan-data (github.com/MLuc24/lien-quan-data), data/*.json",
+  "fetchedAt": "2026-12-30T05:25:11.660Z",
+  "counts": {
+    "heroes": 130,
+    "items": 112,
+    "spells": 9
+  },
+  "heroes": [
+    {
+      "name": "Airi",
+      "slug": "airi",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Đảo Sương mù",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/04999ff87145b9005694ffd78e1530a660017059a8fc11.jpg",
+      "asset": "/game-data/aov/assets/heroes/airi.jpg"
+    },
+    {
+      "name": "Aleister",
+      "slug": "aleister",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/15600.jpg",
+      "asset": "/game-data/aov/assets/heroes/aleister.jpg"
+    },
+    {
+      "name": "Alice",
+      "slug": "alice",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vương quốc Norman\nTháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b9dd8e24c0fbad107475f6e31f5e36365847d373da15b1.png",
+      "asset": "/game-data/aov/assets/heroes/alice.png"
+    },
+    {
+      "name": "Allain",
+      "slug": "allain",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Hội ám hoàng (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3aa1f0f335f87801117dbfa1d69b072b5ef1f1c297fe21.jpg",
+      "asset": "/game-data/aov/assets/heroes/allain.jpg"
+    },
+    {
+      "name": "Amily",
+      "slug": "amily",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Hội ám hoàng (đào tẩu)\nLưu vong (hiện tại)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/65b8d8e674af00ee4ecbb4030e8fac385b88ea13824d31.jpg",
+      "asset": "/game-data/aov/assets/heroes/amily.jpg"
+    },
+    {
+      "name": "Annette",
+      "slug": "annette",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/17f4f562b9121128b4aff9e7b41644185f041e77964551.jpg",
+      "asset": "/game-data/aov/assets/heroes/annette.jpg"
+    },
+    {
+      "name": "Aoi",
+      "slug": "aoi",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Đảo Sương mù",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f1db425eba8ea88e5d4d8427c1706bcf6100183de1cc11.jpeg",
+      "asset": "/game-data/aov/assets/heroes/aoi.jpeg"
+    },
+    {
+      "name": "Arduin",
+      "slug": "arduin",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vực hỗn mang\nVương quốc Norman (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8ac7305489de39cfaa10eb13f5a7824559bb7d0c7f2cc1.jpg",
+      "asset": "/game-data/aov/assets/heroes/arduin.jpg"
+    },
+    {
+      "name": "Arthur",
+      "slug": "arthur",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Okka",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/06/Honeyview_Arthur_111-e1718875297358.jpg",
+      "asset": "/game-data/aov/assets/heroes/arthur.jpg"
+    },
+    {
+      "name": "Arum",
+      "slug": "arum",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7faf7c96faeb8721b936e323becb57265afea9c3c8b281.jpg",
+      "asset": "/game-data/aov/assets/heroes/arum.jpg"
+    },
+    {
+      "name": "Astrid",
+      "slug": "astrid",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Vương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/91a969152f4340611e12e4eeb96a9aa259e021a48fbe91.jpg",
+      "asset": "/game-data/aov/assets/heroes/astrid.jpg"
+    },
+    {
+      "name": "Ata",
+      "slug": "ata",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Tân liên hiệp\nHọc viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/71f7a36c0dd250ce0affeffcf14360f45e57c0420b4b61.jpg",
+      "asset": "/game-data/aov/assets/heroes/ata.jpg"
+    },
+    {
+      "name": "Aya",
+      "slug": "aya",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d4510fa53f153c5e259543597c96bb88658d3efcbcd0f1.jpg",
+      "asset": "/game-data/aov/assets/heroes/aya.jpg"
+    },
+    {
+      "name": "Azzen’Ka",
+      "slug": "azzenka",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Đế quốc Helios\nVực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/12700_B51-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/azzenka.jpg"
+    },
+    {
+      "name": "Baldum",
+      "slug": "baldum",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e751e70db18557783c2d23c9e5383e095b6bb947482b11.jpg",
+      "asset": "/game-data/aov/assets/heroes/baldum.jpg"
+    },
+    {
+      "name": "Bijan",
+      "slug": "bijan",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Đế quốc Helios",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/856d30cb10953b9480dce5c5470bf81c658d50d87305a1.jpg",
+      "asset": "/game-data/aov/assets/heroes/bijan.jpg"
+    },
+    {
+      "name": "Billow",
+      "slug": "billow",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Tân liên hiệp\nThành bang Losane",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2025/01/59900-2.jpg",
+      "asset": "/game-data/aov/assets/heroes/billow.jpg"
+    },
+    {
+      "name": "Biron",
+      "slug": "biron",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Tân liên hiệp\nMildar\nThành bang Bodrene",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/10/biron-artwork-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/biron.jpg"
+    },
+    {
+      "name": "Bolt Baron",
+      "slug": "bolt-baron",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Rồng (lữ khách)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/11/bolt-baron-225.jpg",
+      "asset": "/game-data/aov/assets/heroes/bolt-baron.jpg"
+    },
+    {
+      "name": "Bonnie",
+      "slug": "bonnie",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tân liên hiệp\nBodrene",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a2ed1b1815df9c719e4f9b4be5eb3a74658d4cd7d3ef61.jpg",
+      "asset": "/game-data/aov/assets/heroes/bonnie.jpg"
+    },
+    {
+      "name": "Bright",
+      "slug": "bright",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Tháp quang minh\nVương quốc Okka",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0045a9d59dc140647f4fa67b446c732c5fc55919650441.jpg",
+      "asset": "/game-data/aov/assets/heroes/bright.jpg"
+    },
+    {
+      "name": "Butterfly",
+      "slug": "butterfly",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Vương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/769a9fe6cb9b9725127a094bb6dd36545f0ed6543592e1.jpg",
+      "asset": "/game-data/aov/assets/heroes/butterfly.jpg"
+    },
+    {
+      "name": "Capheny",
+      "slug": "capheny",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp\nHội ám hoàng (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5c3212f3d7a6f95ad04a309d4d1f340a5ca5c222bda911.jpg",
+      "asset": "/game-data/aov/assets/heroes/capheny.jpg"
+    },
+    {
+      "name": "Celica",
+      "slug": "celica",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp\nMildar",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/194741793e21d4392965d4d63515e78b5d6fa738d07e61.jpg",
+      "asset": "/game-data/aov/assets/heroes/celica.jpg"
+    },
+    {
+      "name": "Charlotte",
+      "slug": "charlotte",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Chưa rõ",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/07/20600s.jpg",
+      "asset": "/game-data/aov/assets/heroes/charlotte.jpg"
+    },
+    {
+      "name": "Chaugnar",
+      "slug": "chaugnar",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3eb3c69cef807c5706a98cc4b799619b5b3456990e6501.jpg",
+      "asset": "/game-data/aov/assets/heroes/chaugnar.jpg"
+    },
+    {
+      "name": "Cresht",
+      "slug": "cresht",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/04b0a1140d89b8ef0cd4a655753bbb895c4938662bc9f1.jpg",
+      "asset": "/game-data/aov/assets/heroes/cresht.jpg"
+    },
+    {
+      "name": "D’Arcy",
+      "slug": "darcy",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/903191ed8212c2c6c91f1f6f0a677a565c6102d8ecf4a1.jpg",
+      "asset": "/game-data/aov/assets/heroes/darcy.jpg"
+    },
+    {
+      "name": "Dextra",
+      "slug": "dextra",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Hội ám hoàng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/38f3158929eb4b95500db65559e52d525fc5244a521d11.jpg",
+      "asset": "/game-data/aov/assets/heroes/dextra.jpg"
+    },
+    {
+      "name": "Dirak",
+      "slug": "dirak",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ab0b68ebd2e8df3116d91231ec0e55fc5e16e1f05c8701-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/dirak.jpg"
+    },
+    {
+      "name": "Dolia",
+      "slug": "dolia",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Chưa rõ",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/07/15900s.jpg",
+      "asset": "/game-data/aov/assets/heroes/dolia.jpg"
+    },
+    {
+      "name": "Dyadia",
+      "slug": "dyadia",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh (lữ khách)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2026/01/SeaTalk_IMG_20260119_104427.jpg",
+      "asset": "/game-data/aov/assets/heroes/dyadia.jpg"
+    },
+    {
+      "name": "Điêu Thuyền",
+      "slug": "dieu-thuyen",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vương quốc Rồng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d93ee5059a95c391548419e69b6b9d1a5d2564f4eba891.jpg",
+      "asset": "/game-data/aov/assets/heroes/dieu-thuyen.jpg"
+    },
+    {
+      "name": "Edras",
+      "slug": "11596",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2025/10/edrashead-2.jpg",
+      "asset": "/game-data/aov/assets/heroes/11596.jpg"
+    },
+    {
+      "name": "Eland’orr",
+      "slug": "elandorr",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Rừng nguyên sinh\nHọc viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/060f8e35db2f7fb1be51d7e5bdd1724a5db174d49d9de1.jpg",
+      "asset": "/game-data/aov/assets/heroes/elandorr.jpg"
+    },
+    {
+      "name": "Elsu",
+      "slug": "elsu",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp\nMildar",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/449789489494c0f108a3db5db3098e585bc98d17e666b1.jpg",
+      "asset": "/game-data/aov/assets/heroes/elsu.jpg"
+    },
+    {
+      "name": "Enzo",
+      "slug": "enzo",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/81d7c827262287ce87639f3bfa048f5a5d149a6d571091.jpg",
+      "asset": "/game-data/aov/assets/heroes/enzo.jpg"
+    },
+    {
+      "name": "Erin",
+      "slug": "erin",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Rừng nguyên sinh (lữ khách)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a1d3b1c36a643cb6d58c704139a2c24d65af7afac34cb1.jpg",
+      "asset": "/game-data/aov/assets/heroes/erin.jpg"
+    },
+    {
+      "name": "Errol",
+      "slug": "errol",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5067bb53ba6435e11cc8777645d8de115cc136a9ca3b31.jpg",
+      "asset": "/game-data/aov/assets/heroes/errol.jpg"
+    },
+    {
+      "name": "Evita",
+      "slug": "evita",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vực hỗn mang (?)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2026/10/200x200.jpeg",
+      "asset": "/game-data/aov/assets/heroes/evita.jpeg"
+    },
+    {
+      "name": "Fennik",
+      "slug": "fennik",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ab3f51a9731ffa085fd56a87139b8a775860e26837e191.jpg",
+      "asset": "/game-data/aov/assets/heroes/fennik.jpg"
+    },
+    {
+      "name": "Florentino",
+      "slug": "florentino",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/9527c1cbad1c0656d0a4adf1dcec38e35c25f62d77d671.jpg",
+      "asset": "/game-data/aov/assets/heroes/florentino.jpg"
+    },
+    {
+      "name": "Flowborn",
+      "slug": "flowborn-2",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": null,
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2026/04/IMG-SQR-0200x0200-080148-2.jpg",
+      "asset": "/game-data/aov/assets/heroes/flowborn-2-ph-p-s.jpg"
+    },
+    {
+      "name": "Flowborn",
+      "slug": "flowborn",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": null,
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2026/04/IMG-SQR-0200x0200-080150-ket-thuc.jpg",
+      "asset": "/game-data/aov/assets/heroes/flowborn-x-th.jpg"
+    },
+    {
+      "name": "Gildur",
+      "slug": "gildur",
+      "classes": [
+        "Pháp sư",
+        "Trợ thủ"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/10800_B40-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/gildur.jpg"
+    },
+    {
+      "name": "Goverra",
+      "slug": "goverra",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2025/07/goverra-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/goverra.jpg"
+    },
+    {
+      "name": "Grakk",
+      "slug": "grakk",
+      "classes": [
+        "Đỡ đòn",
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/040403525e2882c0e3a6794c31976c89585357ba19a351.png",
+      "asset": "/game-data/aov/assets/heroes/grakk.png"
+    },
+    {
+      "name": "Hayate",
+      "slug": "hayate",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Vực hỗn mang\nĐảo Sương mù (phản đồ)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/02c8e3d1db8ee8f32913b478884f33e05c8f254a7686f1.jpg",
+      "asset": "/game-data/aov/assets/heroes/hayate.jpg"
+    },
+    {
+      "name": "Heino",
+      "slug": "heino",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2025/04/heino-2.jpg",
+      "asset": "/game-data/aov/assets/heroes/heino.jpg"
+    },
+    {
+      "name": "Helen",
+      "slug": "helen",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e645dfa331fa48d593b33352e1f8030e636e1b3e19b951.jpg",
+      "asset": "/game-data/aov/assets/heroes/helen.jpg"
+    },
+    {
+      "name": "Iggy",
+      "slug": "iggy",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vương quốc Norman (phản diện)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b4563fbfd5756caeea04b7ef488ee39f60fffd803e9ab1.jpeg",
+      "asset": "/game-data/aov/assets/heroes/iggy.jpeg"
+    },
+    {
+      "name": "Ignis",
+      "slug": "ignis",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a2c0e8ef7742c926f9bb10fbab12b03d5970da7009dc11.jpg",
+      "asset": "/game-data/aov/assets/heroes/ignis.jpg"
+    },
+    {
+      "name": "Ilumia",
+      "slug": "ilumia",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7ae8bcd437d0787c9f3bb9aa54907ede5ef5e858aff141.jpg",
+      "asset": "/game-data/aov/assets/heroes/ilumia.jpg"
+    },
+    {
+      "name": "Ishar",
+      "slug": "ishar",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1009dcdfe78de2f6bc7fbdaea21cabc05df2198341d451.jpg",
+      "asset": "/game-data/aov/assets/heroes/ishar.jpg"
+    },
+    {
+      "name": "Jinna",
+      "slug": "jinna",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f3b0dc924b34f76c9265adb57758817a5b752794c417a1.jpg",
+      "asset": "/game-data/aov/assets/heroes/jinna.jpg"
+    },
+    {
+      "name": "Kahlii",
+      "slug": "kahlii",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fe313975ef498b33a7bf995a05d6f8b75847d42a599181.png",
+      "asset": "/game-data/aov/assets/heroes/kahlii.png"
+    },
+    {
+      "name": "Kaine",
+      "slug": "kaine",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Tân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/bb649e26633a61d78f7147d56c0828c6658d3bb600ae01.jpg",
+      "asset": "/game-data/aov/assets/heroes/kaine.jpg"
+    },
+    {
+      "name": "Keera",
+      "slug": "keera",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8491520381ab2a66489a6c5e1ec98e785e452a5c9fd3c1.jpg",
+      "asset": "/game-data/aov/assets/heroes/keera.jpg"
+    },
+    {
+      "name": "Kil’Groth",
+      "slug": "kilgroth",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4dd76a3f07965ade3c71b89874b64b935a29291ca4a111.gif",
+      "asset": "/game-data/aov/assets/heroes/kilgroth.gif"
+    },
+    {
+      "name": "Kriknak",
+      "slug": "kriknak",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0dac2ca73eb28c03de2e43f85e868df458e710b5baeb41.png",
+      "asset": "/game-data/aov/assets/heroes/kriknak.png"
+    },
+    {
+      "name": "Krixi",
+      "slug": "krixi",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7f04b1fd7f0520dd1ccbd1caad6faf1a5847d3f72e85b1.png",
+      "asset": "/game-data/aov/assets/heroes/krixi.png"
+    },
+    {
+      "name": "Krizzix",
+      "slug": "krizzix",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a7e49f01ef9804d479cb6537a9b51dee5db6c75c945151.png",
+      "asset": "/game-data/aov/assets/heroes/krizzix.png"
+    },
+    {
+      "name": "Lauriel",
+      "slug": "lauriel",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18d4327ac2e366a736a060be082bbbef5943917dab8d81.jpg",
+      "asset": "/game-data/aov/assets/heroes/lauriel.jpg"
+    },
+    {
+      "name": "Laville",
+      "slug": "laville",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c30059d2dc46ed31b72a4b02aa9e61f75eb136829228d1.jpg",
+      "asset": "/game-data/aov/assets/heroes/laville.jpg"
+    },
+    {
+      "name": "Liliana",
+      "slug": "liliana",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Học viện Carano\nTháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/28b06811cb721a8ecb28d6a1db401e745a9fd3a39ae401.jpg",
+      "asset": "/game-data/aov/assets/heroes/liliana.jpg"
+    },
+    {
+      "name": "Lindis",
+      "slug": "lindis",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4b2928793044600d4ca60ec95fb31f205a73d88927ca01.jpg",
+      "asset": "/game-data/aov/assets/heroes/lindis.jpg"
+    },
+    {
+      "name": "Lorion",
+      "slug": "lorion",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Học viện Carano (phản diện)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dab2c45af3206cd0ac30b450357aa8ce5fc5264d71f451.jpg",
+      "asset": "/game-data/aov/assets/heroes/lorion.jpg"
+    },
+    {
+      "name": "Lumburr",
+      "slug": "lumburr",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/119dc57d5a3a59b520b93a42301ffb135e7dedbf1c28a1.jpg",
+      "asset": "/game-data/aov/assets/heroes/lumburr.jpg"
+    },
+    {
+      "name": "Lữ Bố",
+      "slug": "lu-bo",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Rồng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ecbf2434edb2b16cc0d5b286a88ab4335d2565110472b1.jpg",
+      "asset": "/game-data/aov/assets/heroes/lu-bo.jpg"
+    },
+    {
+      "name": "Maloch",
+      "slug": "maloch",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/752c4c954aa4a8f05a1b0be72aa5dc895c0def4d435aa1.jpg",
+      "asset": "/game-data/aov/assets/heroes/maloch.jpg"
+    },
+    {
+      "name": "Marja",
+      "slug": "marja",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1303e95b29e784888ae02d97848aed775b2b84e0372771.jpg",
+      "asset": "/game-data/aov/assets/heroes/marja.jpg"
+    },
+    {
+      "name": "Max",
+      "slug": "max",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Tân liên hiệp\nMildar",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18000_B52-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/max.jpg"
+    },
+    {
+      "name": "Mganga",
+      "slug": "mganga",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/053654897539713c86a745376bc8e8125d25652cf33f01.jpg",
+      "asset": "/game-data/aov/assets/heroes/mganga.jpg"
+    },
+    {
+      "name": "Mina",
+      "slug": "mina",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/09d93eb47007482254115f99686694d25847d3e83fdf41.png",
+      "asset": "/game-data/aov/assets/heroes/mina.png"
+    },
+    {
+      "name": "Ming",
+      "slug": "ming",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vương quốc Rồng (lữ khách)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/58ba051be8f5ab56c0ea840ceb29c489658d529e847cf1.jpg",
+      "asset": "/game-data/aov/assets/heroes/ming.jpg"
+    },
+    {
+      "name": "Moren",
+      "slug": "moren",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/acqqwc-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/moren.jpg"
+    },
+    {
+      "name": "Murad",
+      "slug": "murad",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Đế quốc Helios",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7dba55e7f433ab78ac6bd2cdfeec13495983e122346461.jpg",
+      "asset": "/game-data/aov/assets/heroes/murad.jpg"
+    },
+    {
+      "name": "Nakroth",
+      "slug": "nakroth",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Vực hỗn mang\nNorman (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c7b840bdacd7e5a8b83af72ccd9ca1815ec64fdc5ffeb1.jpg",
+      "asset": "/game-data/aov/assets/heroes/nakroth.jpg"
+    },
+    {
+      "name": "Natalya",
+      "slug": "natalya",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a450850337d6a5d19250b1d1e39692f15eccc530c915e1.jpg",
+      "asset": "/game-data/aov/assets/heroes/natalya.jpg"
+    },
+    {
+      "name": "Ngộ Không",
+      "slug": "ngo-khong",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aea009bf921dd684d19ee76c0c1441215ef5c39d1bd6b1.jpg",
+      "asset": "/game-data/aov/assets/heroes/ngo-khong.jpg"
+    },
+    {
+      "name": "Omega",
+      "slug": "omega",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Không\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/cb7b811e7978882aefac079de6c93daf5fbcc5716f8ad1.jpg",
+      "asset": "/game-data/aov/assets/heroes/omega.jpg"
+    },
+    {
+      "name": "Omen",
+      "slug": "omen",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/00a78d4f7222a428cd06b45252f88a565a73df2c56ad81.jpg",
+      "asset": "/game-data/aov/assets/heroes/omen.jpg"
+    },
+    {
+      "name": "Ormarr",
+      "slug": "ormarr",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fd2a04f2b129ef58988f2d311eac83e45b6d0919e7d901.jpg",
+      "asset": "/game-data/aov/assets/heroes/ormarr.jpg"
+    },
+    {
+      "name": "Paine",
+      "slug": "paine",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/47861c6d53d72d0dbea2d1dba0b0e0365e8ade6f180931.jpg",
+      "asset": "/game-data/aov/assets/heroes/paine.jpg"
+    },
+    {
+      "name": "Preyta",
+      "slug": "preyta",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/p1.jpeg",
+      "asset": "/game-data/aov/assets/heroes/preyta.jpeg"
+    },
+    {
+      "name": "Qi",
+      "slug": "qi",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Rồng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6da178e8a2c2871aeb856bec0f669ccd5d5684e01acd31.jpg",
+      "asset": "/game-data/aov/assets/heroes/qi.jpg"
+    },
+    {
+      "name": "Quillen",
+      "slug": "quillen",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Hội ám hoàng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f6004ed060dcff380fc5b13574986bbc5bf778bc905561.jpg",
+      "asset": "/game-data/aov/assets/heroes/quillen.jpg"
+    },
+    {
+      "name": "Raz",
+      "slug": "raz",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vương quốc Norman\nVực hỗn mang (gián điệp, từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6b79035779ab9195c76d91b3f2e7ca79591e6857831601.jpg",
+      "asset": "/game-data/aov/assets/heroes/raz.jpg"
+    },
+    {
+      "name": "Richter",
+      "slug": "richter",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e6e08d2cc322676442cf420e4aefb6d85bd7d7620754b1.jpg",
+      "asset": "/game-data/aov/assets/heroes/richter.jpg"
+    },
+    {
+      "name": "Rouie",
+      "slug": "rouie",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7f7ce6b3593a8ea52de5fa3be55469f85eb1402d093b71.jpg",
+      "asset": "/game-data/aov/assets/heroes/rouie.jpg"
+    },
+    {
+      "name": "Rourke",
+      "slug": "rourke",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Tân liên hiệp\nVương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/749d47479eb9744d656b5e7c59f213555b1914bf90d291.jpg",
+      "asset": "/game-data/aov/assets/heroes/rourke.jpg"
+    },
+    {
+      "name": "Roxie",
+      "slug": "roxie",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Tân liên hiệp\nMildar",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/51400-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/roxie.jpg"
+    },
+    {
+      "name": "Ryoma",
+      "slug": "ryoma",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vương quốc Rồng\nĐảo Sương mù",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2f3fe854b98e664415c024a1e9f0396259d9b9ddb39921.jpg",
+      "asset": "/game-data/aov/assets/heroes/ryoma.jpg"
+    },
+    {
+      "name": "Sephera",
+      "slug": "sephera",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Học viện Carano",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/eef053fb25793d536185559e8bf5a82d5c132caaa102e1.jpg",
+      "asset": "/game-data/aov/assets/heroes/sephera.jpg"
+    },
+    {
+      "name": "Sinestrea",
+      "slug": "sinestrea",
+      "classes": [
+        "Sát thủ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Hội ám hoàng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/680ef284724e077237f33cfc2d8fa72d5fa194bad60f31.jpg",
+      "asset": "/game-data/aov/assets/heroes/sinestrea.jpg"
+    },
+    {
+      "name": "Skud",
+      "slug": "skud",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2b128ebef47ab5a8a2ae9d3db754cd585ee5e21149f621.jpg",
+      "asset": "/game-data/aov/assets/heroes/skud.jpg"
+    },
+    {
+      "name": "Slimz",
+      "slug": "slimz",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Rừng nguyên sinh\nTân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/122fe2fc229ca42dcbe6946db07ccd435b345a87702a11.png",
+      "asset": "/game-data/aov/assets/heroes/slimz.png"
+    },
+    {
+      "name": "Stuart",
+      "slug": "stuart",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp (phản diện)\nHội ám hoàng (hợp tác)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aaba7b63f6e2f5577fbb3465925c8026658d3d704767f1.jpg",
+      "asset": "/game-data/aov/assets/heroes/stuart.jpg"
+    },
+    {
+      "name": "Superman",
+      "slug": "superman",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Không (bản quyền DC)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3310a88f1a679a6940e2f6e0da287c415a02b6ac709e01.jpg",
+      "asset": "/game-data/aov/assets/heroes/superman.jpg"
+    },
+    {
+      "name": "Taara",
+      "slug": "taara",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f69423f533b12cbcd8ab15a7127e1e445e79e0b77e4ec1.jpg",
+      "asset": "/game-data/aov/assets/heroes/taara.jpg"
+    },
+    {
+      "name": "Tachi",
+      "slug": "tachi",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Đảo Sương mù",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ea94a6f76e867283974c8ced9d3aa2c5658d3150230cf1.jpg",
+      "asset": "/game-data/aov/assets/heroes/tachi.jpg"
+    },
+    {
+      "name": "Tamyn",
+      "slug": "tamyn",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2026/07/SeaTalk_IMG_20260722_163230-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/tamyn.jpg"
+    },
+    {
+      "name": "TeeMee",
+      "slug": "teemee",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d048143eef92ff2734c99f53b46e19db5a4dabef8a0fe1.jpg",
+      "asset": "/game-data/aov/assets/heroes/teemee.jpg"
+    },
+    {
+      "name": "Teeri",
+      "slug": "teeri",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tháp quang minh\nTân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3499773a79087475e48194e0fd02e27d658d428c2cbe51.jpg",
+      "asset": "/game-data/aov/assets/heroes/teeri.jpg"
+    },
+    {
+      "name": "Tel’Annas",
+      "slug": "telannas",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5064b1bbcb8dcac94f88292537d6c35459e96577aa90c1.jpg",
+      "asset": "/game-data/aov/assets/heroes/telannas.jpg"
+    },
+    {
+      "name": "Thane",
+      "slug": "thane",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vương quốc Norman",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/71e488144b7dc9f13d40321ce0556efc5847d39f2071a1.png",
+      "asset": "/game-data/aov/assets/heroes/thane.png"
+    },
+    {
+      "name": "The Flash",
+      "slug": "the-flash",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Không (bản quyền DC)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dbb8d783c711cc0d2961e72cc8ed122c5ad9685dd58c11.jpg",
+      "asset": "/game-data/aov/assets/heroes/the-flash.jpg"
+    },
+    {
+      "name": "Thorne",
+      "slug": "thorne",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Hội ám hoàng\nTân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dd8031b80a4fc5978cdd4886a65a6eb35f5070fd5d0221.jpg",
+      "asset": "/game-data/aov/assets/heroes/thorne.jpg"
+    },
+    {
+      "name": "Toro",
+      "slug": "toro",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ffd2c29391b67831e97a0b16534a65d45ef5921c2bcb41.jpg",
+      "asset": "/game-data/aov/assets/heroes/toro.jpg"
+    },
+    {
+      "name": "Triệu Vân",
+      "slug": "trieu-van",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Vương quốc Rồng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d7088075d6e144e11f476782718320865d256521539c41.jpg",
+      "asset": "/game-data/aov/assets/heroes/trieu-van.jpg"
+    },
+    {
+      "name": "Tulen",
+      "slug": "tulen",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/07210c9e529faa7766ba324bd86b75165a81722f3eab81.jpg",
+      "asset": "/game-data/aov/assets/heroes/tulen.jpg"
+    },
+    {
+      "name": "Valhein",
+      "slug": "valhein",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4b36c6e5e2d1ce9dd9e2841d2902043c5ee04efeb2f2d1.jpg",
+      "asset": "/game-data/aov/assets/heroes/valhein.jpg"
+    },
+    {
+      "name": "Veera",
+      "slug": "veera",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/82a7e1d31f6b20d3faa502e1a215b76c6595119091e7a2-e1718879982854.jpg",
+      "asset": "/game-data/aov/assets/heroes/veera.jpg"
+    },
+    {
+      "name": "Veres",
+      "slug": "veres",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Hội ám hoàng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/46c5f246040b9e750779aa41ffcbeaa15c3f06d63ce241.jpg",
+      "asset": "/game-data/aov/assets/heroes/veres.jpg"
+    },
+    {
+      "name": "Violet",
+      "slug": "violet",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f91d8c95b3b0c11c6fe5b8ac20e48cbd5d25650254d571.jpg",
+      "asset": "/game-data/aov/assets/heroes/violet.jpg"
+    },
+    {
+      "name": "Volkath",
+      "slug": "volkath",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Vực hỗn mang\nTháp quang minh (từng)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/219b09a656af5274629409109ea2802d5d9472fe58bd81.jpg",
+      "asset": "/game-data/aov/assets/heroes/volkath.jpg"
+    },
+    {
+      "name": "Wiro",
+      "slug": "wiro",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": null,
+      "faction": null,
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/61015ea8f83c0a833833297bb927ccd35be3c4834cd261.jpg",
+      "asset": "/game-data/aov/assets/heroes/wiro.jpg"
+    },
+    {
+      "name": "Wisp",
+      "slug": "wisp",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tân liên hiệp\nMildar",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f3a7fe63c79a26ea789064ea3361781f5aec0b6084aa01.jpg",
+      "asset": "/game-data/aov/assets/heroes/wisp.jpg"
+    },
+    {
+      "name": "Wonder Woman",
+      "slug": "wonder-woman",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Không (bản quyền DC)",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/108ae03944a6aa1eb4313a2baa64efcd5a0e6c1551db11.jpg",
+      "asset": "/game-data/aov/assets/heroes/wonder-woman.jpg"
+    },
+    {
+      "name": "Xeniel",
+      "slug": "xeniel",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a56369ce162e24700689527a54d89b755a179e8628f391.jpg",
+      "asset": "/game-data/aov/assets/heroes/xeniel.jpg"
+    },
+    {
+      "name": "Y’bneth",
+      "slug": "ybneth",
+      "classes": [
+        "Đỡ đòn"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/173809566ede28d1fee0731e43a1912c5b98deb97c82f1.jpg",
+      "asset": "/game-data/aov/assets/heroes/ybneth.jpg"
+    },
+    {
+      "name": "Yan",
+      "slug": "yan",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Vương quốc Rồng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f9471319a98fac8dce266dc86cd1efea658d4042ae0051.jpg",
+      "asset": "/game-data/aov/assets/heroes/yan.jpg"
+    },
+    {
+      "name": "Yena",
+      "slug": "yena",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Đế quốc Helios",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/61fa157164bf9d99e65bf40b802fb5745cfe1cd72c4671.jpg",
+      "asset": "/game-data/aov/assets/heroes/yena.jpg"
+    },
+    {
+      "name": "Yorn",
+      "slug": "yorn",
+      "classes": [
+        "Xạ thủ"
+      ],
+      "lane": "Đường Rồng",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/44086d0bc26a170b21038a7cbf9413365c4938b95b2f91.jpg",
+      "asset": "/game-data/aov/assets/heroes/yorn.jpg"
+    },
+    {
+      "name": "Yue",
+      "slug": "yue",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Vương quốc Rồng",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3ee26051086fee856dc6df74811e9e35658d4142ce14c1.jpg",
+      "asset": "/game-data/aov/assets/heroes/yue.jpg"
+    },
+    {
+      "name": "Zata",
+      "slug": "zata",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đường giữa",
+      "faction": "Tháp quang minh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fcd5c439a7cc37896ab98d568b662bec5ec66637da75d1.jpg",
+      "asset": "/game-data/aov/assets/heroes/zata.jpg"
+    },
+    {
+      "name": "Zephys",
+      "slug": "zephys",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/zephys-1.jpg",
+      "asset": "/game-data/aov/assets/heroes/zephys.jpg"
+    },
+    {
+      "name": "Zill",
+      "slug": "zill",
+      "classes": [
+        "Pháp sư"
+      ],
+      "lane": "Đi rừng",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b1a6c37ad9558ac5767e25ded5b6fcf759966ca7c1d431.jpg",
+      "asset": "/game-data/aov/assets/heroes/zill.jpg"
+    },
+    {
+      "name": "Zip",
+      "slug": "zip",
+      "classes": [
+        "Trợ thủ"
+      ],
+      "lane": "Hỗ trợ",
+      "faction": "Vực hỗn mang",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e0f8f382d1be41adc8947bf1b849479b5d3823c7418f71.jpg",
+      "asset": "/game-data/aov/assets/heroes/zip.jpg"
+    },
+    {
+      "name": "Zuka",
+      "slug": "zuka",
+      "classes": [
+        "Đấu sĩ"
+      ],
+      "lane": "Đường Tà Thần",
+      "faction": "Rừng nguyên sinh",
+      "portrait": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d5166c51f37b444810f2ae3df056920d5c4938c59a4821.jpg",
+      "asset": "/game-data/aov/assets/heroes/zuka.jpg"
+    }
+  ],
+  "items": [
+    {
+      "name": "Chùy băng sương",
+      "slug": "chuy-bang-suong",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2060,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2025/07/Chuy-bang-suong.png",
+      "asset": "/game-data/aov/assets/items/chuy-bang-suong.png"
+    },
+    {
+      "name": "Huyết ảnh đao",
+      "slug": "huyet-anh-dao",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 830,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2025/07/Huyet-dao.png",
+      "asset": "/game-data/aov/assets/items/huyet-anh-dao.png"
+    },
+    {
+      "name": "Thệ ước Carano",
+      "slug": "the-uoc-carano",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2050,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2025/07/The-uoc-Carano.jpg",
+      "asset": "/game-data/aov/assets/items/the-uoc-carano.jpg"
+    },
+    {
+      "name": "Ma pháp trường bào",
+      "slug": "ma-phap-truong-bao",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2160,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2025/07/Ma-phap-truong-bao-1.jpg",
+      "asset": "/game-data/aov/assets/items/ma-phap-truong-bao.jpg"
+    },
+    {
+      "name": "Cầu chiêm tinh",
+      "slug": "cau-chiem-tinh",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/11/cau-chiem-tinh.png",
+      "asset": "/game-data/aov/assets/items/cau-chiem-tinh.png"
+    },
+    {
+      "name": "Diệt thần cung",
+      "slug": "diet-than-cung",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2980,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/11/diet-than-cung.png",
+      "asset": "/game-data/aov/assets/items/diet-than-cung.png"
+    },
+    {
+      "name": "Huyết cung",
+      "slug": "huyet-cung",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 1100,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/11/huyet-cung.png",
+      "asset": "/game-data/aov/assets/items/huyet-cung.png"
+    },
+    {
+      "name": "Liệt hoả thần tốc",
+      "slug": "liet-hoa-than-toc",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16237.png",
+      "asset": "/game-data/aov/assets/items/liet-hoa-than-toc.png"
+    },
+    {
+      "name": "Liệt hoả mở trói",
+      "slug": "liet-hoa-mo-troi",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16234.png",
+      "asset": "/game-data/aov/assets/items/liet-hoa-mo-troi.png"
+    },
+    {
+      "name": "Liệt hoả hồi huyết",
+      "slug": "liet-hoa-hoi-huyet",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16236.png",
+      "asset": "/game-data/aov/assets/items/liet-hoa-hoi-huyet.png"
+    },
+    {
+      "name": "Liệt hoả ma nhãn",
+      "slug": "liet-hoa-ma-nhan",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16232.png",
+      "asset": "/game-data/aov/assets/items/liet-hoa-ma-nhan.png"
+    },
+    {
+      "name": "Liệt hoả thần khiên",
+      "slug": "liet-hoa-than-khien",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16231.png",
+      "asset": "/game-data/aov/assets/items/liet-hoa-than-khien.png"
+    },
+    {
+      "name": "Đại địa hồi huyết",
+      "slug": "dai-dia-hoi-huyet",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16216.png",
+      "asset": "/game-data/aov/assets/items/dai-dia-hoi-huyet.png"
+    },
+    {
+      "name": "Đại địa ma nhãn",
+      "slug": "dai-dia-ma-nhan",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16212.png",
+      "asset": "/game-data/aov/assets/items/dai-dia-ma-nhan.png"
+    },
+    {
+      "name": "Đại địa thần khiên",
+      "slug": "dai-dia-than-khien",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16211.png",
+      "asset": "/game-data/aov/assets/items/dai-dia-than-khien.png"
+    },
+    {
+      "name": "Đại địa Mở trói",
+      "slug": "dai-dia-mo-troi",
+      "group": "Bảo thạch",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16214.png",
+      "asset": "/game-data/aov/assets/items/dai-dia-mo-troi.png"
+    },
+    {
+      "name": "Đại địa thần tốc",
+      "slug": "dai-dia-than-toc",
+      "group": "Bảo thạch",
+      "tier": "Trung cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16217.png",
+      "asset": "/game-data/aov/assets/items/dai-dia-than-toc.png"
+    },
+    {
+      "name": "Hoả hệ bảo thạch",
+      "slug": "hoa-he-bao-thach",
+      "group": "Bảo thạch",
+      "tier": "Trung cấp",
+      "gold": 900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2級輔助裝-法.png",
+      "asset": "/game-data/aov/assets/items/hoa-he-bao-thach.png"
+    },
+    {
+      "name": "Thổ hệ bảo thạch",
+      "slug": "tho-he-bao-thach",
+      "group": "Bảo thạch",
+      "tier": "Trung cấp",
+      "gold": 900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2級輔助裝-坦.png",
+      "asset": "/game-data/aov/assets/items/tho-he-bao-thach.png"
+    },
+    {
+      "name": "Nguyên tố bảo thạch",
+      "slug": "nguyen-to-bao-thach",
+      "group": "Bảo thạch",
+      "tier": "Cơ bản",
+      "gold": 300,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icona78636f147efe1ac850a5495c044a9565ef2df9dd61a31.png",
+      "asset": "/game-data/aov/assets/items/nguyen-to-bao-thach.png"
+    },
+    {
+      "name": "Giày Hermes",
+      "slug": "giay-hermes",
+      "group": "Giày",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b86b4a1e5a5c3801f0c11fd76a8cbe0c5875f18bcc5ec1.png",
+      "asset": "/game-data/aov/assets/items/giay-hermes.png"
+    },
+    {
+      "name": "Giày du mục",
+      "slug": "giay-du-muc",
+      "group": "Giày",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3ff001f7078fc0b3f77e9ec7b283e2735875f14d9d0a31.png",
+      "asset": "/game-data/aov/assets/items/giay-du-muc.png"
+    },
+    {
+      "name": "Giày phù thủy",
+      "slug": "giay-phu-thuy",
+      "group": "Giày",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/85bfb0396118e0b32f1e3f4b34911d235875f11c6208c1.png",
+      "asset": "/game-data/aov/assets/items/giay-phu-thuy.png"
+    },
+    {
+      "name": "Giày thuật sĩ",
+      "slug": "giay-thuat-si",
+      "group": "Giày",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/114e22fe9d424beb6fe4aca5c456c5c35875f0f2d82ec1.png",
+      "asset": "/game-data/aov/assets/items/giay-thuat-si.png"
+    },
+    {
+      "name": "Giày kiên cường",
+      "slug": "giay-kien-cuong",
+      "group": "Giày",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3a856551539a716067add52f8fc65bc65875f0c7db9e51.png",
+      "asset": "/game-data/aov/assets/items/giay-kien-cuong.png"
+    },
+    {
+      "name": "Giày hộ vệ",
+      "slug": "giay-ho-ve",
+      "group": "Giày",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/0b2a528cdd009437b1635def58e353675875f09318ffd1.png",
+      "asset": "/game-data/aov/assets/items/giay-ho-ve.png"
+    },
+    {
+      "name": "Giày thép",
+      "slug": "giay-thep",
+      "group": "Giày",
+      "tier": "Cơ bản",
+      "gold": 250,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/de8cb12606b2dd64c2a2ae53225453395875f0551a9091.png",
+      "asset": "/game-data/aov/assets/items/giay-thep.png"
+    },
+    {
+      "name": "Nham thuẫn",
+      "slug": "nham-thuan",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 1980,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icone5253595746abc893db9abe7568410315ef414f03aac11.png",
+      "asset": "/game-data/aov/assets/items/nham-thuan.png"
+    },
+    {
+      "name": "Phù chú trường sinh",
+      "slug": "phu-chu-truong-sinh",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 2190,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icond155d1aa807b4022dd22a16cfa171d5f5853665105cd41.png",
+      "asset": "/game-data/aov/assets/items/phu-chu-truong-sinh.png"
+    },
+    {
+      "name": "Áo choàng băng giá",
+      "slug": "ao-choang-bang-gia",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 1970,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon55eaf54151e5f99b1442aceb380cb3cf58536633305011.png",
+      "asset": "/game-data/aov/assets/items/ao-choang-bang-gia.png"
+    },
+    {
+      "name": "Giáp hộ mệnh",
+      "slug": "giap-ho-menh",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 2400,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon6b6c892834f3b9840bec892627dbeedb5b87c72793cd01.png",
+      "asset": "/game-data/aov/assets/items/giap-ho-menh.png"
+    },
+    {
+      "name": "Huân chương Troy",
+      "slug": "huan-chuong-troy",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 2320,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7c7e5cbc16a0a12b0363ffec0dd4bbe0583eb735ebea21.png",
+      "asset": "/game-data/aov/assets/items/huan-chuong-troy.png"
+    },
+    {
+      "name": "Giáp Gaia",
+      "slug": "giap-gaia",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 2180,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/9f2d442bf8b0f7597bd23de1af9c1ba9583eb6859264b1.png",
+      "asset": "/game-data/aov/assets/items/giap-gaia.png"
+    },
+    {
+      "name": "Khiên huyền thoại",
+      "slug": "khien-huyen-thoai",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 2180,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/22878b0202ea24b883044a9c642d5536583eb618cf2971.png",
+      "asset": "/game-data/aov/assets/items/khien-huyen-thoai.png"
+    },
+    {
+      "name": "Khiên thất truyền",
+      "slug": "khien-that-truyen",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 2100,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/098ae164502918650b6334ce885d7d71583eb5aa4f7e31.png",
+      "asset": "/game-data/aov/assets/items/khien-that-truyen.png"
+    },
+    {
+      "name": "Áo choàng thần Ra",
+      "slug": "ao-choang-than-ra",
+      "group": "Phòng thủ",
+      "tier": "Cao cấp",
+      "gold": 2060,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconc412f57b9e56e33473ff1a7c87f64c3c5c8b6e31b77f71.png",
+      "asset": "/game-data/aov/assets/items/ao-choang-than-ra.png"
+    },
+    {
+      "name": "Giáp cuồng nộ",
+      "slug": "giap-cuong-no",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f1221bb1919f19d0ffd7aa3b9d521248583eb5022028c1.png",
+      "asset": "/game-data/aov/assets/items/giap-cuong-no.png"
+    },
+    {
+      "name": "Hercule thịnh nộ",
+      "slug": "hercule-thinh-no",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconce863be5ae7f9884727b453959c033e159eebee5cca801.png",
+      "asset": "/game-data/aov/assets/items/hercule-thinh-no.png"
+    },
+    {
+      "name": "Giáp thống khổ",
+      "slug": "giap-thong-kho",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 1940,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1daf820a0922c35d2b4dfe54082d35f2583eb43c655ad1.png",
+      "asset": "/game-data/aov/assets/items/giap-thong-kho.png"
+    },
+    {
+      "name": "Giáp hiệp sĩ",
+      "slug": "giap-hiep-si",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 730,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8126b39e85bcfef53fad3131bafc2cd5583eb36918dac1.png",
+      "asset": "/game-data/aov/assets/items/giap-hiep-si.png"
+    },
+    {
+      "name": "Găng bạch kim",
+      "slug": "gang-bach-kim",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 660,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f38b144529e66db02a901c175847440b583eb3271e7d01.png",
+      "asset": "/game-data/aov/assets/items/gang-bach-kim.png"
+    },
+    {
+      "name": "Đai kháng phép",
+      "slug": "dai-khang-phep",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 1000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/72ed5eddefd9d571f0db1fc9527d2f22583eb2fa338c81.png",
+      "asset": "/game-data/aov/assets/items/dai-khang-phep.png"
+    },
+    {
+      "name": "Tim Incubus",
+      "slug": "tim-incubus",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 720,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d0d241f0a2a236806b000ff5241f9802583eb2a658eed1.png",
+      "asset": "/game-data/aov/assets/items/tim-incubus.png"
+    },
+    {
+      "name": "Giáp chân",
+      "slug": "giap-chan",
+      "group": "Phòng thủ",
+      "tier": "Trung cấp",
+      "gold": 900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b776c4c957f4e6f1e947e06686743a8c583eb243203f71.png",
+      "asset": "/game-data/aov/assets/items/giap-chan.png"
+    },
+    {
+      "name": "Dây chuyền hồng ngọc",
+      "slug": "day-chuyen-hong-ngoc",
+      "group": "Phòng thủ",
+      "tier": "Cơ bản",
+      "gold": 540,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconc297c6ca61d3e8715eea595918f2b1d15ef49a36db0c01.png",
+      "asset": "/game-data/aov/assets/items/day-chuyen-hong-ngoc.png"
+    },
+    {
+      "name": "Bùa sức mạnh",
+      "slug": "bua-suc-manh",
+      "group": "Phòng thủ",
+      "tier": "Cơ bản",
+      "gold": 140,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon9b4b623c7f5f3db68735401591039e6e59eec0dfee3aa1.png",
+      "asset": "/game-data/aov/assets/items/bua-suc-manh.png"
+    },
+    {
+      "name": "Găng giác đấu",
+      "slug": "gang-giac-dau",
+      "group": "Phòng thủ",
+      "tier": "Cơ bản",
+      "gold": 220,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon60c31461246a65b82f647310a13cc35b5ef41468c818d1.png",
+      "asset": "/game-data/aov/assets/items/gang-giac-dau.png"
+    },
+    {
+      "name": "Giáp nhẹ",
+      "slug": "giap-nhe",
+      "group": "Phòng thủ",
+      "tier": "Cơ bản",
+      "gold": 220,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1e01e847498a4e8ac12a56b22189783d583eb1929d05a1.png",
+      "asset": "/game-data/aov/assets/items/giap-nhe.png"
+    },
+    {
+      "name": "Nhẫn hồng ngọc",
+      "slug": "nhan-hong-ngoc",
+      "group": "Phòng thủ",
+      "tier": "Cơ bản",
+      "gold": 300,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon84752d478c1737c85f2eb77a063cb11a5ef4145c956231.png",
+      "asset": "/game-data/aov/assets/items/nhan-hong-ngoc.png"
+    },
+    {
+      "name": "Xuyên tâm lệnh",
+      "slug": "xuyen-tam-lenh",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 1980,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a93be23a737e4619fa8539820f25a8725e453576be69c1.png",
+      "asset": "/game-data/aov/assets/items/xuyen-tam-lenh.png"
+    },
+    {
+      "name": "Băng nhẫn Skadi",
+      "slug": "bang-nhan-skadi",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2100,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/ff28203912b57f6855013cad060d0f8f5e45355793b4d1.png",
+      "asset": "/game-data/aov/assets/items/bang-nhan-skadi.png"
+    },
+    {
+      "name": "Quả cầu băng sương",
+      "slug": "qua-cau-bang-suong",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2200,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconf30f58d64f6de018d472a24497b8e8475ef414dc8c8931.png",
+      "asset": "/game-data/aov/assets/items/qua-cau-bang-suong.png"
+    },
+    {
+      "name": "Mặt nạ Berith",
+      "slug": "mat-na-berith",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 1800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/722dfa95e17bc0ae4fca1370b39db24e583eb4a552d901.png",
+      "asset": "/game-data/aov/assets/items/mat-na-berith.png"
+    },
+    {
+      "name": "Trượng băng",
+      "slug": "truong-bang",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2020,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/18a94ba7877043520ad478e08bc4b0bc583eb43f03b4d1.png",
+      "asset": "/game-data/aov/assets/items/truong-bang.png"
+    },
+    {
+      "name": "Thập Tự Kiếm",
+      "slug": "thap-tu-kiem",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icona69219340114945bffc9ee0648b76df659eebed145bd21.png",
+      "asset": "/game-data/aov/assets/items/thap-tu-kiem.png"
+    },
+    {
+      "name": "Quyền trượng Rhea",
+      "slug": "quyen-truong-rhea",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2050,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2eabc8620f02b21582e3b88ea1f95f40583eb3ad4c2941.png",
+      "asset": "/game-data/aov/assets/items/quyen-truong-rhea.png"
+    },
+    {
+      "name": "Ngọc đại pháp sư",
+      "slug": "ngoc-dai-phap-su",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 1800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5e2bc1f8eb06b085df149928bb6db37f583eb34e349451.png",
+      "asset": "/game-data/aov/assets/items/ngoc-dai-phap-su.png"
+    },
+    {
+      "name": "Vương miện Hecate",
+      "slug": "vuong-mien-hecate",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2400,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/29845a83cf9ddd3d17e0fcd07aabe61e583eb2e7b1a651.png",
+      "asset": "/game-data/aov/assets/items/vuong-mien-hecate.png"
+    },
+    {
+      "name": "Trượng bùng nổ",
+      "slug": "truong-bung-no",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 1800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3cdbf8caaf2dc260fd962f5d31c074c5583eb2abdcb021.png",
+      "asset": "/game-data/aov/assets/items/truong-bung-no.png"
+    },
+    {
+      "name": "Sách thánh",
+      "slug": "sach-thanh",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2610,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/13b087b42ee35a7138a782d260cff7c9583eb099e321d1.png",
+      "asset": "/game-data/aov/assets/items/sach-thanh.png"
+    },
+    {
+      "name": "Gươm hiền triết",
+      "slug": "guom-hien-triet",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 2100,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a9f9ae5e132e65a1711d6c59bb616dff583eb0417f88d1.png",
+      "asset": "/game-data/aov/assets/items/guom-hien-triet.png"
+    },
+    {
+      "name": "Gươm tận thế",
+      "slug": "guom-tan-the",
+      "group": "Phép thuật",
+      "tier": "Cao cấp",
+      "gold": 1800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/fae96e865899f2e3e2cda185b58aee12583eafaae4a281.png",
+      "asset": "/game-data/aov/assets/items/guom-tan-the.png"
+    },
+    {
+      "name": "Sách Truy Hồn",
+      "slug": "sach-truy-hon",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c9420fcfd346612dd10cfc7cc3ca9b575965da11b6b361.png",
+      "asset": "/game-data/aov/assets/items/sach-truy-hon.png"
+    },
+    {
+      "name": "Dây chuyền lục bảo",
+      "slug": "day-chuyen-luc-bao",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 1800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon8103b0d6e1a14ff19e46c13910e854115976f9749f2ac1.png",
+      "asset": "/game-data/aov/assets/items/day-chuyen-luc-bao.png"
+    },
+    {
+      "name": "Trượng hỗn mang",
+      "slug": "truong-hon-mang",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 2050,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconb1d589bb71a28a6cb2c3f9f5bbb2e5a05976f9dd872e81.png",
+      "asset": "/game-data/aov/assets/items/truong-hon-mang.png"
+    },
+    {
+      "name": "Huyết trượng",
+      "slug": "huyet-truong",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d9e5acef68f2f58e65fbb98a8be457ff583eb23412f3a1.png",
+      "asset": "/game-data/aov/assets/items/huyet-truong.png"
+    },
+    {
+      "name": "Vòng đức hạnh",
+      "slug": "vong-duc-hanh",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 720,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/87e8108995142053f4c9404279233a20583eb207e77931.png",
+      "asset": "/game-data/aov/assets/items/vong-duc-hanh.png"
+    },
+    {
+      "name": "Phượng hoàng lệ",
+      "slug": "phuong-hoang-le",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 500,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/16bdc639fcd2451b890a545c4b09f6e1583eb1c5c672e1.png",
+      "asset": "/game-data/aov/assets/items/phuong-hoang-le.png"
+    },
+    {
+      "name": "Mặt nạ ma quái",
+      "slug": "mat-na-ma-quai",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 960,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/77650eb45ea686167327f9128590dc53583eb194634c31.png",
+      "asset": "/game-data/aov/assets/items/mat-na-ma-quai.png"
+    },
+    {
+      "name": "Gươm nguyên tố",
+      "slug": "guom-nguyen-to",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 820,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/73bcd25e5a2f1139dec8c7b09c8b8650583eb15c7cce91.png",
+      "asset": "/game-data/aov/assets/items/guom-nguyen-to.png"
+    },
+    {
+      "name": "Sớ ma thuật",
+      "slug": "so-ma-thuat",
+      "group": "Phép thuật",
+      "tier": "Trung cấp",
+      "gold": 820,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/585ee3fa8a1f94fd26d8e0336e534609583eb11f66eac1.png",
+      "asset": "/game-data/aov/assets/items/so-ma-thuat.png"
+    },
+    {
+      "name": "Nhẫn ma pháp",
+      "slug": "nhan-ma-phap",
+      "group": "Phép thuật",
+      "tier": "Cơ bản",
+      "gold": 300,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/447da6386d8e761eea825726bd9bf224583eb1046a87b1.png",
+      "asset": "/game-data/aov/assets/items/nhan-ma-phap.png"
+    },
+    {
+      "name": "Sách cổ",
+      "slug": "sach-co",
+      "group": "Phép thuật",
+      "tier": "Cơ bản",
+      "gold": 540,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a1f23877567b4d9b450624aa7b6a99f9583eb0df82d641.png",
+      "asset": "/game-data/aov/assets/items/sach-co.png"
+    },
+    {
+      "name": "Dây chuyền ma thuật",
+      "slug": "day-chuyen-ma-thuat",
+      "group": "Phép thuật",
+      "tier": "Cơ bản",
+      "gold": 120,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon43d3c483d428cf8f1e7a4b03fff7356b5ef4143e8db341.png",
+      "asset": "/game-data/aov/assets/items/day-chuyen-ma-thuat.png"
+    },
+    {
+      "name": "Nhẫn Lapis",
+      "slug": "nhan-lapis",
+      "group": "Phép thuật",
+      "tier": "Cơ bản",
+      "gold": 220,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icona33a692bf196ac687212c8bd472e4a655ef4142a343721.png",
+      "asset": "/game-data/aov/assets/items/nhan-lapis.png"
+    },
+    {
+      "name": "Sách phép",
+      "slug": "sach-phep",
+      "group": "Phép thuật",
+      "tier": "Cơ bản",
+      "gold": 300,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1108678613455e7b64ca9507065db8d5583eb07ed42e91.png",
+      "asset": "/game-data/aov/assets/items/sach-phep.png"
+    },
+    {
+      "name": "Cung Bão Tố",
+      "slug": "cung-bao-to",
+      "group": "Đi rừng",
+      "tier": "Cao cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/8f835e52d8078207bb955bc2657867ba5ac48dd56f1791.png",
+      "asset": "/game-data/aov/assets/items/cung-bao-to.png"
+    },
+    {
+      "name": "Kiếm truy hồn",
+      "slug": "kiem-truy-hon",
+      "group": "Đi rừng",
+      "tier": "Cao cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/962f75587871dfe385b2eed0071fd80f5875efc662a801.png",
+      "asset": "/game-data/aov/assets/items/kiem-truy-hon.png"
+    },
+    {
+      "name": "Rìu Leviathan",
+      "slug": "riu-leviathan",
+      "group": "Đi rừng",
+      "tier": "Cao cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/5cbcea0c03cb8fbcffef6706943b59095875ef42bc1b91.png",
+      "asset": "/game-data/aov/assets/items/riu-leviathan.png"
+    },
+    {
+      "name": "Gươm Loki",
+      "slug": "guom-loki",
+      "group": "Đi rừng",
+      "tier": "Cao cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e0c0df64d8c799425e512a41035121625875eeb337a461.png",
+      "asset": "/game-data/aov/assets/items/guom-loki.png"
+    },
+    {
+      "name": "Cung Gió Lốc",
+      "slug": "cung-gio-loc",
+      "group": "Đi rừng",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/3e4d4da0fbaef18cc27b280233abd8585ac48ccdb8a361.png",
+      "asset": "/game-data/aov/assets/items/cung-gio-loc.png"
+    },
+    {
+      "name": "Đao truy kích",
+      "slug": "dao-truy-kich",
+      "group": "Đi rừng",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/65a0e3833daa8a27a33a72e7e4e7494e5875ed8cb51931.png",
+      "asset": "/game-data/aov/assets/items/dao-truy-kich.png"
+    },
+    {
+      "name": "Rìu Gnoll",
+      "slug": "riu-gnoll",
+      "group": "Đi rừng",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/059cb0940752f504cfa9c07a88362cf45875ed3ea79971.png",
+      "asset": "/game-data/aov/assets/items/riu-gnoll.png"
+    },
+    {
+      "name": "Gươm hiến tế",
+      "slug": "guom-hien-te",
+      "group": "Đi rừng",
+      "tier": "Trung cấp",
+      "gold": 700,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/13ecad971cf548f39cbf6d46243665725875ecda3ef671.png",
+      "asset": "/game-data/aov/assets/items/guom-hien-te.png"
+    },
+    {
+      "name": "Rựa thợ săn",
+      "slug": "rua-tho-san",
+      "group": "Đi rừng",
+      "tier": "Cơ bản",
+      "gold": 250,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconfaba84adb480e565d9815a2b898bb8995bcd9218e940c1.jpg",
+      "asset": "/game-data/aov/assets/items/rua-tho-san.jpg"
+    },
+    {
+      "name": "Xạ Nhật Cung",
+      "slug": "xa-nhat-cung",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon6bc7c27ebfd950b0fe16493db552c983658d55e7787b81.png",
+      "asset": "/game-data/aov/assets/items/xa-nhat-cung.png"
+    },
+    {
+      "name": "Thương Xuyên Phá",
+      "slug": "thuong-xuyen-pha",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/b3d3556b6bd3eaf5e90b966647b6d8a75976bb54845d91.png",
+      "asset": "/game-data/aov/assets/items/thuong-xuyen-pha.png"
+    },
+    {
+      "name": "Vuốt Hung Tàn",
+      "slug": "vuot-hung-tan",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 1960,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/c65bf282a71890970ac6880b773460945965d91139a151.png",
+      "asset": "/game-data/aov/assets/items/vuot-hung-tan.png"
+    },
+    {
+      "name": "Cung tà ma",
+      "slug": "cung-ta-ma",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2250,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconcaa38dc0fdd84ce09ed77e83e1cfb2eb5ef414c91c8131.png",
+      "asset": "/game-data/aov/assets/items/cung-ta-ma.png"
+    },
+    {
+      "name": "Thương khung kiếm",
+      "slug": "thuong-khung-kiem",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2120,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6db8867b63ea27f159d706fc6a85783e658d54fc54c591.png",
+      "asset": "/game-data/aov/assets/items/thuong-khung-kiem.png"
+    },
+    {
+      "name": "Nanh Fenrir",
+      "slug": "nanh-fenrir",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/7ccbeb5a9d92d6616b38fb9f8a6d697f583eb0099ad9e1.png",
+      "asset": "/game-data/aov/assets/items/nanh-fenrir.png"
+    },
+    {
+      "name": "Song đao bão táp",
+      "slug": "song-dao-bao-tap",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 1920,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/42d4233ea5d7ed2db0af6ae09c5686d9583eafd6a6f201.png",
+      "asset": "/game-data/aov/assets/items/song-dao-bao-tap.png"
+    },
+    {
+      "name": "Gươm sấm sét",
+      "slug": "guom-sam-set",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 1840,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/f2ae054a4509ca5bfbf6c1246d6a0e7d583eaf9d711da1.png",
+      "asset": "/game-data/aov/assets/items/guom-sam-set.png"
+    },
+    {
+      "name": "Phức hợp kiếm",
+      "slug": "phuc-hop-kiem",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2150,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2ed0a1b9762b0eaed6ef8c26f69fabb0583eaf5e888731.png",
+      "asset": "/game-data/aov/assets/items/phuc-hop-kiem.png"
+    },
+    {
+      "name": "Quỷ Kiếm",
+      "slug": "quy-kiem",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 1800,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/dac326474d6d7eb4b8f77074edb8b8cf583eaefc61eff1.png",
+      "asset": "/game-data/aov/assets/items/quy-kiem.png"
+    },
+    {
+      "name": "Kiếm Muramasa",
+      "slug": "kiem-muramasa",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2020,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icone607457dda37172782dc9180e3cd036a59eebe79887cd1.png",
+      "asset": "/game-data/aov/assets/items/kiem-muramasa.png"
+    },
+    {
+      "name": "Thánh kiếm",
+      "slug": "thanh-kiem",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2120,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon48a62735ee508f6a920e823fafd9b21159eebea8e613f1.png",
+      "asset": "/game-data/aov/assets/items/thanh-kiem.png"
+    },
+    {
+      "name": "Kiếm Fafnir",
+      "slug": "kiem-fafnir",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2040,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/96fd7b63339a3f0e510781f375eb356d583ead06b76221.png",
+      "asset": "/game-data/aov/assets/items/kiem-fafnir.png"
+    },
+    {
+      "name": "Thương Longinus",
+      "slug": "thuong-longinus",
+      "group": "Công vật lý",
+      "tier": "Cao cấp",
+      "gold": 2030,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/e31c3c90f650c04ebdb29ea2ca200265583eacda186ed1.png",
+      "asset": "/game-data/aov/assets/items/thuong-longinus.png"
+    },
+    {
+      "name": "Đao Truy Hồn",
+      "slug": "dao-truy-hon",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 1900,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon39afcfcf7b6f28bebbf64b598f7f586b59f0056b0a4811.png",
+      "asset": "/game-data/aov/assets/items/dao-truy-hon.png"
+    },
+    {
+      "name": "Liềm Đoạt Mệnh",
+      "slug": "liem-doat-menh",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/6e4830c854d7f71dd8ad51b25d9abffd5965d8cb4027d1.png",
+      "asset": "/game-data/aov/assets/items/liem-doat-menh.png"
+    },
+    {
+      "name": "Gươm Uriel",
+      "slug": "guom-uriel",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 2000,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icone8e8d84ac94fa585c3a9661cce80fbf159eebe5b292891.png",
+      "asset": "/game-data/aov/assets/items/guom-uriel.png"
+    },
+    {
+      "name": "Phi tiêu",
+      "slug": "phi-tieu",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 750,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2621c9b1fed23acd4be27b91dfa78e38583eac94287361.png",
+      "asset": "/game-data/aov/assets/items/phi-tieu.png"
+    },
+    {
+      "name": "Thương đấu sĩ",
+      "slug": "thuong-dau-si",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 830,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/90f53ba831f13f5a01df70376b561701583eabc0c7d101.png",
+      "asset": "/game-data/aov/assets/items/thuong-dau-si.png"
+    },
+    {
+      "name": "Song đao",
+      "slug": "song-dao",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 780,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a1f25b14e89dff8b8512abda77f54c3c583eab9aa21001.png",
+      "asset": "/game-data/aov/assets/items/song-dao.png"
+    },
+    {
+      "name": "Chùy cổ",
+      "slug": "chuy-co",
+      "group": "Công vật lý",
+      "tier": "Trung cấp",
+      "gold": 740,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/184d423b3a6e763b0238f31b0f9b28f5583eab794ea9b1.png",
+      "asset": "/game-data/aov/assets/items/chuy-co.png"
+    },
+    {
+      "name": "Kiếm dài",
+      "slug": "kiem-dai",
+      "group": "Công vật lý",
+      "tier": "Cơ bản",
+      "gold": 910,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/05beffe85dbc5379e596f4719db29918583eab4bd2b8b1.png",
+      "asset": "/game-data/aov/assets/items/kiem-dai.png"
+    },
+    {
+      "name": "Chùy xích",
+      "slug": "chuy-xich",
+      "group": "Công vật lý",
+      "tier": "Cơ bản",
+      "gold": 450,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/a888ca6d4b74729819ffa78263621f7c583eab330ef401.png",
+      "asset": "/game-data/aov/assets/items/chuy-xich.png"
+    },
+    {
+      "name": "Chùy máu",
+      "slug": "chuy-mau",
+      "group": "Công vật lý",
+      "tier": "Cơ bản",
+      "gold": 410,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon3b486c0c20f8e67265b3ccd88aa0cc615ef413d98e41b1.png",
+      "asset": "/game-data/aov/assets/items/chuy-mau.png"
+    },
+    {
+      "name": "Găng tay",
+      "slug": "gang-tay",
+      "group": "Công vật lý",
+      "tier": "Cơ bản",
+      "gold": 300,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/iconad6ef58a9c119afbe9fce74b3025b1c95ef413c1a087b1.png",
+      "asset": "/game-data/aov/assets/items/gang-tay.png"
+    },
+    {
+      "name": "Dao găm",
+      "slug": "dao-gam",
+      "group": "Công vật lý",
+      "tier": "Cơ bản",
+      "gold": 290,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/d0892f500e089e6e24d02a65ba5fe048583eaaa57aa961.png",
+      "asset": "/game-data/aov/assets/items/dao-gam.png"
+    },
+    {
+      "name": "Kiếm ngắn",
+      "slug": "kiem-ngan",
+      "group": "Công vật lý",
+      "tier": "Cơ bản",
+      "gold": 250,
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/icon2e47616ebfaf6569b90f705b86600dc55ef41367e43541.png",
+      "asset": "/game-data/aov/assets/items/kiem-ngan.png"
+    }
+  ],
+  "spells": [
+    {
+      "name": "Suy nhược",
+      "slug": "suy-nhuoc",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2025/01/suy-nhuoc.png",
+      "description": "90 giây hồi chiêu: Giảm 20% sát thương của kẻ địch lân cận gây ra đồng thời tăng 20% miễn thương cho bản thân trong 4 giây.",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/suy-nhuoc.png"
+    },
+    {
+      "name": "Tốc biến",
+      "slug": "toc-bien",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2d41ed133babae2334cb5233638e2641583ec26ce508f1.png",
+      "description": "120 hồi chiêu: dịch chuyển trong 1 khoảng cách nhất định theo 1 hướng cụ thể",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/toc-bien.png"
+    },
+    {
+      "name": "Thanh tẩy",
+      "slug": "thanh-tay",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/4de38676e937df626d8625ba1a33cbda583ec235e29471.png",
+      "description": "120 giây hồi chiêu: hóa giải tất cả hiệu ứng bất lợi và khống chế, đồng thời miễn dịch với khống chế trong 1.5 giây",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/thanh-tay.png"
+    },
+    {
+      "name": "Ngất ngư",
+      "slug": "ngat-ngu",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/1c36aaa1eca62d155428fce070031ad1583ec20f05ffc1.png",
+      "description": "90 giây hồi chiêu: làm choáng kẻ địch lân cận và làm chậm đồng thời giảm giao và giáp phép của chúng trong một khoảng thời gian",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/ngat-ngu.png"
+    },
+    {
+      "name": "Cấp cứu",
+      "slug": "cap-cuu",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/aa3e3334f3d9e532a68f60e436be30cd583ec1cfbb5ff1.png",
+      "description": "120 giây hồi chiêu: hồi 15% máu cho bản thân và những đồng minh xung quanh, đồng thời tăng 15% tốc chạy cho cả nhóm trong 2 giây",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/cap-cuu.png"
+    },
+    {
+      "name": "Gầm thét",
+      "slug": "gam-thet",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/2b16ae85950d367b7a60d8481a381118583ec1a8456911.png",
+      "description": "60 giây hồi chiêu: Tăng 15% kháng hiệu ứng, 10% sát thương và 15% hút máu, 30% hút máu phép, kéo dài 7 giây",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/gam-thet.png"
+    },
+    {
+      "name": "Trừng trị",
+      "slug": "trung-tri",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/13d652f7da1ac0e05374ce62dc3e8dee583ec18be52611.png",
+      "description": "30 giây hồi chiêu: Gây 800 sát thương lên quái xung quanh và làm choáng chúng trong 1 giây",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/trung-tri.png"
+    },
+    {
+      "name": "Bộc phá",
+      "slug": "boc-pha",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/cc5125aca6d0af36e8e9faebc9d840d6583ec165cad261.png",
+      "description": "90 giây hồi chiêu: Gây sát thương chuẩn tương đương 16% máu đã mất của kẻ địch",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/boc-pha.png"
+    },
+    {
+      "name": "Tốc hành",
+      "slug": "toc-hanh",
+      "icon": "https://lienquan.garena.vn/wp-content/uploads/2024/05/011f068e44af36e08efb5814d395f3ee583ec145170121.png",
+      "description": "Tăng tốc chạy trong một khoảng thời gian. Kích hoạt lập tức xóa trạng thái bị làm chậm đang gánh chịu và giảm hiệu ứng bị làm chậm khi đang chạy nhanh. Ngoài ra khi rời giao tranh được tăng tốc chạy",
+      "seasonal": false,
+      "asset": "/game-data/aov/assets/spells/toc-hanh.png"
+    }
+  ],
+  "assets": {
+    "root": "game-data/aov/assets",
+    "manifest": "game-data/aov/assets-manifest.json",
+    "heroes": 130,
+    "items": 112,
+    "spells": 9
+  },
+  "summary": "Nguồn catalog: MLuc24/lien-quan-data · ảnh đã tải về local trong game-data/aov/assets/ (không phụ thuộc URL ngoài khi chạy)",
+  "assetBase": "/game-data/aov/assets"
+}
