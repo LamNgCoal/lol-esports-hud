@@ -130,6 +130,7 @@ body.bg-arena { background: radial-gradient(circle at 50% 42%, rgb(24 42 58 / 85
 /* 2 phép bổ trợ */
 .spells { display: flex; flex-direction: column; gap: 2px; flex: none; }
 .spells img { width: 17px; height: 17px; border-radius: 2px; border: 1px solid rgb(255 255 255 / 12%); display: block; }
+.spells img.cooldown { opacity: .72; filter: grayscale(.85) brightness(.42); }
 .spells .spell-ph { width: 17px; height: 17px; border-radius: 2px; border: 1px solid rgb(255 255 255 / 12%); background: rgb(255 255 255 / 6%); display: block; }
 
 /* Chân dung tướng lớn + level góc dưới */

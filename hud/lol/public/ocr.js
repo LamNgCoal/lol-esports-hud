@@ -157,6 +157,44 @@
     return { data: img.data, width: w, height: h };
   }
 
+  function rectLum(img) {
+    if (!img || !img.data || !img.width || !img.height) return 0;
+    let sum = 0;
+    for (let y = 0; y < img.height; y++) {
+      for (let x = 0; x < img.width; x++) {
+        const i = (y * img.width + x) * 4;
+        sum += 0.299 * img.data[i] + 0.587 * img.data[i + 1] + 0.114 * img.data[i + 2];
+      }
+    }
+    return sum / (img.width * img.height);
+  }
+
+  function readUtilityFromFrame() {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh) return [];
+    const layout = window.HudVision?.getLayout?.();
+    const sx = vw / 1920, sy = vh / 1080;
+    const out = [];
+    for (const side of ['blue', 'red']) {
+      const sl = layout?.[side] || null;
+      const barX = sl?.barX ?? Math.round((side === 'blue' ? 31 : 1847) * sx);
+      const barW = sl?.barW ?? Math.round((side === 'blue' ? 41 : 38) * sx);
+      const rows = Array.from({ length: 5 }, (_, i) => sl?.rows?.[i]?.top ?? Math.round((206 + 103 * i) * sy));
+      const u = sl?.pitch ? sl.pitch / 103 : sy;
+      for (let i = 0; i < 5; i++) {
+        const top = rows[i];
+        const spellX = side === 'blue' ? barX - 29 * sx : barX + barW + 10 * sx;
+        const ultX = side === 'blue' ? barX + barW - 12 * sx : barX - 10 * sx;
+        const w = Math.max(8, Math.round(22 * sx)), hIcon = Math.max(7, Math.round(18 * sy));
+        const spell1 = rectLum(captureRect(Math.round(spellX), Math.round(top - 54 * u), w, hIcon));
+        const spell2 = rectLum(captureRect(Math.round(spellX), Math.round(top - 33 * sy), w, hIcon));
+        const ult = rectLum(captureRect(Math.round(ultX), Math.round(top - 57 * u), Math.round(22 * sx), Math.round(22 * sy)));
+        out.push({ ultReady: ult > 42, spellsReady: [spell1 > 40, spell2 > 40] });
+      }
+    }
+    return out;
+  }
+
   async function readBottomTable() {
     if (!window.GoldReader?.readParenthesesGoldModel || !window.GoldReader?.readDigitsModel) return;
     const vw = video.videoWidth, vh = video.videoHeight;
@@ -209,11 +247,13 @@
         latestBars = [];
       }
       drawOverlay();
+      const util = readUtilityFromFrame();
       const bars = Array.from({ length: 10 }, (_, i) => ({
         hp: typeof barsRaw[i]?.hp === 'number' ? barsRaw[i].hp : null,
         mana: typeof barsRaw[i]?.mana === 'number' ? barsRaw[i].mana : null,
         manaKind: typeof barsRaw[i]?.manaKind === 'string' ? barsRaw[i].manaKind : 'unknown',
-        ultReady: null,
+        ultReady: typeof util[i]?.ultReady === 'boolean' ? util[i].ultReady : null,
+        spellsReady: Array.isArray(util[i]?.spellsReady) ? util[i].spellsReady : [],
       }));
 
       const nowMs = performance.now();

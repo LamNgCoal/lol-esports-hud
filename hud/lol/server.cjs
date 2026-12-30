@@ -521,6 +521,7 @@ function buildPublicState() {
       mana: bar && typeof bar.mana === 'number' ? bar.mana : (manaKind === 'none' ? null : base.mana),
       manaKind,
       ultReady: bar && typeof bar.ultReady === 'boolean' ? bar.ultReady : base.ultReady,
+      spellsReady: bar && Array.isArray(bar.spellsReady) ? bar.spellsReady : base.spellsReady,
       ocrActive: !!bar,
     };
   });
@@ -712,6 +713,7 @@ const server = http.createServer(async (req, res) => {
       mana: typeof b?.mana === 'number' && Number.isFinite(b.mana) ? Math.max(0, Math.min(1, b.mana)) : null,
       manaKind: validKinds.has(b?.manaKind) ? b.manaKind : 'unknown',
       ultReady: typeof b?.ultReady === 'boolean' ? b.ultReady : null,
+      spellsReady: Array.isArray(b?.spellsReady) && b.spellsReady.length === 2 && b.spellsReady.every(v => typeof v === 'boolean') ? b.spellsReady : [],
     })) : [];
     state.ocr.updatedAt = Date.now();
     state.ocr.source = typeof body.source === 'string' ? body.source : 'ocr';

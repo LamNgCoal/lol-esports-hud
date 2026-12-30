@@ -215,7 +215,7 @@
     ];
   }
 
-  function readUtility() { return []; }
+  function getLayout() { return state.layout ? JSON.parse(JSON.stringify(state.layout)) : null; }
 
-  global.HudVision = { readBarsHsv, readUtility, resetLayout, isLocked };
+  global.HudVision = { readBarsHsv, resetLayout, isLocked, getLayout };
 })(typeof window !== 'undefined' ? window : globalThis);

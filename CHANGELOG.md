@@ -14,6 +14,7 @@
 - Tạm bỏ hiển thị + vàng dưới game clock; sẽ bật lại khi ổn định.
 - Đã test end-to-end trên frame full 1919×1079: đọc 45.5k / 46.2k; sửa lỗi stale gold bằng TTL riêng từng bên và xoá `+ vàng` tạm thời.
 - OCR bảng dưới bằng model GlyphNet: đọc **vàng trong ngoặc** cho 5+5 người (lane gold diff) và **CS** (hỗ trợ số 10+), gửi qua `/api/ocr`; TTL 2 giây.
+- Ultimate/spell: đọc trạng thái sẵn sàng từ icon spectator theo layout HP bar; HUD tô `ult-dot.ready` và làm tối spell đang hồi chiêu.
 - Đã test bảng dưới frame mẫu: laneDiffs `[-670,-139,-1462,1041,591]`, CS `[19,16,29,17,17]` / `[33,8,26,9,23]`.
 ### Kiểm thử
 - `hud/lol`: 10 test; `hud/draft`: 37 test; `hud` gateway: 3 test; `hud/aov`: 1 test.

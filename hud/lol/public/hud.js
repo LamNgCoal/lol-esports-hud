@@ -184,7 +184,8 @@
       </div>`;
       const spellsHtml = Array.from({ length: 2 }, (_, i) => {
         const u = p.spells?.[i];
-        return u ? `<img src="${esc(u)}" alt="" onerror="this.style.visibility='hidden'">` : '<i class="spell-ph"></i>';
+        const cd = Array.isArray(p.spellsReady) && p.spellsReady[i] === false;
+        return u ? `<img class="${cd ? 'cooldown' : ''}" src="${esc(u)}" alt="" ${cd ? 'title="Đang hồi chiêu"' : ''} onerror="this.style.visibility='hidden'">` : '<i class="spell-ph"></i>';
       }).join('');
       const hpOk = typeof p.hp === 'number';
       const manaKind = p.manaKind || (typeof p.mana === 'number' ? 'mana' : 'none');
