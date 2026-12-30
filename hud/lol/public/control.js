@@ -22,8 +22,10 @@
     if (!s) return;
     const src = s.sources || {};
     const liveEl = $('src-live');
-    liveEl.textContent = `Live API: ${src.liveMode.toUpperCase()}`;
-    liveEl.className = 'badge ' + (src.liveMode === 'live' ? 'ok' : (src.liveMode === 'demo' ? 'demo' : 'off'));
+    const liveMode = src.liveMode || 'offline';
+    if (src.demoEnabled || liveMode === 'demo') { liveEl.textContent = 'DEMO'; liveEl.className = 'badge demo'; }
+    else if (liveMode === 'live') { liveEl.textContent = 'LIVE'; liveEl.className = 'badge ok'; }
+    else { liveEl.textContent = 'MẤT TÍN HIỆU'; liveEl.className = 'badge off'; }
 
     const ocrEl = $('src-ocr');
     ocrEl.textContent = src.ocrFresh ? `OCR: FRESH (${src.ocrSource})` : 'OCR: OFF';

@@ -14,5 +14,7 @@ Chạy riêng để debug: `cd hud\lol; node server.cjs` (cổng 7880).
 
 - Nguồn dữ liệu chung: `../../game-data/` (Data Dragon, logo đội, icon).
 - Icon objective: `public/obj-icons/`, được gateway mount tại `/obj-icons/`.
-- Fixture demo, vision bundle: `../../web-kit/`.
+- Fixture demo: `../../web-kit/fixtures/`.
 - Ảnh chụp: `../../docs/screens/` hoặc `web-kit/screens/`.
+ 
+- OCR: HP/tài nguyên + minimap; kills/gold/clock lấy từ Live Client API.

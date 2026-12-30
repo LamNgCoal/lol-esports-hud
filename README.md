@@ -45,11 +45,11 @@ cd web-kit
 node server.cjs
 ```
 
-Mở http://127.0.0.1:7780/ — các trang `/overlay`, `/hud`, `/draft`, `/video`, `/lol-hud-overlay/`, `/lol-hud-overlay-nocam/`.
+Mở http://127.0.0.1:7780/ — các trang `/overlay`, `/hud`, `/draft`, `/hud-live`.
 
 ## Nguồn dữ liệu
 
-- LoL: Live Client API local (2999), fixture demo trong `web-kit/fixtures/liveclient-demo.json`, OCR từ `/lol/ocr`.
+- LoL: Live Client API local (2999), fixture demo trong `web-kit/fixtures/liveclient-demo.json`; OCR thanh HP/tài nguyên + minimap từ `/lol/ocr`, còn kills/gold/clock lấy từ Live API.
 - AOV: 100% OCR từ video/màn hình qua `/aov/ocr`; catalog local trong `game-data/aov/`.
 - Ảnh/asset dùng chung được `hud/server.cjs` mount tập trung: `/game-data/*`, `/obj-icons/*`.
 
@@ -59,5 +59,7 @@ Mở http://127.0.0.1:7780/ — các trang `/overlay`, `/hud`, `/draft`, `/video
 cd web-kit
 node --test test/*.test.cjs
 cd ..\hud\aov
+node --test test/*.cjs
+cd ..\hud
 node --test test/*.cjs
 ```

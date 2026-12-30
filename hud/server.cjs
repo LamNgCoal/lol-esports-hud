@@ -48,6 +48,11 @@ process.on('exit', stopChildren);
 process.on('SIGINT', () => { stopChildren(); process.exit(0); });
 process.on('SIGTERM', () => { stopChildren(); process.exit(0); });
 
+function isLocalOrigin(origin) {
+  if (!origin) return true;
+  try { const u = new URL(origin); return u.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname); } catch { return false; }
+}
+
 function safeFile(base, rel) {
   const root = path.resolve(base);
   const full = path.resolve(root, rel);
@@ -105,6 +110,10 @@ function proxy(req, res, target, base) {
 
 const server = http.createServer((req, res) => {
   const p = req.url.split('?')[0];
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !isLocalOrigin(req.headers.origin)) {
+    res.writeHead(403, { 'content-type': 'application/json' });
+    return res.end(JSON.stringify({ ok: false, error: 'origin not allowed' }));
+  }
   if (p === '/' || p === '' || p === '/index.html') {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
     return fs.createReadStream(path.join(PUBLIC, 'index.html')).pipe(res);
@@ -114,12 +123,12 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify({ ok: true, targets: TARGET, static: { gameData: true, objIcons: true } }));
   }
   if (p.startsWith('/game-data/')) {
-    const rel = decodeURIComponent(p.slice('/game-data/'.length));
+    let rel; try { rel = decodeURIComponent(p.slice('/game-data/'.length)); } catch { return send400(res, 'bad uri'); }
     if (!rel || rel.includes('..')) return send404(res);
     return serveFile(req, res, safeFile(GAME_DATA, rel));
   }
   if (p.startsWith('/obj-icons/')) {
-    const rel = decodeURIComponent(p.slice('/obj-icons/'.length));
+    let rel; try { rel = decodeURIComponent(p.slice('/obj-icons/'.length)); } catch { return send400(res, 'bad uri'); }
     if (!rel || rel.includes('..')) return send404(res);
     return serveFile(req, res, safeFile(OBJ_ICONS, rel));
   }
@@ -132,6 +141,10 @@ const server = http.createServer((req, res) => {
 function send404(res) {
   res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
   res.end('not found');
+}
+function send400(res, msg) {
+  res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
+  res.end(msg || 'bad request');
 }
 
 startApp('lol', path.join(ROOT, 'lol'), TARGET.lol);

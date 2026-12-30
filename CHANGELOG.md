@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-30 — v1.0.0-beta.1 (audit fix)
+
+### License & an toàn
+- Xoá khỏi cây và lịch sử Git: `web-kit/third_party/`, `web-kit/public/lol-hud-overlay*`, `adapter-lolhud`, `fields-chud`, `draft-history`, `vision`/`gold-reader`/`vision-bundle` và OCR derivative cũ.
+- Thay OCR LoL bằng module clean-room `vision-clean.js` (HP/tài nguyên + minimap; kills/gold/clock lấy Live Client API).
+
+### Sửa lỗi
+- LoL HUD: `demoEnabled` mặc định **false**; OCR null không ghi đè vàng/kills thành 0; gateway trả 400 với URI lỗi; POST có Origin lạ bị chặn 403.
+- LoL HUD: gold item dùng `goldTotal` từ `game-data/items.json` theo itemID.
+- Control LoL hiện badge `DEMO` / `MẤT TÍN HIỆU`.
+- Thêm test server LoL, gateway và web-kit; sample video `viper-seg-3.mp4` được đưa vào Git.
+
 ## 2026-12-30 — v1.0.0-beta.1 (bản beta đầu tiên)
 
 ### Cấu trúc mới

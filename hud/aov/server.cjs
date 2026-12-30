@@ -206,7 +206,16 @@ function serveFile(req, res, filePath) {
   fs.createReadStream(filePath).pipe(res);
 }
 
+function isLocalOrigin(origin) {
+  if (!origin) return true;
+  try { const u = new URL(origin); return u.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname); } catch { return false; }
+}
+
 const server = http.createServer(async (req, res) => {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !isLocalOrigin(req.headers.origin)) {
+    res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ ok: false, error: 'origin not allowed' }));
+  }
   const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
   const p = url.pathname;
 

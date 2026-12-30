@@ -51,3 +51,6 @@ game-data/sample-video/aov/
 
 # Legacy reference is kept on disk, not in git
 legacy/reference/
+
+# Sample clip needed by the OCR test/page
+!game-data/sample-video/clips/viper-seg-3.mp4

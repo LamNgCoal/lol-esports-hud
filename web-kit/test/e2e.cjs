@@ -1,7 +1,6 @@
 /* End-to-end browser tests for web-kit (Playwright + Edge from app/node_modules).
  * Starts server.cjs on a free port, checks overlay/draft/control pages, replay
- * draft progression, /api/bars -> overlay HP bars, and video page reading a
- * real Viper clip frame-by-frame into /api/bars.
+ * draft progression, /api/bars -> overlay HP bars.
  * Run: node test/e2e.cjs
  */
 'use strict';
@@ -149,29 +148,6 @@ function waitUp(tries = 60) {
     ok('overlay: active pick highlighted', activeLabels.join(' '));
     await ctrl.click('#replayStop');
     await ctrl.screenshot({ path: path.join(root, 'screens', 'control.png'), fullPage: true });
-
-    // 7. Video HUD page: load Viper clip, should POST bars from live video and state reflects them
-    const vid = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    vid.on('pageerror', e => errors.push('video pageerror: ' + e.message));
-    await vid.goto(BASE + '/video');
-    await vid.setInputFiles('#file', path.join(root, '..', 'game-data', 'sample-video', 'clips', 'viper-seg-3.mp4'));
-    await vid.waitForFunction(() => { const v = document.getElementById('v'); return v.readyState >= 2 && v.videoWidth > 0 && v.currentTime > 0.3; }, null, { timeout: 15000 });
-    await vid.waitForFunction(() => document.getElementById('sum').textContent.includes('POST /api/bars OK'), null, { timeout: 10000 });
-    const sum = await vid.evaluate(() => document.getElementById('sum').textContent);
-    const vstate = await api('/api/state');
-    assert.equal(vstate.sources.barsFresh, true, 'bars fresh after video read');
-    assert.equal(vstate.bars.readings.length, 10);
-    assert.ok(vstate.bars.readings.filter(r => r.hp != null).length >= 9, 'reads at least 9/10 barrels');
-    ok('video page: plays viper-seg-3.mp4 and streams bars to /api/bars', sum);
-
-    // 8. Overlay reflects video bars too (p1 hp width updates from video reading)
-    await page.goto(BASE + '/overlay');
-    await page.waitForFunction(() => document.querySelectorAll('#players .prow').length === 10, null, { timeout: 8000 });
-    await vid.waitForTimeout(900);
-    const vdom = await page.evaluate(() => [...document.querySelectorAll('#players .prow .bars i.hp b')].slice(0, 5).map(b => b.style.width));
-    assert.ok(vdom.length === 5 && vdom.some(w => w !== '50%' && w !== ''), 'overlay shows video-derived HP: ' + vdom.join(','));
-    ok('video -> api -> overlay: HP widths driven by video bars', vdom.join(','));
-    await vid.screenshot({ path: path.join(root, 'screens', 'video.png') });
 
     assert.deepEqual(errors, [], 'browser errors: ' + errors.join(' | '));
     ok('no page/console errors');

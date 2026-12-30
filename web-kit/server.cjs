@@ -21,9 +21,6 @@ const storeLib = require('./lib/store.cjs');
 const draftLib = require('./lib/draft.cjs');
 const { DraftMachine, buildChampLookup } = require('./lib/draft-machine.cjs');
 const fieldsLib = require('./lib/fields.cjs');
-const fieldsChud = require('./lib/fields-chud.cjs');
-const { createHistory } = require('./lib/draft-history.cjs');
-const lolhud = require('./lib/adapter-lolhud.cjs');
 const barsLib = require('./lib/bars.cjs');
 const lcu = require('./lib/lcu.cjs');
 const live = require('./lib/liveclient.cjs');
@@ -32,25 +29,7 @@ const { Replay } = require('./lib/replay.cjs');
 const state = storeLib.createState();
 const replay = new Replay();
 /* Cache of public LoL data tables fetched for the overlay adapter (LCU/DD relay). */
-const relayCache = new Map();
-const RELAY_TTL = 5 * 60 * 1000;
-const relayFetch = fetch;
-async function relayGet(url) {
-  const hit = relayCache.get(url);
-  if (hit && Date.now() - hit.at < RELAY_TTL) return hit.data;
-  try {
-    const res = await relayFetch(url);
-    if (!res.ok) return null;
-    const data = await res.json();
-    relayCache.set(url, { at: Date.now(), data });
-    return data;
-  } catch { return null; }
-}
-const CHAMPS = () => {
-  try { return JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'game-data', 'champions.json'), 'utf8')); }
-  catch { return { champions: [] }; }
-};
-let liveDemo = true;            // demo fixture fallback when real API is down
+let liveDemo = false;            // demo fixture fallback when real API is down
 let lastSession = null;
 let lastSessionAt = 0;
 let champions = null;
@@ -60,35 +39,10 @@ let timers = {};
 let sseClients = new Set();
 let lastBroadcast = '';
 let manual = { active: false, ctrl: null, sig: '' };
-let delaySec = 0;               // stream delay for the delayed draft view (Chud style)
-const draftHistory = createHistory();
+let delaySec = 0;
 
-/* Compact draft snapshot for the delay history (bans/picks by name). */
-function draftSnapshot(d) {
-  if (!d) return null;
-  const side = (name) => {
-    const t = d[name] || {};
-    const arr = (list, key) => Array.from({ length: 5 }, (_, i) => (list && list[i] && list[i][key]) || '');
-    return { bans: arr(t.bans, 'champion'), picks: arr(t.picks, 'champion') };
-  };
-  const b = side('blueTeam'), r = side('redTeam');
-  return {
-    phase: d.phase || 'IDLE', state: d.state || 'IDLE', timer: d.timer || 0,
-    blueBans: b.bans, redBans: r.bans, bluePicks: b.picks, redPicks: r.picks
-  };
-}
-
-function recordDraft(d) {
-  if (!d || d.phase === 'IDLE') return;
-  try { draftHistory.record(draftSnapshot(d), Date.now()); } catch { /* best effort */ }
-}
-
-function attachDelayed(pub, now) {
-  if (!pub || !(delaySec > 0)) return pub;
-  const d = draftHistory.at(delaySec * 1000, now);
-  if (d) pub.draftDelayed = d;
-  return pub;
-}
+function recordDraft() {}
+function attachDelayed(pub) { return pub; }
 
 function log(...args) { console.log(new Date().toISOString(), ...args); }
 
@@ -190,10 +144,6 @@ function writeOutputs() {
     fs.writeFileSync(path.join(dir, 'hud.json'), fieldsLib.toJson(pub.fields));
     fs.writeFileSync(path.join(dir, 'hud.xml'), fieldsLib.toXml(pub.fields));
     fs.writeFileSync(path.join(dir, 'hud.csv'), fieldsLib.toCsv(pub.fields));
-    const cf = fieldsChud.build(pub);
-    fs.writeFileSync(path.join(dir, 'hud-chud.json'), JSON.stringify({ updatedAt: now, fields: cf }, null, 2));
-    fs.writeFileSync(path.join(dir, 'hud-chud.xml'), fieldsChud.toXml(cf));
-    fs.writeFileSync(path.join(dir, 'hud-chud.csv'), fieldsChud.toCsv(cf));
     return pub;
   } catch (err) { return null; }
 }
@@ -226,42 +176,9 @@ function staticFile(reqPath) {
   if (clean === '/overlay' || clean === '/overlay/') rel = 'overlay.html';
   if (clean === '/draft' || clean === '/draft/') rel = 'draft.html';
   if (clean === '/hud' || clean === '/hud/') rel = 'hud.html';
-  if (clean === '/video' || clean === '/video/') rel = 'video.html';
   if (clean === '/hud-live' || clean === '/hud-live/') return path.join(ROOT, 'public', 'hud-live.html');
-  if (clean.startsWith('/hud-preview/')) { base = path.join(ROOT, '..', 'ui-trial', 'hud-preview'); rel = clean.slice('/hud-preview/'.length); }
-  if (clean === '/vision-bundle.js') return path.join(ROOT, 'public', 'vision-bundle.js');
-  if (clean === '/vision-client.js') { base = path.join(ROOT, 'lib'); rel = 'vision-client.js'; }
-  /* The copied LoL HUD Overlay front-end lives in public/lol-hud-overlay.
-   * Its own URLs are relative, so /lol-hud-overlay/ serves it; the adapter
-   * API below is mounted under /lol-hud-overlay/api/* (and /lol-hud-overlay/api
-   * aliases without prefix when the page asks with absolute paths). */
-  /* Two builds of the copied LoL HUD Overlay front-end:
-   *   /lol-hud-overlay/          -> "original" build (keeps the player-cam / photo slots)
-   *   /lol-hud-overlay-nocam/    -> no-cam build (player-cam / photo effects removed)
-   * The untouched source copy lives in third_party/lol-hud-overlay/web/. */
-  const overlayDirs = [
-    ['/lol-hud-overlay', 'lol-hud-overlay'],
-    ['/lol-hud-overlay-nocam', 'lol-hud-overlay-nocam']
-  ];
-  for (const [prefix, dir] of overlayDirs) {
-    if (clean === prefix || clean === prefix + '/') return path.join(ROOT, 'public', dir, 'index.html');
-    if (clean.startsWith(prefix + '/')) {
-      base = path.join(ROOT, 'public', dir);
-      rel = clean.slice(prefix.length + 1);
-      const sub = path.resolve(base, rel);
-      if (sub === path.resolve(base)) return path.join(base, 'index.html');
-      if (!sub.startsWith(path.resolve(base) + path.sep)) return null;
-      return sub;
-    }
-  }
-  if (clean.startsWith('/lcu/') || clean.startsWith('/dd/') || clean.startsWith('/cd/') || clean.startsWith('/logos/') || clean.startsWith('/photos/')) {
-    // Overlay asset/data relay prefixes: answer with 404 (or local champion icons) instead of
-    // leaking them into the web-kit root; the adapter proxies what it can below.
-    return null;
-  }
   if (clean.startsWith('/game-data/')) { base = path.join(ROOT, '..', 'game-data'); rel = clean.slice('/game-data/'.length); }
   if (clean.startsWith('/samples/')) { base = path.join(ROOT, '..', 'game-data', 'sample-video', 'clips'); rel = clean.slice('/samples/'.length); }
-  if (clean.startsWith('/live-demo/')) { base = path.join(ROOT, '..', 'live-client-demo'); rel = clean.slice('/live-demo/'.length); }
   if (clean.startsWith('/output/')) { base = OUT_DIR; rel = clean.slice('/output/'.length); }
   const file = path.resolve(base, rel);
   if (!file.startsWith(path.resolve(base) + path.sep) && file !== path.resolve(base)) return null;
@@ -296,160 +213,16 @@ function broadcast(force = false) {
 }
 
 /* ---------- routes ---------- */
+function isLocalOrigin(origin) {
+  if (!origin) return true;
+  try { const u = new URL(origin); return u.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname); } catch { return false; }
+}
 async function handleApi(req, res, url) {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !isLocalOrigin(req.headers.origin)) return sendJson(res, 403, { error: 'origin not allowed' });
   const p = url.pathname;
   const q = url.searchParams;
 
   if (req.method === 'OPTIONS') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'content-type' }); return res.end(); }
-
-  /* ---------- LoL HUD Overlay adapter (public/lol-hud-overlay + relay) ---------- */
-  /* Prefix support: the page uses relative config.json but asks /api/* at the
-   * server root; we mount both /lol-hud-overlay/api/* and the aliases. */
-  if (p === '/lolhud-api/lang') return sendJson(res, 200, { lang: 'ja' });
-  if (req.method === 'POST' && p === '/lolhud-api/log') { readBody(req).then(b => { try { fs.appendFileSync(path.join(ROOT, 'output', 'lolhud-diag.log'), JSON.stringify({ at: new Date().toISOString(), ...b }) + '\n'); } catch {} }).catch(()=>{}); return sendJson(res, 200, { ok: true }); }
-  if (p === '/lolhud-api/about') return sendJson(res, 200, lolhud.about());
-  if (p === '/lolhud-api/version') return sendJson(res, 200, lolhud.version(state));
-  if (p === '/lolhud-api/teams') return sendJson(res, 200, lolhud.teamsRegistry(state));
-  if (p === '/lolhud-api/hud') return sendJson(res, 200, lolhud.hudSettingsWithTeams(state));
-  if (p === '/lolhud-api/settings') return sendJson(res, 200, lolhud.settings(state));
-  if (p === '/lolhud-api/objectives') return sendJson(res, 200, lolhud.objectives());
-  if (p === '/lolhud-api/games') return sendJson(res, 200, lolhud.games());
-  if (p === '/lolhud-api/features') return sendJson(res, 200, lolhud.features());
-  if (p === '/lolhud-api/events') return sendJson(res, 200, lolhud.events(state));
-  if (p === '/lolhud-api/allgamedata') {
-    const g = lolhud.allGameData(state);
-    if (!g.gameData || !g.gameData.gameTime) return sendJson(res, 503, { error: 'offline' });
-    return sendJson(res, 200, g);
-  }
-  if (p === '/lolhud-api/cmd') {
-    const kind = q.get('kind') || 'other';
-    const id = q.get('id') || '';
-    return sendJson(res, 200, { id, kind, read: kind !== 'obs', draw: false, hidden: false, gameHud: 'full', output: kind === 'overlay' ? 'overlay' : 'other', seq: 1 });
-  }
-  if (req.method === 'POST' && p === '/lolhud-api/hud/state') return sendJson(res, 200, { ok: true });
-  if (req.method === 'POST' && p === '/lolhud-api/result') return sendJson(res, 200, { ok: true });
-  if (req.method === 'POST' && p === '/lolhud-api/games') return sendJson(res, 200, { ok: true });
-  /* OCR-like read endpoints the page calls when it is the reading HUD. We do
-   * not take screenshots: return empty readings so no values are invented. */
-  if (p.startsWith('/lolhud-api/read/')) {
-    res.setHeader('X-Game-H', '1080');
-    if (p.endsWith('/panels')) return sendJson(res, 200, { champs: [[], []], ults: null, spells: null, quest: null });
-    if (p.endsWith('/refs')) return sendJson(res, 200, { ok: true });
-    if (p.endsWith('/stacks')) return sendJson(res, 200, { stacks: null, need: null });
-    if (p.endsWith('/top')) {
-      const live = state.live || {};
-      const connected = !!(live.connected || live.source === 'demo');
-      const nums = (a, b) => (connected && Number.isFinite(Number(a)) && Number.isFinite(Number(b)) ? [Number(a), Number(b)] : null);
-      const counts = {
-        dragons: null, grubs: null, barons: null,
-        towers: nums(live.blueTowers, live.redTowers) || [null, null]
-      };
-      const gold = lolhud.goldReads(state);
-      return sendJson(res, 200, { counts, gold: gold || null, cs: null, icons: null, elder: null, alt: { counts, icons: null, cs: null } });
-    }
-    if (p.endsWith('/text')) return sendJson(res, 200, { text: null });
-    if (p.endsWith('/bounties')) return sendJson(res, 200, { bounties: null });
-    return sendJson(res, 200, {});
-  }
-  /* Champion/spell/item tables for cd.js (it asks /lcu/@patch/v1/... and
-   * /dd/@patch/cdn/...). We answer from game-data or Data Dragon by proxy. */
-  /* Image bytes relay: the page asks /dd/@patch/cdn/<ver>/img/... and
-   * /lcu/@patch/... for icons (with ?dd= fallback); serve local game-data
-   * icons first, then proxy public ddragon/communitydragon images. */
-  if (/(^\/dd\/.*\.(png|jpg|jpeg|webp|svg))|(^\/lcu\/.*\.(png|jpg|jpeg|webp|svg))$/.test(p)) {
-    const isDd = p.startsWith('/dd/');
-    const m = /^\/dd\/@[^/]+\/cdn\/([^/]+)\/(.+)$/.exec(p);
-    const m2 = /^\/lcu\/@[^/]+\/(.+)$/.exec(p);
-    let local = null;
-    if (m2) {
-      const a = m2[1].replace(/^\/+/, '');
-      if (/^icons\/champions\//i.test(a)) {
-        const want = path.basename(a).replace(/\.png$/i, '').toLowerCase();
-        const dir = path.join(ROOT, '..', 'game-data', 'icons', 'champions');
-        try {
-          const ch = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'game-data', 'champions.json'), 'utf8')).champions || [];
-          const hit = ch.find(c => String(c.id).toLowerCase() === want || String(c.name).toLowerCase() === want);
-          if (hit) local = path.join(ROOT, '..', 'game-data', hit.icon);
-        } catch {}
-        if (!local) local = path.join(dir, want + '.png');
-      } else if (/^icons\/items\//i.test(a)) {
-        local = path.join(ROOT, '..', 'game-data', 'icons', 'items', path.basename(a));
-      } else if (/^icons\/spells\//i.test(a)) {
-        local = path.join(ROOT, '..', 'game-data', 'icons', 'spells', path.basename(a));
-      } else if (/^v1\/summoner-spells\//i.test(a) || /^assets\//i.test(a)) {
-        local = path.join(ROOT, '..', 'game-data', 'icons', 'spells', path.basename(a));
-      } else if (/^items\//i.test(a)) {
-        local = path.join(ROOT, '..', 'game-data', 'icons', 'items', path.basename(a));
-      } else if (/^champions\//i.test(a)) {
-        local = path.join(ROOT, '..', 'game-data', 'icons', 'champions', path.basename(a));
-      }
-    }
-    const dd = m ? m[2] : null;
-    const remote = isDd && m
-      ? 'https://ddragon.leagueoflegends.com/cdn/' + m[1] + '/' + m[2]
-      : (m2 ? 'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/' + m2[1].replace(/^\/+/, '') : null);
-    const ddFallback = dd && /^img\/(champion|item|spell)\//i.test(dd)
-      ? 'https://ddragon.leagueoflegends.com/cdn/16.24.1/' + dd
-      : null;
-    const tryFile = (f) => { try { if (f && fs.existsSync(f) && fs.statSync(f).isFile()) return fs.readFileSync(f); } catch {} return null; };
-    let buf = tryFile(local);
-    let ctype = 'image/png';
-    if (!buf && remote) {
-      try { const rr = await relayFetch(remote); if (rr.ok) { buf = Buffer.from(await rr.arrayBuffer()); ctype = rr.headers.get('content-type') || ctype; } } catch {}
-    }
-    if (!buf && ddFallback) {
-      try { const rr = await relayFetch(ddFallback); if (rr.ok) { buf = Buffer.from(await rr.arrayBuffer()); ctype = rr.headers.get('content-type') || ctype; } } catch {}
-    }
-    if (buf) { res.writeHead(200, { 'Content-Type': ctype, 'Content-Length': buf.length, 'Cache-Control': 'max-age=86400' }); return res.end(buf); }
-    return sendJson(res, 404, { error: 'not found' });
-  }
-  if (p.startsWith('/lcu/') || p.startsWith('/dd/') || p.startsWith('/cd/')) {
-    const base = 'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/';
-    if (p.startsWith('/lcu/')) {
-      const rel = p.replace(/^\/lcu\/@[^/]+\//, '');
-      if (rel === 'v1/champion-summary.json') {
-        const ch = CHAMPS().champions || [];
-        const list = ch.map(c => ({ alias: c.id, id: Number(c.key) || c.numericId || 0, squarePortraitPath: '/' + String(c.icon || '').replace(/^\//, ''), name: c.name })).filter(c => c.id > 0 && c.id < 10000);
-        return sendJson(res, 200, [{ alias: 'None', id: -1, name: 'None' }, ...list]);
-      }
-      if (rel === 'v1/items.json') {
-        try {
-          const j = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'game-data', 'items.json'), 'utf8'));
-          const list = (j.items || []).map(it => ({
-            id: it.id, name: it.name || '', priceTotal: it.goldTotal || 0,
-            iconPath: '/lol-game-data/assets/' + String(it.icon || '').replace(/^icons\//, '').replace(/^icons\\/, ''),
-            categories: Array.isArray(it.categories) ? it.categories : (it.boots ? ['Boots'] : []),
-            maxStacks: it.maxStacks || 1
-          }));
-          return sendJson(res, 200, list);
-        } catch { return sendJson(res, 200, []); }
-      }
-      if (rel.startsWith('v1/champions/')) {
-        return sendJson(res, 200, { skins: [], spells: [] });
-      }
-      const asset = 'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/' + rel.replace(/^v1\//, 'v1/');
-      const data = await relayGet(asset);
-      if (data == null) return sendJson(res, 404, { error: 'not found' });
-      return sendJson(res, 200, data);
-    }
-    if (p.startsWith('/dd/')) {
-      const rel = p.replace(/^\/dd\/@[^/]+\/cdn\//, '');
-      if (rel === 'api/versions.json' || rel.endsWith('/api/versions.json')) {
-        const v = await relayGet('https://ddragon.leagueoflegends.com/api/versions.json');
-        return sendJson(res, 200, v || ['16.24.1']);
-      }
-      const m = /^([^/]+)\/data\/en_US\/(.+)$/.exec(rel);
-      if (m) {
-        const data = await relayGet('https://ddragon.leagueoflegends.com/cdn/' + m[1] + '/data/en_US/' + m[2]);
-        if (data) return sendJson(res, 200, data);
-      }
-      return sendJson(res, 404, { error: 'not found' });
-    }
-    return sendJson(res, 404, { error: 'not found' });
-  }
-  /* Image relay: the page loads /dd/@patch/cdn/... images and /lcu/@patch/... via imgUrl.
-   * Proxy the remote image bytes to the browser (public CDN). */
-  if (p.startsWith('/logos/') || p.startsWith('/photos/')) return sendJson(res, 404, { error: 'not found' });
 
   if (req.method === 'GET' && p === '/api/state') {
     const now = Date.now();
@@ -461,12 +234,6 @@ async function handleApi(req, res, url) {
     const now = Date.now();
     const pub = attachDelayed(storeLib.publicState(state, now), now);
     const fmt = (q.get('format') || 'json').toLowerCase();
-    if (fmt === 'chud' || fmt === 'chud-json') {
-      const cf = fieldsChud.build(pub);
-      return sendJson(res, 200, { updatedAt: now, fields: cf });
-    }
-    if (fmt === 'chud-xml') { res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(fieldsChud.toXml(fieldsChud.build(pub))); }
-    if (fmt === 'chud-csv') { res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(fieldsChud.toCsv(fieldsChud.build(pub))); }
     if (fmt === 'xml') { res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(fieldsLib.toXml(pub.fields)); }
     if (fmt === 'csv') { res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(fieldsLib.toCsv(pub.fields)); }
     return sendJson(res, 200, { updatedAt: pub.updatedAt, fields: pub.fields });
@@ -622,7 +389,7 @@ async function handleApi(req, res, url) {
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
-    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/lolhud-api/') || url.pathname.startsWith('/lcu/') || url.pathname.startsWith('/dd/') || url.pathname.startsWith('/cd/') || url.pathname.startsWith('/logos/') || url.pathname.startsWith('/photos/')) return await handleApi(req, res, url);
+    if (url.pathname.startsWith('/api/')) return await handleApi(req, res, url);
     if (req.method !== 'GET' && req.method !== 'HEAD') { sendJson(res, 405, { error: 'method not allowed' }); return; }
     const file = staticFile(url.pathname);
     if (!file) return sendJson(res, 404, { error: 'not found' });
@@ -645,7 +412,7 @@ function start() {
   writeOutputs();
   server.listen(PORT, HOST, () => {
     log(`lol-web-kit listening on http://${HOST}:${PORT}`);
-    log(`overlay: http://${HOST}:${PORT}/overlay  draft: /draft  control: /  video: /video`);
+    log(`overlay: http://${HOST}:${PORT}/overlay  draft: /draft  control: /`);
   });
 }
 

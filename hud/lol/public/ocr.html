@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>HUD LMHT Live · OCR Reader (HP/Mana/Ult/Gold)</title>
+  <title>HUD LMHT Live · OCR Reader (HP/Mana/Ult · minimap)</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: #0b0f17; color: #e6edf5; font-family: "Segoe UI", system-ui, sans-serif; }
@@ -22,7 +22,7 @@
 </head>
 <body>
   <header>
-    <div><strong>HUD LMHT Live · OCR Reader</strong> (dùng <code>vision-bundle.js</code> của dự án)</div>
+    <div><strong>HUD LMHT Live · OCR Reader</strong> (HP/tài nguyên + minimap; kills/gold/clock lấy từ Live Client API)</div>
     <div>
       <a href="control" target="_blank">Control Room</a>
       <a href="./?bg=arena&debug=1" target="_blank">Xem HUD</a>
@@ -42,7 +42,7 @@
     <video id="srcVideo" muted loop playsinline crossorigin="anonymous"></video>
   </main>
 
-  <script src="vision-fixed.js"></script>
+  <script src="vision-clean.js"></script>
   <script src="ocr.js"></script>
 </body>
 </html>

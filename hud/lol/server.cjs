@@ -15,7 +15,6 @@ const OCR_TTL_MS = 2000;
 
 const GAME_DATA = path.join(PROJECT, 'game-data');
 const OBJ_ICONS = path.join(ROOT, 'public', 'obj-icons');
-const VISION_BUNDLE = path.join(PROJECT, 'web-kit', 'public', 'vision-bundle.js');
 const DEMO_FIXTURE = process.env.DEMO_FIXTURE ? path.resolve(process.env.DEMO_FIXTURE) : path.join(PROJECT, 'web-kit', 'fixtures', 'liveclient-demo.json');
 
 const MIME = {
@@ -102,17 +101,22 @@ function resolveSpellIcon(spell) {
   return m ? `/game-data/icons/spells/${m[0]}.png` : '';
 }
 
+const ITEM_GOLD = new Map((readJsonSafe(path.join(GAME_DATA, 'items.json'), { items: [] }).items || []).map(it => [Number(it.id), Number(it.goldTotal)]));
 function itemGoldSum(items) {
   if (!Array.isArray(items)) return 0;
   let total = 0;
-  for (const it of items) total += Number(it?.price || 0) * Math.max(1, Number(it?.count || 1));
+  for (const it of items) {
+    const id = Number(it?.itemID ?? it?.id);
+    const unit = ITEM_GOLD.has(id) ? ITEM_GOLD.get(id) : Number(it?.price || 0);
+    total += Math.max(0, unit) * Math.max(1, Number(it?.count || 1));
+  }
   return total;
 }
 
 const demoFixture = readJsonSafe(DEMO_FIXTURE, null);
 
 const state = {
-  demoEnabled: true,
+  demoEnabled: false,
   config: {
     blueTag: 'GEN',
     redTag: 'HLE',
@@ -587,7 +591,16 @@ function serveFile(req, res, filePath) {
   fs.createReadStream(filePath).pipe(res);
 }
 
+function isLocalOrigin(origin) {
+  if (!origin) return true;
+  try { const u = new URL(origin); return u.protocol === 'http:' && ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(u.hostname); } catch { return false; }
+}
+
 const server = http.createServer(async (req, res) => {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !isLocalOrigin(req.headers.origin)) {
+    res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ ok: false, error: 'origin not allowed' }));
+  }
   const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
   const p = url.pathname;
 
@@ -665,10 +678,11 @@ const server = http.createServer(async (req, res) => {
     if (typeof body.minimap === 'string' && body.minimap.startsWith('data:image/') && body.minimap.length < 400000) {
       state.ocr.minimap = body.minimap;
     }
-    if (Number.isFinite(Number(body.goldBlue))) state.ocr.goldBlue = Number(body.goldBlue);
-    if (Number.isFinite(Number(body.goldRed))) state.ocr.goldRed = Number(body.goldRed);
-    if (Number.isFinite(Number(body.blueKills))) state.ocr.blueKills = Number(body.blueKills);
-    if (Number.isFinite(Number(body.redKills))) state.ocr.redKills = Number(body.redKills);
+    const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+    if (num(body.goldBlue)) state.ocr.goldBlue = Math.round(body.goldBlue);
+    if (num(body.goldRed)) state.ocr.goldRed = Math.round(body.goldRed);
+    if (num(body.blueKills) && Number.isInteger(body.blueKills)) state.ocr.blueKills = body.blueKills;
+    if (num(body.redKills) && Number.isInteger(body.redKills)) state.ocr.redKills = body.redKills;
     if (typeof body.gameClock === 'string' && /^\d{1,3}:\d{2}$/.test(body.gameClock)) state.ocr.gameClock = body.gameClock;
     broadcast();
     return sendJson(res, 200, { ok: true, count: bars.length });
@@ -706,9 +720,7 @@ const server = http.createServer(async (req, res) => {
   if (p === '/' || p === '/hud') return serveFile(req, res, path.join(PUBLIC, 'index.html'));
   if (p === '/control') return serveFile(req, res, path.join(PUBLIC, 'control.html'));
   if (p === '/ocr' || p === '/video') return serveFile(req, res, path.join(PUBLIC, 'ocr.html'));
-  if (p === '/vision-fixed.js') return serveFile(req, res, path.join(PUBLIC, 'vision-fixed.js'));
   if (p === '/dark.css') return serveFile(req, res, path.join(ROOT, 'dark.css'));
-  if (p === '/vision-bundle.js') return serveFile(req, res, VISION_BUNDLE);
   if (p.startsWith('/game-data/')) return serveFile(req, res, safeFile(GAME_DATA, p.slice('/game-data/'.length)));
   if (p.startsWith('/obj-icons/')) return serveFile(req, res, safeFile(OBJ_ICONS, p.slice('/obj-icons/'.length)));
   return serveFile(req, res, safeFile(PUBLIC, p.replace(/^\/+/, '')));
