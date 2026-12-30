@@ -11,7 +11,7 @@ const path = require('node:path');
 const { DraftMachine, buildTurns, buildChampLookup } = require('../lib/draft-machine.cjs');
 const draftLib = require('../lib/draft.cjs');
 
-const championJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'game-data', 'champions.json'), 'utf8'));
+const championJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'game-data', 'champions.json'), 'utf8'));
 const lookup = buildChampLookup(championJson);
 
 function machine(opts = {}) {

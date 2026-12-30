@@ -20,6 +20,7 @@ const HOST = process.env.HOST || '127.0.0.1';
 const TARGET = {
   lol: Number(process.env.LOL_PORT || 7880),
   aov: Number(process.env.AOV_PORT || 7900),
+  draft: Number(process.env.DRAFT_PORT || 7780),
 };
 
 const MIME = {
@@ -132,6 +133,7 @@ const server = http.createServer((req, res) => {
     if (!rel || rel.includes('..')) return send404(res);
     return serveFile(req, res, safeFile(OBJ_ICONS, rel));
   }
+  if (p === '/lol/draft' || p.startsWith('/lol/draft/')) return proxy(req, res, 'draft', '/lol/draft');
   for (const game of ['lol', 'aov']) {
     if (p === '/' + game || p.startsWith('/' + game + '/')) return proxy(req, res, game, '/' + game);
   }
@@ -149,6 +151,7 @@ function send400(res, msg) {
 
 startApp('lol', path.join(ROOT, 'lol'), TARGET.lol);
 startApp('aov', path.join(ROOT, 'aov'), TARGET.aov);
+startApp('draft', path.join(ROOT, 'draft'), TARGET.draft);
 server.listen(PORT, HOST, () => {
-  console.log(`HUD on http://${HOST}:${PORT} (lol -> ${TARGET.lol}, aov -> ${TARGET.aov})`);
+  console.log(`HUD on http://${HOST}:${PORT} (lol -> ${TARGET.lol}, aov -> ${TARGET.aov}, draft -> ${TARGET.draft})`);
 });

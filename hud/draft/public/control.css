@@ -58,3 +58,10 @@ th { color: #8b9db0; font-weight: 600; }
 .tl.active { color: #10161d; background: #f0c96a; border-color: #f0c96a; font-weight: 700; }
 .tl.pick { border-style: dashed; }
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .draftrow { grid-template-columns: 1fr; } .manual-grid { grid-template-columns: 1fr; } }
+
+details.setup > summary { cursor: pointer; font-weight: 700; font-size: 14px; color: #f0f4f8; }
+details.setup > summary::marker { color: #f0c96a; }
+details.setup .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+details.setup .split .card { background: #111922; }
+details.setup > section.card.wide { margin-top: 10px; }
+@media (max-width: 900px) { details.setup .split { grid-template-columns: 1fr; } }

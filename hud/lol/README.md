@@ -17,4 +17,6 @@ Chạy riêng để debug: `cd hud\lol; node server.cjs` (cổng 7880).
 - Fixture demo: `../../web-kit/fixtures/`.
 - Ảnh chụp: `../../docs/screens/` hoặc `web-kit/screens/`.
  
-- OCR: HP/tài nguyên + minimap; kills/gold/clock lấy từ Live Client API.
+- OCR: HP/tài nguyên; kills/gold/clock lấy từ Live Client API. Minimap đã bỏ.
+
+- Draft kit: `/lol/draft/` (LCU / thủ công / replay), trang overlay thử nghiệm `/lol/draft/overlay`.

@@ -10,7 +10,7 @@ const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
-const pwRoot = [path.join(__dirname, '..', '..', 'legacy', 'app', 'node_modules', 'playwright'), path.join(__dirname, '..', '..', 'app', 'node_modules', 'playwright')].find(p => fs.existsSync(p));
+const pwRoot = [path.join(__dirname, '..', '..', '..', 'legacy', 'app', 'node_modules', 'playwright'), path.join(__dirname, '..', '..', '..', 'app', 'node_modules', 'playwright')].find(p => fs.existsSync(p));
 const chromium = require(pwRoot || 'playwright').chromium;
 const PORT = 7792;
 const BASE = `http://127.0.0.1:${PORT}`;

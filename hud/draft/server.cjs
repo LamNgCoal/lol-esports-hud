@@ -49,7 +49,7 @@ function log(...args) { console.log(new Date().toISOString(), ...args); }
 /* ---------- champion id -> name map (game-data/champions.json) ---------- */
 function loadChampions() {
   try {
-    const j = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'game-data', 'champions.json'), 'utf8'));
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, '..', '..', 'game-data', 'champions.json'), 'utf8'));
     const m = new Map();
     for (const c of j.champions || []) {
       if (c.key != null) m.set(Number(c.key), c.name || c.key);
@@ -177,8 +177,8 @@ function staticFile(reqPath) {
   if (clean === '/draft' || clean === '/draft/') rel = 'draft.html';
   if (clean === '/hud' || clean === '/hud/') rel = 'hud.html';
   if (clean === '/hud-live' || clean === '/hud-live/') return path.join(ROOT, 'public', 'hud-live.html');
-  if (clean.startsWith('/game-data/')) { base = path.join(ROOT, '..', 'game-data'); rel = clean.slice('/game-data/'.length); }
-  if (clean.startsWith('/samples/')) { base = path.join(ROOT, '..', 'game-data', 'sample-video', 'clips'); rel = clean.slice('/samples/'.length); }
+  if (clean.startsWith('/game-data/')) { base = path.join(ROOT, '..', '..', 'game-data'); rel = clean.slice('/game-data/'.length); }
+  if (clean.startsWith('/samples/')) { base = path.join(ROOT, '..', '..', 'game-data', 'sample-video', 'clips'); rel = clean.slice('/samples/'.length); }
   if (clean.startsWith('/output/')) { base = OUT_DIR; rel = clean.slice('/output/'.length); }
   const file = path.resolve(base, rel);
   if (!file.startsWith(path.resolve(base) + path.sep) && file !== path.resolve(base)) return null;

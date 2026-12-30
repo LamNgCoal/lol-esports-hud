@@ -32,7 +32,7 @@
   /* signature cache: only touch the DOM when the data actually changed */
   let sigTop = '', sigDraft = '', sigPlayers = '';
   const sigOf = (v) => JSON.stringify(v);
-  const isHudOnly = location.pathname.startsWith('/hud');
+  const isHudOnly = location.pathname.replace(/\/+$/, '').endsWith('/hud');
 
   function scaleStage() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -172,14 +172,14 @@
 
   async function load() {
     try {
-      const r = await fetch('/api/state', { cache: 'no-store' });
+      const r = await fetch('api/state', { cache: 'no-store' });
       if (r.ok) render(await r.json());
     } catch { /* retry */ }
   }
   load();
   setInterval(load, 500);
   try {
-    const es = new EventSource('/api/events');
+    const es = new EventSource('api/events');
     es.addEventListener('state', e => { try { render(JSON.parse(e.data)); } catch {} });
   } catch { /* fallback polling only */ }
 })();

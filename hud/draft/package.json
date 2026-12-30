@@ -1,8 +1,8 @@
 {
-  "name": "lol-web-kit",
+  "name": "hud-draft",
   "version": "0.1.0",
   "private": true,
-  "description": "Web-only LoL broadcast kit: control room, OBS overlay, draft (LCU/replay), Live Client API, video bar reader, flat fields. No Tauri/Electron, no npm deps.",
+  "description": "LoL draft kit inside HUD: LCU / manual / replay / overlay",
   "main": "server.cjs",
   "scripts": {
     "start": "node server.cjs",

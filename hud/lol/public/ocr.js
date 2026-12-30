@@ -3,78 +3,179 @@
   const $ = id => document.getElementById(id);
   const video = $('srcVideo');
   const canvas = $('preview');
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const ctx = canvas.getContext('2d');
+
+  // Two persistent capture canvases (one per side) avoid resizing/reallocating
+  // a canvas on every sample.
+  const capBlue = document.createElement('canvas');
+  const capRed = document.createElement('canvas');
+  const capBlueCtx = capBlue.getContext('2d', { willReadFrequently: true });
+  const capRedCtx = capRed.getContext('2d', { willReadFrequently: true });
 
   let streaming = true;
   let sourceName = 'none';
   let timer = null;
+  let tickWorker = null;
+  let busy = false;
+  let latestBars = [];
+  let crop = null;
+  let lastVw = 0;
+  let lastVh = 0;
 
-  function drawRoiBoxes() {
-    if (!window.HudVision) return;
-    const S = window.HudVision.SPECTATOR;
-    if (!S) return;
+  function drawBoxes(bars) {
+    const vw = video.videoWidth || 1920;
+    const vh = video.videoHeight || 1080;
+    const sx = 1920 / vw, sy = 1080 / vh;
     ctx.save();
-    ctx.lineWidth = 2;
-    for (const side of ['blue', 'red']) {
-      const [x0, x1] = S.sidebarX[side];
-      ctx.strokeStyle = side === 'blue' ? '#38bdf8' : '#f87171';
-      for (const y of S.rows) {
-        ctx.strokeRect(x0, y + S.hpBarDy[0], x1 - x0, S.hpBarDy[1] - S.hpBarDy[0]);
-        ctx.strokeRect(x0, y + S.manaBarDy[0], x1 - x0, S.manaBarDy[1] - S.manaBarDy[0]);
+    ctx.lineWidth = Math.max(2, Math.round(2 * Math.max(sx, sy)));
+    for (const b of bars || []) {
+      if (b.box) {
+        ctx.strokeStyle = b.side === 'blue' ? '#38bdf8' : '#f87171';
+        ctx.strokeRect(b.box.x * sx, b.box.y * sy, b.box.w * sx, b.box.h * sy);
+      }
+      if (b.manaBox) {
+        ctx.strokeStyle = '#facc15';
+        ctx.strokeRect(b.manaBox.x * sx, b.manaBox.y * sy, b.manaBox.w * sx, b.manaBox.h * sy);
       }
     }
     ctx.restore();
   }
 
+  function drawOverlay() {
+    ctx.clearRect(0, 0, 1920, 1080);
+    drawBoxes(latestBars);
+  }
 
-  function step() {
-    if (video.readyState < 2) return;
-    ctx.drawImage(video, 0, 0, 1920, 1080);
-    if (!streaming || !window.HudVision) {
-      drawRoiBoxes();
-      return;
+  function clearLayout() {
+    latestBars = [];
+    crop = null;
+    drawOverlay();
+    if (window.HudVision?.resetLayout) window.HudVision.resetLayout();
+  }
+  function resetVision() {
+    clearLayout();
+    lastVw = 0;
+    lastVh = 0;
+  }
+
+  function grab(canvas, context, sx, sy, sw, sh) {
+    if (canvas.width !== sw) canvas.width = sw;
+    if (canvas.height !== sh) canvas.height = sh;
+    context.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
+    const img = context.getImageData(0, 0, sw, sh);
+    return { data: img.data, width: sw, height: sh, x0: sx, y0: sy };
+  }
+
+  function computeCrop(bars) {
+    const out = {};
+    for (const side of ['blue', 'red']) {
+      const boxes = (bars || []).filter(b => b.side === side).flatMap(b => [b.box, b.manaBox]).filter(Boolean);
+      if (boxes.length < 5) return null;
+      const x0 = Math.max(0, Math.floor(Math.min(...boxes.map(b => b.x)) - 8));
+      const y0 = Math.max(0, Math.floor(Math.min(...boxes.map(b => b.y)) - 8));
+      const x1 = Math.min(video.videoWidth, Math.max(...boxes.map(b => b.x + b.w)) + 8);
+      const y1 = Math.min(video.videoHeight, Math.max(...boxes.map(b => b.y + b.h)) + 8);
+      out[side] = { x0, y0, w: x1 - x0, h: y1 - y0 };
     }
-    const imgData = ctx.getImageData(0, 0, 1920, 1080);
-    const barsRaw = window.HudVision.readBarsHsv ? window.HudVision.readBarsHsv(imgData) : [];
-    const utilRaw = window.HudVision.readUtility ? window.HudVision.readUtility(imgData) : [];
-    const bars = Array.from({ length: 10 }, (_, i) => ({
-      hp: typeof barsRaw[i]?.hp === 'number' ? barsRaw[i].hp : null,
-      mana: typeof barsRaw[i]?.mana === 'number' ? barsRaw[i].mana : null,
-      manaKind: typeof barsRaw[i]?.manaKind === 'string' ? barsRaw[i].manaKind : 'unknown',
-      ultReady: typeof utilRaw[i]?.ultReady === 'boolean' ? utilRaw[i].ultReady : null,
-    }));
+    return out;
+  }
 
+  function buildFrame() {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    if (!vw || !vh) return null;
+    if (vw !== lastVw || vh !== lastVh) {
+      lastVw = vw;
+      lastVh = vh;
+      clearLayout();
+    }
+    if (crop) {
+      return {
+        width: vw, height: vh,
+        views: {
+          blue: grab(capBlue, capBlueCtx, crop.blue.x0, crop.blue.y0, crop.blue.w, crop.blue.h),
+          red: grab(capRed, capRedCtx, crop.red.x0, crop.red.y0, crop.red.w, crop.red.h),
+        },
+      };
+    }
+    // Layout discovery: native-resolution side strips (not a downscaled frame).
+    const sw = Math.min(vw, Math.max(80, Math.round(vw * 0.14)));
+    return {
+      width: vw, height: vh,
+      views: {
+        blue: grab(capBlue, capBlueCtx, 0, 0, sw, vh),
+        red: grab(capRed, capRedCtx, vw - sw, 0, sw, vh),
+      },
+    };
+  }
 
-    drawRoiBoxes();
-    const okCount = bars.filter(b => b.hp != null).length;
-    const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
-    $('status').textContent = `Nguồn: ${sourceName} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr`;
-
-    /* crop the game's own minimap (1920x1080 spectator: x 1650..1910, y 808..1068)
-      and send it as a data-URL so the HUD can show it while the feed is fresh */
-    let minimapData = null;
+  async function step() {
+    if (busy || video.readyState < 2) return;
+    if (!streaming || !window.HudVision) { latestBars = []; drawOverlay(); return; }
+    busy = true;
+    const t0 = performance.now();
     try {
-      const mc = document.createElement('canvas');
-      mc.width = 260; mc.height = 260;
-      mc.getContext('2d').drawImage(video, 1650, 808, 260, 260, 0, 0, 260, 260);
-      minimapData = mc.toDataURL('image/jpeg', 0.72);
-    } catch { /* ignore */ }
-    fetch('api/ocr', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ source: sourceName, bars, minimap: minimapData }),
-    }).catch(() => {});
+      const frame = buildFrame();
+      if (!frame) return;
+      const t1 = performance.now();
+      const barsRaw = window.HudVision.readBarsHsv(frame);
+      const t2 = performance.now();
+      window.__hudOcrTiming = { captureMs: +(t1 - t0).toFixed(2), analyzeMs: +(t2 - t1).toFixed(2), totalMs: +(t2 - t0).toFixed(2), locked: !!window.HudVision.isLocked?.(), crop: crop && { blue: [crop.blue.w, crop.blue.h], red: [crop.red.w, crop.red.h] } };
+      if (barsRaw.some(b => b.box)) {
+        latestBars = barsRaw;
+        if (!crop) { const c = computeCrop(barsRaw); if (c) crop = c; }
+      } else {
+        latestBars = [];
+      }
+      drawOverlay();
+      const bars = Array.from({ length: 10 }, (_, i) => ({
+        hp: typeof barsRaw[i]?.hp === 'number' ? barsRaw[i].hp : null,
+        mana: typeof barsRaw[i]?.mana === 'number' ? barsRaw[i].mana : null,
+        manaKind: typeof barsRaw[i]?.manaKind === 'string' ? barsRaw[i].manaKind : 'unknown',
+        ultReady: null,
+      }));
+
+      const okCount = bars.filter(b => b.hp != null).length;
+      const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
+      const lockText = window.HudVision.isLocked?.() ? 'layout đã khóa' : 'đang dò layout';
+      $('status').textContent = `Nguồn: ${sourceName} · ${lockText} · Đọc ${okCount}/10 thanh HP/Tài nguyên (${kinds || '—'}) · POST api/ocr`;
+
+      fetch('api/ocr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: sourceName, bars }),
+      }).catch(() => {});
+    } catch (e) {
+      $('status').textContent = 'Lỗi OCR: ' + e.message;
+    } finally {
+      busy = false;
+    }
   }
 
   function startLoop() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(step, 250);
+    if (timer) { clearInterval(timer); timer = null; }
+    if (tickWorker) { tickWorker.terminate(); tickWorker = null; }
+    // Worker timers keep OCR alive when the tab is hidden/minimized; page
+    // timers can be throttled to ~1s there.
+    if (typeof Worker !== 'undefined') {
+      const src = 'setInterval(() => postMessage(0), 100);';
+      tickWorker = new Worker(URL.createObjectURL(new Blob([src], { type: 'application/javascript' })));
+      tickWorker.onmessage = () => step();
+    } else {
+      timer = setInterval(step, 100);
+    }
+    step();
   }
+
+  $('redetect').addEventListener('click', () => {
+    resetVision();
+    $('status').textContent = 'Đã xoá layout; đang dò lại...';
+  });
 
   $('loadSample').addEventListener('click', () => {
     sourceName = 'viper-seg-3.mp4';
     video.srcObject = null;
     video.src = '/game-data/sample-video/clips/viper-seg-3.mp4';
+    resetVision();
     video.play().then(startLoop).catch(e => { $('status').textContent = 'Không phát được video mẫu: ' + e.message; });
   });
   $('pickVideo').addEventListener('click', () => $('fileInput').click());
@@ -84,15 +185,18 @@
     sourceName = f.name;
     video.srcObject = null;
     video.src = URL.createObjectURL(f);
+    resetVision();
     video.play().then(startLoop).catch(err => { $('status').textContent = 'Lỗi mở video: ' + err.message; });
   });
   $('captureScreen').addEventListener('click', async () => {
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({ video: { width: 1920, height: 1080 }, audio: false });
       sourceName = 'screen';
+      resetVision();
       video.srcObject = stream;
       await video.play();
       startLoop();
+      stream.getVideoTracks().forEach(track => track.addEventListener('ended', () => resetVision()));
     } catch (err) {
       $('status').textContent = 'Không thể chia sẻ màn hình: ' + err.message;
     }
@@ -101,5 +205,9 @@
     streaming = !streaming;
     $('toggleStream').textContent = streaming ? 'Đang gửi OCR: BẬT' : 'Đang gửi OCR: TẮT';
     $('toggleStream').classList.toggle('active', streaming);
+    if (!streaming) {
+      latestBars = [];
+      fetch('api/ocr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: sourceName, bars: [] }) }).catch(() => {});
+    }
   });
 })();

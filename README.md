@@ -28,9 +28,8 @@ Thêm `?bg=arena&debug=1` để xem trên nền tối và debug.
 
 ```text
 lol-esports-hud/
-├── hud/          gateway + dashboard, lol/, aov/
+├── hud/          gateway + dashboard, lol/, aov/, draft/
 ├── game-data/    Data Dragon, icon LoL, catalog + ảnh AOV (badges/heroes/items/spells)
-├── web-kit/      Draft thủ công (LCU / Fearless / Global B/P), overlay thử nghiệm
 ├── ocr-training/ script + model OCR
 ├── docs/         research/, rulebooks/, screens/, superpowers/
 └── legacy/       bản cũ/tham khảo: app/, desktop/, ui-trial/, reference/, ...
@@ -38,28 +37,36 @@ lol-esports-hud/
 
 `backup/` là thư mục ngoài Git, dùng để giữ bản sao trước khi sửa.
 
-## Web-kit (draft thủ công)
+## Draft Kit (`hud/draft`)
+
+Draft kit đã gộp vào HUD chung, không còn server riêng:
 
 ```powershell
-cd web-kit
+cd hud
 node server.cjs
 ```
 
-Mở http://127.0.0.1:7780/ — các trang `/overlay`, `/hud`, `/draft`, `/hud-live`.
+Mở http://127.0.0.1:3088/lol/draft/ — các trang `/lol/draft/overlay`, `/lol/draft/draft`, `/lol/draft/hud`.
+
+Chỉ dùng khi cần draft LCU/manual/replay, series/Fearless hoặc overlay thử nghiệm. HUD chính vẫn ở `/lol/` và `/aov/`.
+
+Chạy riêng để debug: `cd hud\draft; node server.cjs` (cổng 7780).
 
 ## Nguồn dữ liệu
 
-- LoL: Live Client API local (2999), fixture demo trong `web-kit/fixtures/liveclient-demo.json`; OCR thanh HP/tài nguyên + minimap từ `/lol/ocr`, còn kills/gold/clock lấy từ Live API.
+- LoL: Live Client API local (2999), fixture demo trong `hud/draft/fixtures/liveclient-demo.json`; OCR thanh HP/tài nguyên từ `/lol/ocr`, còn kills/gold/clock lấy từ Live API; minimap không còn được đọc/hiển thị.
 - AOV: 100% OCR từ video/màn hình qua `/aov/ocr`; catalog local trong `game-data/aov/`.
 - Ảnh/asset dùng chung được `hud/server.cjs` mount tập trung: `/game-data/*`, `/obj-icons/*`.
 
 ## Kiểm thử
 
 ```powershell
-cd web-kit
+cd hud\draft
 node --test test/*.test.cjs
-cd ..\hud\aov
+cd ..\lol
 node --test test/*.cjs
-cd ..\hud
+cd ..\aov
+node --test test/*.cjs
+cd ..
 node --test test/*.cjs
 ```

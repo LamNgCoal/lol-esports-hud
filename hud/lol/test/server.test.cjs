@@ -49,6 +49,11 @@ test('demo is disabled by default', async () => {
 });
 
 test('OCR null values do not overwrite gold and kills with zero', async () => {
+  // minimap is intentionally removed from HUD now
+  const mm = await post('/api/ocr', { source: 'test', minimap: 'data:image/png;base64,AAAA', bars: [] });
+  assert.equal(mm.status, 200);
+  const before = await get('/api/state');
+  assert.equal(before.json.minimap, undefined);
   let r = await post('/api/ocr', { goldBlue: 1234, goldRed: 5678, blueKills: 5, redKills: 7, gameClock: '12:34', bars: [] });
   assert.equal(r.status, 200);
   r = await get('/api/state');

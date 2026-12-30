@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DraftMachine, buildChampLookup } = require('../lib/draft-machine.cjs');
 
-const champions = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'game-data', 'champions.json'), 'utf8'));
+const champions = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'game-data', 'champions.json'), 'utf8'));
 const lookup = buildChampLookup(champions);
 const TEAMS = { blue: { name: 'Blue Team', tag: 'BLU' }, red: { name: 'Red Team', tag: 'RED' } };
 

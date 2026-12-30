@@ -236,23 +236,10 @@
     }).join('');
   }
 
-  function renderMinimap(s) {
-    const box = $('minimap');
-    if (!box) return;
-    const img = $('minimap-img');
-    if (s && s.minimap) {
-      if (img.getAttribute('src') !== s.minimap) img.src = s.minimap;
-      box.classList.add('on');
-    } else {
-      box.classList.remove('on');
-    }
-  }
-
 function render(s) {
     if (!s) return;
     renderTop(s);
     renderRoster(s);
-    renderMinimap(s);
     if (showDebug) {
       const pill = $('debug-pill');
       pill.hidden = false;

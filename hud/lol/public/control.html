@@ -63,6 +63,11 @@
     .hint b { color: #94a3b8; font-weight: 600; }
     .sep { height: 1px; background: #1e293b; margin: 12px 0; }
     @media (max-width: 860px) { main { grid-template-columns: 1fr; } .team, .grid3 { grid-template-columns: 1fr; } }
+    [hidden] { display: none !important; }
+    .ocr-panel { max-width: 1280px; margin: 14px auto 40px; padding: 0 16px; }
+    .ocr-panel .ocr-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .ocr-panel .ocr-bar .hint { margin: 0; }
+    .ocr-panel iframe { width: 100%; height: min(78vh, 860px); border: 1px solid #1f2937; border-radius: 10px; background: #000; display: block; }
   </style>
 </head>
 <body>
@@ -71,7 +76,7 @@
     <nav>
       <a href="./?bg=arena&debug=1" target="_blank">Xem thử HUD</a>
       <a href="./" target="_blank">HUD cho OBS</a>
-      <a href="ocr" target="_blank">OCR Video</a>
+      <a href="#ocr" id="tabOcr">OCR Video</a>
       <a href="api/state" target="_blank">API state</a>
     </nav>
   </header>
@@ -85,7 +90,7 @@
     <button id="toggleDemo" class="tiny">Bật/Tắt Demo API</button>
   </div>
 
-  <main>
+  <main id="controlMain">
     <section class="card">
       <h2>Trận đấu &amp; logo giải <span class="sub">lưu để HUD cập nhật ngay</span></h2>
       <div class="team">
@@ -152,6 +157,33 @@
     </section>
   </main>
 
+  <section id="ocrPanel" class="ocr-panel" hidden>
+    <div class="ocr-bar">
+      <strong>OCR Video</strong>
+      <span class="hint">Chọn video / chia sẻ màn hình · dò lại layout · box HP xanh / mana vàng</span>
+      <button id="closeOcr" class="tiny">← Control Room</button>
+    </div>
+    <iframe id="ocrFrame" title="OCR Video" loading="lazy"></iframe>
+  </section>
+
   <script src="control.js"></script>
+  <script>
+    (() => {
+      const main = document.getElementById('controlMain');
+      const panel = document.getElementById('ocrPanel');
+      const frame = document.getElementById('ocrFrame');
+      const tab = document.getElementById('tabOcr');
+      function showOcr(on) {
+        main.hidden = on;
+        panel.hidden = !on;
+        if (on && !frame.getAttribute('src')) frame.src = 'ocr?embed=1';
+        if (on) history.replaceState(null, '', '#ocr');
+        else history.replaceState(null, '', location.pathname);
+      }
+      tab.addEventListener('click', e => { e.preventDefault(); showOcr(true); });
+      document.getElementById('closeOcr').addEventListener('click', () => showOcr(false));
+      if (location.hash === '#ocr') showOcr(true);
+    })();
+  </script>
 </body>
 </html>

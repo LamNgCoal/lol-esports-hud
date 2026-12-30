@@ -17,3 +17,5 @@ Gateway tự chạy nền `hud/lol` (7880) và `hud/aov` (7900), và mount dùng
 - `/obj-icons/*` → `hud/lol/public/obj-icons/*`
 
 Có thể đổi cổng bằng `PORT`, `LOL_PORT`, `AOV_PORT`. Tắt tự spawn bằng `HUD_NO_SPAWN=1`.
+
+- `/lol/draft/` — Draft kit (LCU / thủ công / replay), overlay thử nghiệm.

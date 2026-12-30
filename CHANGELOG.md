@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-30 — v1.0.0-beta.3
+
+### Gộp Draft Kit vào HUD
+- Chuyển `web-kit/` thành `hud/draft/`; gateway 3088 phục vụ Draft tại `/lol/draft/`, bỏ server 7780 khỏi luồng chính.
+- Dashboard có link Draft LMHT; trang Draft gọn hơn (cấu hình/nguồn dữ liệu và fields nâng cao thu vào `<details>`).
+- OCR trở thành tab trong Control Room `/lol/control#ocr`; route `/lol/ocr` vẫn giữ để tương thích.
+
+### OCR LoL
+- Bỏ minimap khỏi OCR, state và HUD.
+- HP/mana đọc từ dải native; layout chỉ khóa sau 3 frame khớp, yêu cầu >=4/5 thanh mỗi bên và cách đều.
+- Vị trí mana cố định theo layout HP; thêm nút `Dò lại layout`; reset khi đổi source hoặc kích thước video.
+- Preview dùng thẻ video native + canvas overlay; OCR dùng worker timer; sửa scale box overlay theo `videoWidth/videoHeight`.
+- Thêm test hồi quy vision: lock 3 frame, không lock khi thiếu thanh, layout/mana ổn định, frame rỗng.
+
+### Kiểm thử
+- `hud/lol`: 7 test; `hud/draft`: 37 test; `hud` gateway: 3 test; `hud/aov`: 1 test.
+
 ## 2026-12-30 — v1.0.0-beta.2
 
 ### Sửa

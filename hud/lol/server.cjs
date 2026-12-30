@@ -493,7 +493,6 @@ function buildPublicState() {
 
   return {
     updatedAt: now,
-    minimap: (ocrFresh && state.ocr.minimap) ? state.ocr.minimap : null,
     sources: {
       liveMode: live.mode, // 'live' | 'demo' | 'offline'
       demoEnabled: state.demoEnabled,
@@ -674,10 +673,6 @@ const server = http.createServer(async (req, res) => {
     state.ocr.updatedAt = Date.now();
     state.ocr.source = typeof body.source === 'string' ? body.source : 'ocr';
     state.ocr.bars = bars;
-    /* minimap crop (data-URL) sent by the OCR page; shown while the feed is fresh */
-    if (typeof body.minimap === 'string' && body.minimap.startsWith('data:image/') && body.minimap.length < 400000) {
-      state.ocr.minimap = body.minimap;
-    }
     const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
     if (num(body.goldBlue)) state.ocr.goldBlue = Math.round(body.goldBlue);
     if (num(body.goldRed)) state.ocr.goldRed = Math.round(body.goldRed);

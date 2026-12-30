@@ -19,7 +19,7 @@
   function msg(text) { $('mdMsg').textContent = text || ''; }
 
   async function draftCmd(payload) {
-    const r = await api('/api/draft/cmd', 'POST', payload);
+    const r = await api('api/draft/cmd', 'POST', payload);
     msg(r.ok ? 'OK' : ('Lỗi: ' + (r.why || r.error || 'không rõ')));
     await load();
     return r;
@@ -42,7 +42,7 @@
 
   async function loadReplayList() {
     try {
-      const j = await api('/api/replay/list');
+      const j = await api('api/replay/list');
       const sel = $('replayName');
       const cur = sel.value;
       if (Array.isArray(j.recordings) && j.recordings.length) {
@@ -138,40 +138,40 @@
   }
 
   async function load() {
-    try { renderState(await api('/api/state')); } catch { /* retry */ }
+    try { renderState(await api('api/state')); } catch { /* retry */ }
   }
   load();
   loadChampionList();
   loadReplayList();
   setInterval(load, 500);
   try {
-    const es = new EventSource('/api/events');
+    const es = new EventSource('api/events');
     es.addEventListener('state', e => { try { renderState(JSON.parse(e.data)); } catch {} });
   } catch { /* polling */ }
 
   ['blueTag', 'redTag', 'blueName', 'redName', 'blueWins', 'redWins', 'bestOf', 'rule'].forEach(id => $(id).addEventListener('input', () => { configDirty = true; }));
   $('saveConfig').addEventListener('click', async () => {
-    await api('/api/config', 'POST', {
+    await api('api/config', 'POST', {
       blueTag: $('blueTag').value, redTag: $('redTag').value, blueName: $('blueName').value, redName: $('redName').value,
       blueWins: Number($('blueWins').value), redWins: Number($('redWins').value), bestOf: Number($('bestOf').value), rule: $('rule').value
     });
     configDirty = false; $('cfgMsg').textContent = 'Đã lưu'; load();
   });
-  $('swapSides').addEventListener('click', async () => { configDirty = false; await api('/api/config/swap', 'POST', {}); load(); });
+  $('swapSides').addEventListener('click', async () => { configDirty = false; await api('api/config/swap', 'POST', {}); load(); });
 
   $('toggleDemo').addEventListener('click', async () => {
     const enabled = !(state?.sources?.demo);
-    await api('/api/demo', 'POST', { enabled }); load();
+    await api('api/demo', 'POST', { enabled }); load();
   });
 
   $('replayStart').addEventListener('click', async () => {
     const name = $('replayName').value || 'tournament-draft';
-    const r = await api('/api/replay/start', 'POST', { name });
+    const r = await api('api/replay/start', 'POST', { name });
     $('replayMsg').textContent = r.ok ? `Replay ${name} đang chạy` : ('Lỗi: ' + (r.error || r.why || 'không rõ')); load();
   });
-  $('replayPause').addEventListener('click', async () => { const r = await api('/api/replay/pause', 'POST', {}); $('replayMsg').textContent = r.replay?.paused ? 'Đang pause' : 'Đang chạy'; });
-  $('replayNext').addEventListener('click', async () => { await api('/api/replay/next', 'POST', {}); load(); });
-  $('replayStop').addEventListener('click', async () => { await api('/api/replay/stop', 'POST', {}); $('replayMsg').textContent = 'Đã dừng'; load(); });
+  $('replayPause').addEventListener('click', async () => { const r = await api('api/replay/pause', 'POST', {}); $('replayMsg').textContent = r.replay?.paused ? 'Đang pause' : 'Đang chạy'; });
+  $('replayNext').addEventListener('click', async () => { await api('api/replay/next', 'POST', {}); load(); });
+  $('replayStop').addEventListener('click', async () => { await api('api/replay/stop', 'POST', {}); $('replayMsg').textContent = 'Đã dừng'; load(); });
 
   /* ---------- manual draft controls (MIT lol-broadcast-jp state machine) ---------- */
   $('mdStart').addEventListener('click', async () => {
@@ -189,7 +189,7 @@
   $('mdUndo').addEventListener('click', () => draftCmd({ cmd: 'undo' }));
   $('mdSkip').addEventListener('click', () => draftCmd({ cmd: 'skip' }));
   $('mdStop').addEventListener('click', async () => {
-    await api('/api/draft/stop', 'POST', {});
+    await api('api/draft/stop', 'POST', {});
     msg('Đã dừng draft thủ công'); load();
   });
 
@@ -227,15 +227,15 @@
   for (const side of ['blue', 'red']) {
     $('ser-' + side + '-btn').addEventListener('click', async () => {
       const input = $('ser-' + side + '-add'); const champion = input.value.trim(); if (!champion) return;
-      await api('/api/series', 'POST', { side, champion }); input.value = ''; load();
+      await api('api/series', 'POST', { side, champion }); input.value = ''; load();
     });
   }
   $('ser-blue').addEventListener('click', async e => {
     const btn = e.target.closest('[data-ser-remove]'); if (!btn) return;
-    const [side, ...rest] = btn.dataset.serRemove.split(':'); await api('/api/series', 'POST', { side, champion: rest.join(':'), action: 'remove' }); load();
+    const [side, ...rest] = btn.dataset.serRemove.split(':'); await api('api/series', 'POST', { side, champion: rest.join(':'), action: 'remove' }); load();
   });
   $('ser-red').addEventListener('click', async e => {
     const btn = e.target.closest('[data-ser-remove]'); if (!btn) return;
-    const [side, ...rest] = btn.dataset.serRemove.split(':'); await api('/api/series', 'POST', { side, champion: rest.join(':'), action: 'remove' }); load();
+    const [side, ...rest] = btn.dataset.serRemove.split(':'); await api('api/series', 'POST', { side, champion: rest.join(':'), action: 'remove' }); load();
   });
 })();

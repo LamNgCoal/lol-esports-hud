@@ -1,144 +1,233 @@
-/* Clean-room browser helpers for the LoL spectator side HUD.
- * Reads HP / resource bars and ultimate / summoner readiness from a 1920x1080
- * frame using colour statistics only. No external OCR engine or third-party
- * source is included. Empty/unreadable crops return null instead of a guess.
+/* Clean-room LoL side-HUD bar reader.
+ * Detection: at least 4 of 5 evenly-spaced HP bars per side must match for
+ * three consecutive frames before the layout is locked.
+ * Locked reads: only the cached bar region is measured (native resolution).
  */
 (function (global) {
   'use strict';
 
-  const LAYOUT = {
-    rowsY: [206, 309, 412, 515, 618],
-    hp: [52, 58],
-    resource: [61, 67],
-    sides: {
-      blue: { x: [31, 60], anchor: 31, orb: [-26, 4, -12, 18], spells: [[-28, 20, -12, 36], [-28, 38, -12, 54]] },
-      red: { x: [1847, 1888], anchor: 1888, orb: [12, 4, 26, 18], spells: [[12, 20, 28, 36], [12, 38, 28, 54]] },
-    },
-  };
+  let state = { key: '', locked: false, layout: null, pending: null, count: 0 };
 
-  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
-
-  function pixelAt(data, width, height, x, y) {
-    x = Math.max(0, Math.min(width - 1, Math.round(x)));
-    y = Math.max(0, Math.min(height - 1, Math.round(y)));
-    const i = (y * width + x) * 4;
-    return { r: data[i], g: data[i + 1], b: data[i + 2] };
+  function resetLayout() {
+    state = { key: '', locked: false, layout: null, pending: null, count: 0 };
   }
+  function isLocked() { return state.locked; }
 
-  function colorParts(rgb) {
-    const r = rgb.r / 255, g = rgb.g / 255, b = rgb.b / 255;
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
-    let hue = 0;
-    if (delta > 0) {
-      if (max === r) hue = 60 * (((g - b) / delta) % 6);
-      else if (max === g) hue = 60 * ((b - r) / delta + 2);
-      else hue = 60 * ((r - g) / delta + 4);
-      if (hue < 0) hue += 360;
+  function hsv(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0;
+    if (d) {
+      if (mx === r) h = 60 * (((g - b) / d) % 6);
+      else if (mx === g) h = 60 * ((b - r) / d + 2);
+      else h = 60 * ((r - g) / d + 4);
+      if (h < 0) h += 360;
     }
-    return { hue, sat: max === 0 ? 0 : delta / max, val: max };
+    return { h, s: mx ? d / mx : 0, v: mx };
   }
 
-  function classifyPixel(rgb) {
-    const c = colorParts(rgb);
-    if (c.sat >= 0.25 && c.val >= 0.28) {
-      if ((c.hue >= 62 && c.hue <= 180) || c.hue <= 24 || c.hue >= 330) {
-        return c.hue >= 62 ? 'hp' : 'fury';
+  function isHp(data, i) {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    return g >= 85 && g >= r + 25 && g >= b + 8;
+  }
+
+  function isResource(r, g, b) {
+    const c = hsv(r, g, b);
+    if (c.s >= 0.28 && c.v >= 0.30) {
+      if (c.h >= 180 && c.h <= 265) return 'mana';
+      if (c.h >= 36 && c.h <= 72) return 'energy';
+      if (c.h <= 32 || c.h >= 330) return 'fury';
+    }
+    if (c.s < 0.25 && c.v >= 0.55) return 'white';
+    return null;
+  }
+
+  function findStrongBands(view, fullWidth) {
+    const { data, width, height, x0: ox = 0, y0: oy = 0 } = view;
+    const minRun = Math.max(8, Math.round(fullWidth * 0.012));
+    const bands = [];
+    let cur = null;
+    for (let y = 0; y < height; y++) {
+      let best = 0, run = 0, start = 0, bestStart = 0;
+      let i = y * width * 4;
+      for (let x = 0; x < width; x++, i += 4) {
+        if (isHp(data, i)) {
+          if (!run) start = x;
+          run++;
+          if (run > best) { best = run; bestStart = start; }
+        } else run = 0;
       }
-      if (c.hue >= 180 && c.hue <= 262) return 'mana';
-      if (c.hue >= 36 && c.hue <= 72) return 'energy';
-    }
-    if (c.sat < 0.24 && c.val >= 0.55) return 'white';
-    return 'dark';
-  }
-
-  function readColumnFill(img, box, wanted) {
-    const { data, width, height } = img || {};
-    if (!data || !width || !height) return null;
-    const x0 = Math.round(box[0] * width / 1920);
-    const y0 = Math.round(box[1] * height / 1080);
-    const x1 = Math.round(box[2] * width / 1920);
-    const y1 = Math.round(box[3] * height / 1080);
-    const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
-    const counts = { hp: 0, mana: 0, energy: 0, fury: 0, white: 0 };
-    let last = -1;
-    for (let ix = 0; ix < w; ix++) {
-      let hits = 0;
-      for (let iy = 0; iy < h; iy++) {
-        const kind = classifyPixel(pixelAt(data, width, height, x0 + ix, y0 + iy));
-        if (kind !== 'dark') {
-          counts[kind]++;
-          if (wanted === 'hp' ? kind === 'hp' : kind !== 'hp') hits++;
+      if (best >= minRun) {
+        if (!cur || y !== cur.bottomLocal + 1) {
+          cur = { top: oy + y, bottom: oy + y, bottomLocal: y, maxRun: best, start: ox + bestStart, height: 1 };
+          bands.push(cur);
+        } else {
+          cur.bottom = oy + y; cur.bottomLocal = y; cur.height++;
+          if (best > cur.maxRun) { cur.maxRun = best; cur.start = ox + bestStart; }
         }
       }
-      if (hits / h >= 0.30) last = ix;
     }
-    const total = counts.hp + counts.mana + counts.energy + counts.fury + counts.white;
-    if (last < 0 || total === 0) return { ratio: null, kind: 'none', counts };
-    const kind = ['hp', 'mana', 'energy', 'fury', 'white'].reduce((a, b) => (counts[b] > counts[a] ? b : a), 'hp');
-    return { ratio: clamp01((last + 1) / w), kind, counts };
+    const maxH = Math.max(8, Math.round(fullWidth * 0.02));
+    return bands.filter(b => b.height >= 2 && b.height <= maxH);
+  }
+
+  function pickSideBand(bands, fullWidth) {
+    if (!bands.length) return [];
+    const tol = Math.max(3, Math.round(fullWidth * 0.004));
+    const clusters = [];
+    for (const b of bands) {
+      let c = clusters.find(g => Math.abs(g.x - b.start) <= tol);
+      if (!c) { c = { x: b.start, items: [] }; clusters.push(c); }
+      c.items.push(b);
+    }
+    for (const c of clusters) {
+      c.items.sort((a, b) => b.maxRun - a.maxRun);
+      c.score = c.items.slice(0, 5).reduce((s, b) => s + b.maxRun, 0);
+    }
+    clusters.sort((a, b) => b.score - a.score);
+    return clusters[0].items.slice(0, 5).sort((a, b) => a.top - b.top);
+  }
+
+  function countHp(view, fullX, fullY, w, h) {
+    const lx = fullX - (view.x0 || 0), ly = fullY - (view.y0 || 0);
+    if (lx < 0 || ly < 0 || lx + w > view.width || ly + h > view.height) return 0;
+    let n = 0;
+    for (let y = 0; y < h; y++) {
+      let i = ((ly + y) * view.width + lx) * 4;
+      for (let x = 0; x < w; x++, i += 4) if (isHp(view.data, i)) n++;
+    }
+    return n;
+  }
+
+  function detectSide(view, side, fullW, fullH) {
+    const chosen = pickSideBand(findStrongBands(view, fullW), fullW);
+    if (chosen.length < 4) return null;
+    const starts = chosen.map(b => b.start).sort((a, b) => a - b);
+    const barX = starts[Math.floor(starts.length / 2)];
+    const barW = Math.max(1, ...chosen.map(b => b.maxRun));
+    const hs = chosen.map(b => b.height).sort((a, b) => a - b);
+    const barH = Math.max(2, hs[Math.floor(hs.length / 2)]);
+    const gaps = [];
+    for (let i = 1; i < chosen.length; i++) gaps.push(chosen[i].top - chosen[i - 1].top);
+    gaps.sort((a, b) => a - b);
+    const pitch = Math.max(8, gaps.length ? gaps[Math.floor(gaps.length / 2)] : Math.round(fullH * 0.07));
+    let startTop = chosen[0].top;
+    const slots = new Set();
+    for (const b of chosen) {
+      const idx = Math.round((b.top - startTop) / pitch);
+      if (idx < 0 || idx > 4) return null;
+      if (Math.abs(b.top - (startTop + idx * pitch)) > pitch * 0.25) return null;
+      slots.add(idx);
+    }
+    if (slots.size < 4) return null;
+
+    // If the top row is missing because it had little HP, recover one row above.
+    for (let back = 1; back < 5; back++) {
+      const y = startTop - back * pitch;
+      if (y < 0) break;
+      if (countHp(view, barX, y, barW, barH) >= Math.max(2, barW * 0.08)) startTop = y;
+      else break;
+    }
+
+    const rows = [];
+    for (let i = 0; i < 5; i++) {
+      const expected = Math.round(startTop + i * pitch);
+      const exact = chosen.find(b => Math.abs(b.top - expected) <= Math.max(2, pitch * 0.15));
+      rows.push({ top: exact ? exact.top : expected, h: exact ? exact.height : barH });
+    }
+    return { barX, barW, barH, pitch, startTop, rows, matched: chosen.length };
+  }
+
+  function sameSide(a, b) {
+    return a && b && Math.abs(a.barX - b.barX) <= 2 && Math.abs(a.barW - b.barW) <= 2 &&
+      Math.abs(a.barH - b.barH) <= 2 && Math.abs(a.pitch - b.pitch) <= 2 &&
+      Math.abs(a.startTop - b.startTop) <= 2 && a.matched >= 4 && b.matched >= 4;
+  }
+
+  function measureSide(view, side, layout) {
+    const { width, height, data, x0 = 0, y0 = 0 } = view;
+    const lx = layout.barX - x0;
+    const out = [];
+    for (let i = 0; i < 5; i++) {
+      const row = layout.rows[i];
+      const ly = row.top - y0;
+      if (lx < 0 || ly < 0 || lx + layout.barW > width || ly + row.h > height) {
+        out.push({ side, rowIndex: i, player: side === 'blue' ? i + 1 : i + 6, hp: null, mana: null, manaKind: 'none', box: null, manaBox: null });
+        continue;
+      }
+      let filled = 0;
+      for (let x = 0; x < layout.barW; x++) {
+        let hits = 0, idx = (ly * width + lx + x) * 4;
+        for (let y = 0; y < row.h; y++, idx += width * 4) if (isHp(data, idx)) hits++;
+        if (hits / row.h >= 0.30) filled++;
+      }
+      const hp = Math.max(0, Math.min(1, filled / layout.barW));
+
+      // Resource bar stays at a fixed offset under the cached HP bar.
+      const manaTopFull = row.top + Math.max(4, Math.round(layout.pitch * 0.09));
+      const manaH = Math.max(3, Math.round(layout.pitch * 0.06));
+      const mLy = manaTopFull - y0;
+      let mana = null, kind = 'none', manaBox = null;
+      if (mLy >= 0 && mLy + manaH <= height) {
+        let mfilled = 0, kindCounts = {};
+        for (let x = 0; x < layout.barW; x++) {
+          let hits = 0, idx = (mLy * width + lx + x) * 4;
+          for (let y = 0; y < manaH; y++, idx += width * 4) {
+            const k = isResource(data[idx], data[idx + 1], data[idx + 2]);
+            if (k) { hits++; kindCounts[k] = (kindCounts[k] || 0) + 1; }
+          }
+          if (hits / manaH >= 0.30) mfilled++;
+        }
+        if (mfilled > 0) {
+          mana = Math.max(0, Math.min(1, mfilled / layout.barW));
+          kind = Object.keys(kindCounts).sort((a, b) => kindCounts[b] - kindCounts[a])[0] || 'none';
+          manaBox = { x: layout.barX, y: manaTopFull, w: layout.barW, h: manaH };
+        }
+      }
+      out.push({
+        side, rowIndex: i, player: side === 'blue' ? i + 1 : i + 6,
+        hp, mana, manaKind: kind,
+        box: { x: layout.barX, y: row.top, w: layout.barW, h: row.h },
+        manaBox,
+      });
+    }
+    return out;
+  }
+
+  function emptySide(side) {
+    return Array.from({ length: 5 }, (_, i) => ({
+      side, rowIndex: i, player: side === 'blue' ? i + 1 : i + 6,
+      hp: null, mana: null, manaKind: 'none', box: null, manaBox: null,
+    }));
   }
 
   function readBarsHsv(frame) {
-    const out = [];
-    if (!frame || !frame.data || !frame.width || !frame.height) return out;
-    for (const side of ['blue', 'red']) {
-      const layout = LAYOUT.sides[side];
-      for (let row = 0; row < 5; row++) {
-        const y = LAYOUT.rowsY[row];
-        const hp = readColumnFill(frame, [layout.x[0], y + LAYOUT.hp[0], layout.x[1], y + LAYOUT.hp[1]], 'hp');
-        const res = readColumnFill(frame, [layout.x[0], y + LAYOUT.resource[0], layout.x[1], y + LAYOUT.resource[1]], 'resource');
-        out.push({
-          side,
-          rowIndex: row,
-          player: side === 'blue' ? row + 1 : row + 6,
-          hp: hp.ratio,
-          mana: res.ratio,
-          manaKind: res.ratio == null ? 'none' : res.kind,
-        });
+    if (!frame || !frame.width || !frame.height || !frame.views) return [];
+    const key = frame.width + 'x' + frame.height;
+    if (state.key !== key) state = { key, locked: false, layout: null, pending: null, count: 0 };
+    const views = frame.views;
+
+    if (!state.locked) {
+      const blue = detectSide(views.blue, 'blue', frame.width, frame.height);
+      const red = detectSide(views.red, 'red', frame.width, frame.height);
+      if (!blue || !red) {
+        state.pending = null; state.count = 0;
+        return [...emptySide('blue'), ...emptySide('red')];
       }
+      if (state.pending && sameSide(state.pending.blue, blue) && sameSide(state.pending.red, red)) state.count++;
+      else { state.pending = { blue, red }; state.count = 1; }
+      if (state.count < 3) return [...emptySide('blue'), ...emptySide('red')];
+      state.layout = { blue, red };
+      state.locked = true;
     }
-    return out;
+
+    return [
+      ...measureSide(views.blue, 'blue', state.layout.blue),
+      ...measureSide(views.red, 'red', state.layout.red),
+    ];
   }
 
-  function readBoxBrightness(frame, relBox) {
-    const { data, width, height } = frame || {};
-    if (!data || !width || !height) return null;
-    const [x0, y0, x1, y1] = relBox;
-    let lit = 0, total = 0;
-    for (let y = y0; y < y1; y += 1) {
-      for (let x = x0; x < x1; x += 1) {
-        const c = colorParts(pixelAt(data, width, height, x, y));
-        total++;
-        if (c.val >= 0.38 && c.sat >= 0.28) lit++;
-      }
-    }
-    return total ? lit / total : null;
-  }
+  function readUtility() { return []; }
 
-  function readUtility(frame) {
-    const out = [];
-    if (!frame || !frame.data || !frame.width || !frame.height) return out;
-    for (const side of ['blue', 'red']) {
-      const layout = LAYOUT.sides[side];
-      for (let row = 0; row < 5; row++) {
-        const y = LAYOUT.rowsY[row];
-        const orb = layout.orb;
-        const orbLit = readBoxBrightness(frame, [layout.anchor + orb[0], y + orb[1], layout.anchor + orb[2], y + orb[3]]);
-        const spells = layout.spells.map(s => readBoxBrightness(frame, [layout.anchor + s[0], y + s[1], layout.anchor + s[2], y + s[3]]));
-        out.push({
-          side,
-          rowIndex: row,
-          player: side === 'blue' ? row + 1 : row + 6,
-          ultReady: orbLit == null ? null : orbLit >= 0.18,
-          summonerReady: spells.map(v => (v == null ? null : v >= 0.18)),
-        });
-      }
-    }
-    return out;
-  }
-
-  global.HudVision = { SPECTATOR: {
-    sidebarX: { blue: LAYOUT.sides.blue.x, red: LAYOUT.sides.red.x },
-    rows: LAYOUT.rowsY, hpBarDy: LAYOUT.hp, manaBarDy: LAYOUT.resource,
-  }, readBarsHsv, readUtility };
+  global.HudVision = { readBarsHsv, readUtility, resetLayout, isLocked };
 })(typeof window !== 'undefined' ? window : globalThis);
