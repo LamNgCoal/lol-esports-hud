@@ -6,6 +6,10 @@
 (function (global) {
   'use strict';
 
+  // Calibrated on the 1080p sample HUD: first HP row y=206, full bar width ~0.40 x row pitch.
+  const TOP_ROW_Y_1080 = 206;
+  const BAR_WIDTH_PITCH_RATIO = 0.40;
+
   let state = { key: '', locked: false, layout: null, pending: null, count: 0 };
 
   function resetLayout() {
@@ -88,29 +92,18 @@
     return clusters[0].items.slice(0, 5).sort((a, b) => a.top - b.top);
   }
 
-  function countHp(view, fullX, fullY, w, h) {
-    const lx = fullX - (view.x0 || 0), ly = fullY - (view.y0 || 0);
-    if (lx < 0 || ly < 0 || lx + w > view.width || ly + h > view.height) return 0;
-    let n = 0;
-    for (let y = 0; y < h; y++) {
-      let i = ((ly + y) * view.width + lx) * 4;
-      for (let x = 0; x < w; x++, i += 4) if (isHp(view.data, i)) n++;
-    }
-    return n;
-  }
-
   function detectSide(view, side, fullW, fullH) {
     const chosen = pickSideBand(findStrongBands(view, fullW), fullW);
     if (chosen.length < 4) return null;
     const starts = chosen.map(b => b.start).sort((a, b) => a - b);
     const barX = starts[Math.floor(starts.length / 2)];
-    const barW = Math.max(1, ...chosen.map(b => b.maxRun));
     const hs = chosen.map(b => b.height).sort((a, b) => a - b);
     const barH = Math.max(2, hs[Math.floor(hs.length / 2)]);
     const gaps = [];
     for (let i = 1; i < chosen.length; i++) gaps.push(chosen[i].top - chosen[i - 1].top);
     gaps.sort((a, b) => a - b);
     const pitch = Math.max(8, gaps.length ? gaps[Math.floor(gaps.length / 2)] : Math.round(fullH * 0.07));
+    const barW = Math.max(Math.round(pitch * BAR_WIDTH_PITCH_RATIO), ...chosen.map(b => b.maxRun));
     let startTop = chosen[0].top;
     const slots = new Set();
     for (const b of chosen) {
@@ -121,13 +114,8 @@
     }
     if (slots.size < 4) return null;
 
-    // If the top row is missing because it had little HP, recover one row above.
-    for (let back = 1; back < 5; back++) {
-      const y = startTop - back * pitch;
-      if (y < 0) break;
-      if (countHp(view, barX, y, barW, barH) >= Math.max(2, barW * 0.08)) startTop = y;
-      else break;
-    }
+    // Recover a missing top row (e.g. first player already dead) by snapping to the 1080p anchor.
+    startTop -= Math.max(0, Math.round((startTop - fullH * TOP_ROW_Y_1080 / 1080) / pitch)) * pitch;
 
     const rows = [];
     for (let i = 0; i < 5; i++) {

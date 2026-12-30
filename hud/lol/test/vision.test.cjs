@@ -98,3 +98,54 @@ test('empty frame yields null bars, no fixed-row guess', () => {
   assert.equal(bars.length, 10);
   assert.ok(bars.every(b => b.hp === null && b.box === null));
 });
+
+
+// Regression: a player that is dead at the lock frame must not shift the five rows down.
+function makeFullFrame({ leftWidths = [41, 41, 41, 41, 41], rightWidths = [41, 41, 41, 41, 41] } = {}) {
+  const frame = makeFrame();
+  const fillRow = (view, x0, y, width) => {
+    let i = (y * view.width + x0) * 4;
+    for (let x = 0; x < view.width; x++, i += 4) {
+      if (x >= x0 && x < x0 + width) {
+        view.data[i + 1] = 200; view.data[i] = 40; view.data[i + 2] = 80;
+      } else {
+        view.data[i] = 8; view.data[i + 1] = 10; view.data[i + 2] = 14;
+      }
+    }
+  };
+  for (let i = 0; i < 5; i++) {
+    const y = 138 + 83 * i;
+    for (let yy = y; yy < y + 5; yy++) {
+      fillRow(frame.views.blue, 42, yy, leftWidths[i]);
+      fillRow(frame.views.red, 1506 - frame.views.red.x0, yy, rightWidths[i]);
+    }
+  }
+  return frame;
+}
+
+test('dead first player at lock frame still maps five rows to their true slots', () => {
+  const H = loadVision();
+  H.resetLayout();
+  const frame = makeFullFrame({ leftWidths: [0, 41, 41, 41, 41] });
+  let bars;
+  for (let i = 0; i < 3; i++) bars = H.readBarsHsv(frame);
+  assert.equal(H.isLocked(), true);
+  assert.ok(bars[0].hp !== null && bars[0].hp < 0.01);
+  for (let i = 0; i < 5; i++) {
+    assert.equal(bars[i].box.y, 138 + 83 * i);
+  }
+  assert.ok(bars[4].box.y < frame.height);
+});
+
+test('full team HP width is measured from the pitch, not from a partially filled bar at lock', () => {
+  const H = loadVision();
+  H.resetLayout();
+  const frame = makeFullFrame({ leftWidths: [24, 24, 24, 24, 24], rightWidths: [24, 24, 24, 24, 24] });
+  let bars;
+  for (let i = 0; i < 3; i++) bars = H.readBarsHsv(frame);
+  assert.ok(Math.abs(bars[0].hp - 24 / 33) < 0.05);
+  assert.equal(bars[0].box.w, 33);
+  const healed = makeFullFrame();
+  const after = H.readBarsHsv(healed);
+  for (let i = 0; i < 5; i++) assert.ok(after[i].hp > 0.99);
+});
