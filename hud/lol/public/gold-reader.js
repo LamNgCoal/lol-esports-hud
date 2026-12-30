@@ -155,6 +155,11 @@
           if (text.length < 3) continue;
           const m = text.match(/^(\d+(?:\.\d+)?)(k)$/i);
           if (!m) continue;
+          const cx = (tk[0].x + tk[tk.length - 1].x + tk[tk.length - 1].w) / 2;
+          const rel = cx / crop.width;
+          // The left/right team gold is to the outer side of the central
+          // kill score; this rejects other *k tokens on the top bar.
+          if (side === 'blue' ? (rel < 0.36 || rel > 0.48) : (rel < 0.52 || rel > 0.64)) continue;
           const value = Number(m[1]) * 1000;
           if (Number.isFinite(value) && value > 0) {
             out[side] = { text, value: Math.round(value) };
