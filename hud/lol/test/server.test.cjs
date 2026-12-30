@@ -72,26 +72,6 @@ test('OCR null values do not overwrite gold and kills with zero', async () => {
   assert.equal(r.json.gameClockText, '12:34');
 });
 
-test('scoreboard OCR drives team gold, laneDiffs and CS', async () => {
-  const bad = await post('/api/scoreboard', { goldBlue: [1, 2], goldRed: [], csBlue: [], csRed: [] });
-  assert.equal(bad.status, 400);
-  const r = await post('/api/scoreboard', {
-    source: 'table-u',
-    goldBlue: [1000, 2000, 3000, 4000, 5000],
-    goldRed: [500, 1500, 2500, 3500, 4500],
-    csBlue: [1, 2, 3, 4, 5],
-    csRed: [5, 4, 3, 2, 1],
-  });
-  assert.equal(r.status, 200);
-  const st = await get('/api/state');
-  assert.equal(st.json.blueGold, 15000);
-  assert.equal(st.json.redGold, 12500);
-  assert.deepEqual(st.json.laneDiffs, [500, 500, 500, 500, 500]);
-  assert.equal(st.json.players[0].cs, 1);
-  assert.equal(st.json.players[5].cs, 5);
-  assert.equal(st.json.sources.scoreboardFresh, true);
-});
-
 test('POST from a foreign Origin is rejected', async () => {
   let r = await post('/api/config', { blueTag: 'EVIL' }, { Origin: 'http://evil.example' });
   assert.equal(r.status, 403);

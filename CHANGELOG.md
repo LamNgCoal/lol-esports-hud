@@ -8,11 +8,10 @@
 - Map icon summoner spell theo raw key API; thêm placeholder cho spell augment lạ (Ahri/ARAM Mayhem).
 - OCR nằm trong Control Room `#ocr`; Draft nằm trong Control Room `#draft`; dashboard gộp một link Control Room.
 
-### Scoreboard OCR
-- Thêm `POST /api/scoreboard` nhận gold/CS 5 người mỗi bên đã OCR.
-- HUD ưu tiên gold OCR cho tổng vàng và lane diff, ưu tiên CS OCR; TTL 10 giây, sau đó fallback Live API/item value.
-- Thêm prototype `ocr-training/scoreboard-ocr/parse_scoreboard.py` đọc crop bảng U bằng RapidOCR (vàng) + GlyphNet (CS).
-- Chưa tự detect bảng U trong full-frame 1920×1080; cần ảnh full-frame lúc bấm U để hoàn thiện capture tự động.
+### Gold diff & OCR hướng mới
+- Hiển thị chênh lệch vàng ở giữa dưới game clock.
+- Rollback hướng OCR bảng U; nguồn vàng sẽ là OCR hai số trên thanh spectator, gửi qua `/api/ocr` (`goldBlue/goldRed`).
+- OCR thanh trên/CS chưa tự động; cần ảnh full-frame 1920×1080 để đo ROI và làm template.
 
 ### Kiểm thử
 - `hud/lol`: 10 test; `hud/draft`: 37 test; `hud` gateway: 3 test; `hud/aov`: 1 test.

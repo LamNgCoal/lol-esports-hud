@@ -12,7 +12,6 @@ const PORT = Number(process.env.PORT || 7880);
 const HOST = process.env.HOST || '127.0.0.1';
 const LIVE_PORT = Number(process.env.LIVE_PORT || 2999);
 const OCR_TTL_MS = 2000;
-const SCOREBOARD_TTL_MS = 10000;
 
 const GAME_DATA = path.join(PROJECT, 'game-data');
 const OBJ_ICONS = path.join(ROOT, 'public', 'obj-icons');
@@ -161,14 +160,6 @@ const state = {
     blueKills: null,
     redKills: null,
     gameClock: null,   // "17:30"
-  },
-  scoreboard: {
-    updatedAt: 0,
-    source: null,
-    goldBlue: [],
-    goldRed: [],
-    csBlue: [],
-    csRed: [],
   },
   live: {
     ok: false,
@@ -469,18 +460,11 @@ async function pollOnce() {
 function buildPublicState() {
   const now = Date.now();
   const ocrFresh = state.ocr.updatedAt > 0 && (now - state.ocr.updatedAt) <= OCR_TTL_MS;
-  const scoreboardFresh = state.scoreboard.updatedAt > 0 && (now - state.scoreboard.updatedAt) <= SCOREBOARD_TTL_MS;
-  const sb = scoreboardFresh ? state.scoreboard : null;
   const live = state.live;
   const me = state.manualEvents;
 
-  const sum5 = arr => Array.isArray(arr) && arr.length === 5 ? arr.reduce((s, v) => s + Number(v || 0), 0) : null;
-  const blueGold = sb
-    ? sum5(sb.goldBlue)
-    : ((ocrFresh && state.ocr.goldBlue != null) ? state.ocr.goldBlue : live.blueGold);
-  const redGold = sb
-    ? sum5(sb.goldRed)
-    : ((ocrFresh && state.ocr.goldRed != null) ? state.ocr.goldRed : live.redGold);
+  const blueGold = (ocrFresh && state.ocr.goldBlue != null) ? state.ocr.goldBlue : live.blueGold;
+  const redGold = (ocrFresh && state.ocr.goldRed != null) ? state.ocr.goldRed : live.redGold;
   /* numbers read from the game HUD (OCR) take priority while the feed is fresh */
   const blueKills = (ocrFresh && state.ocr.blueKills != null) ? state.ocr.blueKills : live.blueKills;
   const redKills = (ocrFresh && state.ocr.redKills != null) ? state.ocr.redKills : live.redKills;
@@ -514,12 +498,8 @@ function buildPublicState() {
     };
     const bar = ocrFresh ? (state.ocr.bars[i] || null) : null;
     const manaKind = (bar && bar.manaKind && bar.manaKind !== 'unknown') ? bar.manaKind : (base.manaKind || 'mana');
-    const sbGold = sb ? Number((i < 5 ? sb.goldBlue[i] : sb.goldRed[i - 5]) || 0) : null;
-    const sbCs = sb ? Number((i < 5 ? sb.csBlue[i] : sb.csRed[i - 5]) || 0) : null;
     return {
       ...base,
-      gold: sb && Number.isFinite(sbGold) ? sbGold : base.gold,
-      cs: sb && Number.isFinite(sbCs) ? sbCs : base.cs,
       hp: bar && typeof bar.hp === 'number' ? bar.hp : base.hp,
       mana: bar && typeof bar.mana === 'number' ? bar.mana : (manaKind === 'none' ? null : base.mana),
       manaKind,
@@ -539,9 +519,6 @@ function buildPublicState() {
       ocrFresh,
       ocrSource: ocrFresh ? state.ocr.source : null,
       ocrAgeMs: state.ocr.updatedAt ? now - state.ocr.updatedAt : null,
-      scoreboardFresh,
-      scoreboardSource: scoreboardFresh ? state.scoreboard.source : null,
-      scoreboardAgeMs: state.scoreboard.updatedAt ? now - state.scoreboard.updatedAt : null,
     },
     config: state.config,
     gameTime: live.gameTime,
@@ -724,25 +701,6 @@ const server = http.createServer(async (req, res) => {
     if (typeof body.gameClock === 'string' && /^\d{1,3}:\d{2}$/.test(body.gameClock)) state.ocr.gameClock = body.gameClock;
     broadcast();
     return sendJson(res, 200, { ok: true, count: bars.length });
-  }
-
-  if (req.method === 'POST' && p === '/api/scoreboard') {
-    const body = await readBody(req).catch(() => ({}));
-    const validArr = (v) => Array.isArray(v) && v.length === 5 &&
-      v.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n < 1e7);
-    if (!validArr(body.goldBlue) || !validArr(body.goldRed) || !validArr(body.csBlue) || !validArr(body.csRed)) {
-      return sendJson(res, 400, { ok: false, error: 'goldBlue/goldRed/csBlue/csRed must be 5 finite non-negative numbers' });
-    }
-    state.scoreboard = {
-      updatedAt: Date.now(),
-      source: typeof body.source === 'string' ? body.source : 'scoreboard',
-      goldBlue: body.goldBlue.map(v => Math.round(v)),
-      goldRed: body.goldRed.map(v => Math.round(v)),
-      csBlue: body.csBlue.map(v => Math.round(v)),
-      csRed: body.csRed.map(v => Math.round(v)),
-    };
-    broadcast();
-    return sendJson(res, 200, { ok: true });
   }
 
   // Test/manual objective controls (useful when Live API isn't running or to override)
