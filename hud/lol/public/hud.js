@@ -77,8 +77,8 @@
     $('tag-red').textContent = c.redTag || 'RED';
     $('seed-blue').textContent = c.blueSeed || '';
     $('seed-red').textContent = c.redSeed || '';
-    if (c.blueLogo) $('logo-blue').src = c.blueLogo;
-    if (c.redLogo) $('logo-red').src = c.redLogo;
+    if (c.blueLogo) { $('logo-blue').src = c.blueLogo; $('logo-blue').hidden = false; } else { $('logo-blue').hidden = true; }
+    if (c.redLogo) { $('logo-red').src = c.redLogo; $('logo-red').hidden = false; } else { $('logo-red').hidden = true; }
 
     const tl = $('tourney-logo');
     if (c.tournamentLogo) { tl.src = c.tournamentLogo; tl.hidden = false; }

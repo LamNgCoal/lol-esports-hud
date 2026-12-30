@@ -118,15 +118,15 @@ const demoFixture = readJsonSafe(DEMO_FIXTURE, null);
 const state = {
   demoEnabled: false,
   config: {
-    blueTag: 'GEN',
-    redTag: 'HLE',
-    blueSeed: 'LCK #1',
-    redSeed: 'LCK #2',
-    blueLogo: '/game-data/team-logos/geng.png',
-    redLogo: '/game-data/team-logos/hanwha-life-esports.png',
-    blueWins: 1,
+    blueTag: 'BLUE',
+    redTag: 'RED',
+    blueSeed: '',
+    redSeed: '',
+    blueLogo: '',
+    redLogo: '',
+    blueWins: 0,
     redWins: 0,
-    bestOf: 5,
+    bestOf: 3,
     tournamentLogo: '', // để trống mặc định, người dùng chèn logo giải đấu qua Control
     patch: '26.24',
   },
