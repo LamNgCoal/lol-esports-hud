@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — v1.0.0-beta.2
+
+### Sửa
+- HUD LoL khi offline dùng mặc định trung tính `BLUE`/`RED`, ẩn logo nếu chưa cấu hình (không còn GEN/HLE giả).
+- Gói các bản sửa audit vào beta 2: loại mã không license khỏi cây + lịch sử, OCR null an toàn, chặn URI lỗi, chặn POST origin lạ, dùng `goldTotal` cho vàng item.
+- OCR LoL chỉ đọc thanh HP/tài nguyên + minimap; kills/gold/clock lấy từ Live Client API.
+- Thêm test hồi quy: `web-kit` 37 test, `hud/lol` 3 test, `hud` gateway 3 test, `hud/aov` 1 test.
+
 ## 2026-12-30 — v1.0.0-beta.1 (audit fix)
 
 ### License & an toàn
