@@ -16,6 +16,7 @@
     nav { display: flex; gap: 6px; flex-wrap: wrap; }
     nav a { padding: 6px 10px; border: 1px solid #1e293b; border-radius: 7px; color: #cbd5e1; font-size: 12px; }
     nav a:hover { background: #1e293b; text-decoration: none; }
+    nav a.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
 
     .strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 1180px; margin: 14px auto 0; padding: 0 16px; }
     .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #1e293b; color: #cbd5e1; }
@@ -76,6 +77,8 @@
     <nav>
       <a href="./?bg=arena&debug=1" target="_blank">Xem thử HUD</a>
       <a href="./" target="_blank">HUD cho OBS</a>
+      <a href="#control" id="tabControl">Điều khiển</a>
+      <a href="#draft" id="tabDraft">Draft</a>
       <a href="#ocr" id="tabOcr">OCR Video</a>
       <a href="api/state" target="_blank">API state</a>
     </nav>
@@ -166,23 +169,38 @@
     <iframe id="ocrFrame" title="OCR Video" loading="lazy"></iframe>
   </section>
 
+  <section id="draftPanel" class="ocr-panel" hidden>
+    <div class="ocr-bar">
+      <strong>Draft Kit</strong>
+      <span class="hint">LCU · draft thủ công · replay · overlay · fields</span>
+      <button id="closeDraft" class="tiny">← Control Room</button>
+    </div>
+    <iframe id="draftFrame" title="Draft Kit" loading="lazy"></iframe>
+  </section>
+
   <script src="control.js"></script>
   <script>
     (() => {
-      const main = document.getElementById('controlMain');
-      const panel = document.getElementById('ocrPanel');
-      const frame = document.getElementById('ocrFrame');
-      const tab = document.getElementById('tabOcr');
-      function showOcr(on) {
-        main.hidden = on;
-        panel.hidden = !on;
-        if (on && !frame.getAttribute('src')) frame.src = 'ocr?embed=1';
-        if (on) history.replaceState(null, '', '#ocr');
-        else history.replaceState(null, '', location.pathname);
+      const panels = { control: document.getElementById('controlMain'), ocr: document.getElementById('ocrPanel'), draft: document.getElementById('draftPanel') };
+      const frames = { ocr: document.getElementById('ocrFrame'), draft: document.getElementById('draftFrame') };
+      const tabs = { control: document.getElementById('tabControl'), ocr: document.getElementById('tabOcr'), draft: document.getElementById('tabDraft') };
+      const srcs = { ocr: 'ocr?embed=1', draft: 'draft/?embed=1' };
+      function showTab(name) {
+        if (!panels[name]) name = 'control';
+        for (const key of Object.keys(panels)) {
+          panels[key].hidden = key !== name;
+          if (tabs[key]) tabs[key].classList.toggle('active', key === name);
+        }
+        if (name !== 'control' && frames[name] && !frames[name].getAttribute('src')) frames[name].src = srcs[name];
+        history.replaceState(null, '', name === 'control' ? location.pathname : '#' + name);
       }
-      tab.addEventListener('click', e => { e.preventDefault(); showOcr(true); });
-      document.getElementById('closeOcr').addEventListener('click', () => showOcr(false));
-      if (location.hash === '#ocr') showOcr(true);
+      for (const key of ['control', 'ocr', 'draft']) {
+        if (tabs[key]) tabs[key].addEventListener('click', e => { e.preventDefault(); showTab(key); });
+      }
+      document.getElementById('closeOcr').addEventListener('click', () => showTab('control'));
+      document.getElementById('closeDraft').addEventListener('click', () => showTab('control'));
+      const initial = location.hash.replace('#', '');
+      showTab(initial === 'ocr' || initial === 'draft' ? initial : 'control');
     })();
   </script>
 </body>
