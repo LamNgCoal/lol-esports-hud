@@ -11,12 +11,6 @@
   const capRed = document.createElement('canvas');
   const capBlueCtx = capBlue.getContext('2d', { willReadFrequently: true });
   const capRedCtx = capRed.getContext('2d', { willReadFrequently: true });
-  const goldCanvasBlue = document.createElement('canvas');
-  const goldCanvasRed = document.createElement('canvas');
-  // Keep these capture contexts non-software: the gold digits are tiny and
-  // willReadFrequently caused adjacent glyphs (4/6) to merge on video frames.
-  const goldCtxBlue = goldCanvasBlue.getContext('2d');
-  const goldCtxRed = goldCanvasRed.getContext('2d');
 
   let streaming = true;
   let sourceName = 'none';
@@ -31,6 +25,10 @@
   let prevGold = { blue: null, red: null };
   let acceptedGold = { blue: null, red: null };
   const goldAt = { blue: 0, red: 0 };
+
+  if (window.GoldReader?.loadModel) {
+    window.GoldReader.loadModel().catch(e => { $('status').textContent = 'Lỗi tải model OCR vàng: ' + e.message; });
+  }
 
   function drawBoxes(bars) {
     const vw = video.videoWidth || 1920;
@@ -118,7 +116,7 @@
     };
   }
 
-  function readTopGold() {
+  async function readTopGold() {
     if (!window.GoldReader) return;
     const vw = video.videoWidth, vh = video.videoHeight;
     if (!vw || !vh) return;
@@ -128,10 +126,18 @@
     };
     for (const side of ['blue', 'red']) {
       const r = rois[side];
-      const view = side === 'blue'
-        ? grab(goldCanvasBlue, goldCtxBlue, r.x, r.y, r.w, r.h)
-        : grab(goldCanvasRed, goldCtxRed, r.x, r.y, r.w, r.h);
-      const out = window.GoldReader.readGold(view, side);
+      // Fresh small canvas per read: reusing a 2D canvas across video frames
+      // occasionally returned a stale/aliased glyph (e.g. 46.2k -> 4.2k).
+      const c = document.createElement('canvas');
+      c.width = r.w; c.height = r.h;
+      const gctx = c.getContext('2d');
+      gctx.drawImage(video, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+      const img = gctx.getImageData(0, 0, r.w, r.h);
+      const view = { data: img.data, width: r.w, height: r.h, x0: r.x, y0: r.y };
+      let out = null;
+      try {
+        out = await window.GoldReader.readGoldModel(view, side);
+      } catch { out = null; }
       if (out && prevGold[side] === out.value) {
         acceptedGold[side] = out.value;
         goldAt[side] = Date.now();
@@ -167,7 +173,7 @@
       }));
 
       const nowMs = performance.now();
-      if (nowMs - lastGoldCapture >= 500) { lastGoldCapture = nowMs; readTopGold(); }
+      if (nowMs - lastGoldCapture >= 500) { lastGoldCapture = nowMs; await readTopGold(); }
       const okCount = bars.filter(b => b.hp != null).length;
       const kinds = bars.map(b => b.manaKind).filter(k => k && k !== 'unknown').join('/');
       const lockText = window.HudVision.isLocked?.() ? 'layout đã khóa' : 'đang dò layout';

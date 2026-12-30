@@ -121,6 +121,73 @@
     return { text, value: Math.round(value) };
   }
 
+  const MODEL_CHARS = '0123456789:.kK';
+  let modelSession = null;
+  let modelPromise = null;
+
+  function loadModel() {
+    if (modelSession) return Promise.resolve(modelSession);
+    if (modelPromise) return modelPromise;
+    const ort = global.ort;
+    if (!ort?.InferenceSession) return Promise.reject(new Error('ORT Web chưa được nạp'));
+    if (!global.location) return Promise.reject(new Error('loadModel cần browser'));
+    ort.env.wasm.wasmPaths = new URL('ocr-model/', global.location.href).href;
+    ort.env.wasm.numThreads = 1;
+    modelPromise = ort.InferenceSession.create(
+      new URL('ocr-model/ocr_glyph_cnn.onnx', global.location.href).href,
+      { executionProviders: ['wasm'] }
+    ).then(sess => { modelSession = sess; return sess; }).catch(err => { modelPromise = null; throw err; });
+    return modelPromise;
+  }
+
+  function glyphModelInput(mask, width, comp) {
+    const side = Math.max(comp.w, comp.h) + 8;
+    const x0 = ((side - comp.w) / 2) | 0, y0 = ((side - comp.h) / 2) | 0;
+    const canvas = new Uint8Array(side * side);
+    for (let y = 0; y < comp.h; y++) for (let x = 0; x < comp.w; x++) {
+      canvas[(y0 + y) * side + x0 + x] = mask[(comp.y + y) * width + comp.x + x] ? 1 : 0;
+    }
+    // Bilinear resize to 32x32, matching the Python cv2 INTER_LINEAR
+    // preprocessing used to train/evaluate the model.
+    const arr = new Float32Array(32 * 32);
+    const scale = side / 32;
+    for (let ty = 0; ty < 32; ty++) {
+      const sy0 = Math.max(0, Math.min(side - 1, (ty + 0.5) * scale - 0.5));
+      const iy = Math.floor(sy0), fy = sy0 - iy, iy1 = Math.min(side - 1, iy + 1);
+      for (let tx = 0; tx < 32; tx++) {
+        const sx0 = Math.max(0, Math.min(side - 1, (tx + 0.5) * scale - 0.5));
+        const ix = Math.floor(sx0), fx = sx0 - ix, ix1 = Math.min(side - 1, ix + 1);
+        const a = canvas[iy * side + ix] * (1 - fx) + canvas[iy * side + ix1] * fx;
+        const b = canvas[iy1 * side + ix] * (1 - fx) + canvas[iy1 * side + ix1] * fx;
+        arr[ty * 32 + tx] = a * (1 - fy) + b * fy;
+      }
+    }
+    return arr;
+  }
+
+  async function readGoldModel(crop, side) {
+    if (!crop || !crop.data || !crop.width || !crop.height) return null;
+    const sess = await loadModel();
+    const mask = colorMask(crop.data, crop.width, crop.height, side);
+    const comps = components(mask, crop.width, crop.height);
+    if (!comps.length) return null;
+    let text = '';
+    for (const c of comps) {
+      const input = glyphModelInput(mask, crop.width, c);
+      const outputs = await sess.run({ input: new global.ort.Tensor('float32', input, [1, 1, 32, 32]) });
+      const logits = outputs.logits?.data || outputs[sess.outputNames?.[0]]?.data;
+      if (!logits) return null;
+      let best = 0;
+      for (let i = 1; i < logits.length; i++) if (logits[i] > logits[best]) best = i;
+      if (best >= 1) text += MODEL_CHARS[best - 1];
+    }
+    const m = text.match(/^(\d+(?:\.\d+)?)(k?)$/i);
+    if (!m) return null;
+    const value = Number(m[1]) * (m[2].toLowerCase() === 'k' ? 1000 : 1);
+    if (!Number.isFinite(value) || value <= 0) return null;
+    return { text, value: Math.round(value), model: true };
+  }
+
   function readTopStrip(crop) {
     if (!crop || !crop.data || !crop.width || !crop.height) return { blue: null, red: null };
     const out = { blue: null, red: null };
@@ -172,5 +239,5 @@
     return out;
   }
 
-  global.GoldReader = { readGold, readTopStrip };
+  global.GoldReader = { readGold, readTopStrip, readGoldModel, loadModel };
 })(typeof window !== 'undefined' ? window : globalThis);

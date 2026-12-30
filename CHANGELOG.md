@@ -9,10 +9,10 @@
 - OCR nằm trong Control Room `#ocr`; Draft nằm trong Control Room `#draft`; dashboard gộp một link Control Room.
 
 ### Gold OCR thanh trên
-- Rollback hướng OCR bảng U; đọc trực tiếp hai số vàng trên thanh spectator bằng template matching (0–9, `.`, `k`).
+- Rollback hướng OCR bảng U; đọc trực tiếp hai số vàng trên thanh spectator bằng model `ocr_glyph_cnn.onnx` (1MB) chạy ONNX Runtime Web (template cũ giữ làm fallback/debug).
 - Gửi `goldBlue` / `goldRed` vào `/api/ocr` sau khi 2 lần đọc liên tiếp khớp.
 - Tạm bỏ hiển thị + vàng dưới game clock; sẽ bật lại khi ổn định.
-- Đã test end-to-end trên frame full 1919×1079: đọc 45.5k / 46.2k.
+- Đã test end-to-end trên frame full 1919×1079: đọc 45.5k / 46.2k; sửa lỗi stale gold bằng TTL riêng từng bên và xoá `+ vàng` tạm thời.
 - CS bảng dưới chưa làm; cần thêm bước OCR riêng.
 ### Kiểm thử
 - `hud/lol`: 10 test; `hud/draft`: 37 test; `hud` gateway: 3 test; `hud/aov`: 1 test.
