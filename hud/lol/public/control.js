@@ -23,8 +23,8 @@
     const src = s.sources || {};
     const liveEl = $('src-live');
     const liveMode = src.liveMode || 'offline';
-    if (src.demoEnabled || liveMode === 'demo') { liveEl.textContent = 'DEMO'; liveEl.className = 'badge demo'; }
-    else if (liveMode === 'live') { liveEl.textContent = 'LIVE'; liveEl.className = 'badge ok'; }
+    if (liveMode === 'live') { liveEl.textContent = 'LIVE'; liveEl.className = 'badge ok'; }
+    else if (src.demoEnabled || liveMode === 'demo') { liveEl.textContent = 'DEMO'; liveEl.className = 'badge demo'; }
     else { liveEl.textContent = 'MẤT TÍN HIỆU'; liveEl.className = 'badge off'; }
 
     const ocrEl = $('src-ocr');

@@ -15,7 +15,7 @@ const OCR_TTL_MS = 2000;
 
 const GAME_DATA = path.join(PROJECT, 'game-data');
 const OBJ_ICONS = path.join(ROOT, 'public', 'obj-icons');
-const DEMO_FIXTURE = process.env.DEMO_FIXTURE ? path.resolve(process.env.DEMO_FIXTURE) : path.join(PROJECT, 'web-kit', 'fixtures', 'liveclient-demo.json');
+const DEMO_FIXTURE = process.env.DEMO_FIXTURE ? path.resolve(process.env.DEMO_FIXTURE) : path.join(PROJECT, 'hud', 'draft', 'fixtures', 'liveclient-demo.json');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -273,6 +273,15 @@ function parseAllGameData(raw, mode) {
   const blueRaw = all.filter(p => p.team === 'ORDER').slice(0, 5);
   const redRaw = all.filter(p => p.team === 'CHAOS').slice(0, 5);
   const gameTime = Math.max(0, Number(raw?.gameData?.gameTime || 0));
+  // Live Client API only exposes current health/resource for activePlayer.
+  // allPlayers has no maxHealth/currentHealth/resourceValue/resourceMax.
+  const active = raw?.activePlayer || null;
+  const activeStats = active?.championStats || null;
+  const isActive = (p) => {
+    if (!active || !p) return false;
+    if (active.riotId && p.riotId) return active.riotId === p.riotId;
+    return !!(active.summonerName && p.summonerName && active.summonerName === p.summonerName);
+  };
 
   const DEFAULT_TRINKETS = [3340, 3364, 3363, 3363, 3364];
   const mapPlayer = (p, idx) => {
@@ -281,10 +290,16 @@ function parseAllGameData(raw, mode) {
     const trinket = items.find(it => Number(it.slot) === 6) || null;
     const trinketId = trinket?.itemID || DEFAULT_TRINKETS[idx % 5];
     const gold = Number(p.currentGold || 0) + itemGoldSum(items);
-      const manaKind = resolveManaKind(p);
-      const hp = Number(p.maxHealth) > 0 ? Math.max(0, Math.min(1, Number(p.currentHealth || 0) / Number(p.maxHealth))) : null;
-      const mana = (manaKind !== 'none' && Number(p.resourceMax) > 0)
-        ? Math.max(0, Math.min(1, Number(p.resourceValue || 0) / Number(p.resourceMax)))
+      const stats = isActive(p) ? activeStats : null;
+      const maxHealth = Number(stats?.maxHealth ?? p.maxHealth);
+      const currentHealth = Number(stats?.currentHealth ?? p.currentHealth);
+      const resourceType = stats?.resourceType ?? p.resourceType;
+      const resourceMax = Number(stats?.resourceMax ?? p.resourceMax);
+      const resourceValue = Number(stats?.resourceValue ?? p.resourceValue);
+      const manaKind = resolveManaKind({ ...p, resourceType, resourceMax });
+      const hp = maxHealth > 0 ? Math.max(0, Math.min(1, currentHealth / maxHealth)) : null;
+      const mana = (manaKind !== 'none' && resourceMax > 0)
+        ? Math.max(0, Math.min(1, resourceValue / resourceMax))
         : null;
     return {
       idx,

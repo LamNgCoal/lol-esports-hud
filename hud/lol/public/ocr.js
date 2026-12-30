@@ -166,6 +166,20 @@
     step();
   }
 
+  function setStreaming(on) {
+    streaming = on;
+    $('toggleStream').textContent = streaming ? 'Đang gửi OCR: BẬT' : 'Đang gửi OCR: TẮT';
+    $('toggleStream').classList.toggle('active', streaming);
+    if (!streaming) {
+      latestBars = [];
+      drawOverlay();
+      $('status').textContent = 'OCR đang TẮT — bấm nút Đang gửi OCR để bật lại.';
+      fetch('api/ocr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: sourceName, bars: [] }) }).catch(() => {});
+    } else {
+      $('status').textContent = 'Đang bật gửi OCR...';
+    }
+  }
+
   $('redetect').addEventListener('click', () => {
     resetVision();
     $('status').textContent = 'Đã xoá layout; đang dò lại...';
@@ -173,6 +187,7 @@
 
   $('loadSample').addEventListener('click', () => {
     sourceName = 'viper-seg-3.mp4';
+    if (!streaming) setStreaming(true);
     video.srcObject = null;
     video.src = '/game-data/sample-video/clips/viper-seg-3.mp4';
     resetVision();
@@ -183,6 +198,7 @@
     const f = e.target.files?.[0];
     if (!f) return;
     sourceName = f.name;
+    if (!streaming) setStreaming(true);
     video.srcObject = null;
     video.src = URL.createObjectURL(f);
     resetVision();
@@ -192,6 +208,7 @@
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({ video: { width: 1920, height: 1080 }, audio: false });
       sourceName = 'screen';
+      if (!streaming) setStreaming(true);
       resetVision();
       video.srcObject = stream;
       await video.play();
@@ -201,13 +218,5 @@
       $('status').textContent = 'Không thể chia sẻ màn hình: ' + err.message;
     }
   });
-  $('toggleStream').addEventListener('click', () => {
-    streaming = !streaming;
-    $('toggleStream').textContent = streaming ? 'Đang gửi OCR: BẬT' : 'Đang gửi OCR: TẮT';
-    $('toggleStream').classList.toggle('active', streaming);
-    if (!streaming) {
-      latestBars = [];
-      fetch('api/ocr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: sourceName, bars: [] }) }).catch(() => {});
-    }
-  });
+  $('toggleStream').addEventListener('click', () => setStreaming(!streaming));
 })();
