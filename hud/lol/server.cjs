@@ -158,7 +158,7 @@ const GOLD_EST = {
   perAssist: 75,
 };
 
-function estimatePlayerGold(player, gameTime, itemGold) {
+function estimatePlayerGold(player, gameTime, itemGold, killGoldAdjust = 0) {
   const t = Math.max(0, Number(gameTime) || 0);
   const cs = Math.max(0, Number(player?.cs) || 0);
   const kills = Math.max(0, Number(player?.kills) || 0);
@@ -168,7 +168,43 @@ function estimatePlayerGold(player, gameTime, itemGold) {
     + GOLD_EST.perCs * cs
     + GOLD_EST.perKill * kills
     + GOLD_EST.perAssist * assists;
-  return Math.round(Math.max(Number(itemGold) || 0, estimate));
+  return Math.round(Math.max(Number(itemGold) || 0, estimate + (Number(killGoldAdjust) || 0)));
+}
+
+// Kill gold is not exposed by Live Client Data (only kill counts are). Model
+// the two public adjustments: shutdown gold for a victim on a kill streak,
+// and the reduced base kill gold for a victim on a long death streak.
+const BASE_KILL_GOLD = 300;
+const DEATH_STREAK_KILL_GOLD = [300, 300, 300, 274, 250, 225, 200, 175, 150, 125, 100];
+const KILL_STREAK_SHUTDOWN = [0, 0, 0, 150, 300, 450, 600, 750, 1000];
+
+function computeKillGoldAdjustments(raw, all, gameTime) {
+  const idx = new Map();
+  for (let i = 0; i < all.length; i++) {
+    const p = all[i] || {};
+    for (const key of [p.riotIdGameName, p.summonerName, p.riotId]) {
+      if (key) idx.set(String(key).toLowerCase(), i);
+    }
+  }
+  const killStreak = new Array(all.length).fill(0);
+  const deathStreak = new Array(all.length).fill(0);
+  const adjust = new Array(all.length).fill(0);
+  const events = (raw?.events?.Events || [])
+    .filter(e => e?.EventName === 'ChampionKill' && Number(e.EventTime || 0) <= gameTime + 0.5)
+    .sort((a, b) => Number(a.EventTime || 0) - Number(b.EventTime || 0));
+
+  for (const ev of events) {
+    const ki = idx.get(String(ev.KillerName || '').toLowerCase());
+    const vi = idx.get(String(ev.VictimName || '').toLowerCase());
+    if (vi != null) {
+      const base = DEATH_STREAK_KILL_GOLD[Math.min(deathStreak[vi], DEATH_STREAK_KILL_GOLD.length - 1)];
+      const shutdown = KILL_STREAK_SHUTDOWN[Math.min(killStreak[vi], KILL_STREAK_SHUTDOWN.length - 1)];
+      if (ki != null) adjust[ki] += base + shutdown - BASE_KILL_GOLD;
+    }
+    if (ki != null) { killStreak[ki]++; deathStreak[ki] = 0; }
+    if (vi != null) { killStreak[vi] = 0; deathStreak[vi]++; }
+  }
+  return adjust;
 }
 
 const demoFixture = readJsonSafe(DEMO_FIXTURE, null);
@@ -339,6 +375,7 @@ function parseAllGameData(raw, mode) {
   const blueRaw = all.filter(p => p.team === 'ORDER').slice(0, 5);
   const redRaw = all.filter(p => p.team === 'CHAOS').slice(0, 5);
   const gameTime = Math.max(0, Number(raw?.gameData?.gameTime || 0));
+  const killGoldAdjust = computeKillGoldAdjustments(raw, all, gameTime);
   // Live Client API only exposes current health/resource for activePlayer.
   // allPlayers has no maxHealth/currentHealth/resourceValue/resourceMax.
   const active = raw?.activePlayer || null;
@@ -383,6 +420,7 @@ function parseAllGameData(raw, mode) {
       cs: Number(p.scores?.creepScore || 0),
       wardScore: Math.round(Number(p.scores?.wardScore || 0)),
       gold,
+      killGoldAdjust: killGoldAdjust[idx] || 0,
       hp,
       mana,
       manaKind,
@@ -579,6 +617,7 @@ function buildPublicState() {
       idx: i, side: i < 5 ? 'blue' : 'red', name: `Player ${i + 1}`,
       champion: '', champIcon: '', ultIcon: '', level: 1, isDead: false, respawnTimer: 0,
       kills: 0, deaths: 0, assists: 0, cs: 0, gold: 0,
+      killGoldAdjust: 0,
       hp: null, mana: null, manaKind: 'none', ultReady: null, runes: null, spells: [], items: [], trinket: null,
     };
     const bar = barsFresh ? (state.ocr.bars[i] || null) : null;
@@ -588,7 +627,7 @@ function buildPublicState() {
     const tableGold = tableFresh && typeof rawTableGold === 'number' ? rawTableGold : null;
     const tableCs = tableFresh && typeof rawTableCs === 'number' ? rawTableCs : null;
     const cs = tableFresh && tableCs != null && !apiCsReal ? tableCs : base.cs;
-    const estimatedGold = estimatePlayerGold({ ...base, cs }, live.gameTime, base.gold);
+    const estimatedGold = estimatePlayerGold({ ...base, cs }, live.gameTime, base.gold, base.killGoldAdjust || 0);
     return {
       ...base,
       gold: tableFresh && tableGold != null ? tableGold : estimatedGold,

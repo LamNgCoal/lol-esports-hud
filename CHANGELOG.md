@@ -2,6 +2,10 @@
 
 ## 2026-12-30 — v1.0.0-beta.4
 
+### Ước lượng gold player
+- Lane diff fallback khi OCR bảng dưới chưa fresh: ước lượng từ thời gian, CS, K/D/A, item.
+- Bổ sung mô hình shutdown bounty và giảm vàng hạ gục theo death-streak từ event ChampionKill; giá trị là xấp xỉ vì Live API không trả bounty.
+
 ### OCR service PP-OCRv5
 - Thêm `ocr-service/`: worker Python + ONNX Runtime, PP-OCRv5 det mobile + latin rec mobile.
 - `rois.json` cho lol/aov/valorant/tft; tái sử dụng ROI LoL/AOV đã bind.
