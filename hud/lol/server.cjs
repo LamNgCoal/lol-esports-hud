@@ -12,6 +12,7 @@ const PORT = Number(process.env.PORT || 7880);
 const HOST = process.env.HOST || '127.0.0.1';
 const LIVE_PORT = Number(process.env.LIVE_PORT || 2999);
 const OCR_TTL_MS = 2000;
+const GOLD_TTL_MS = 4500;
 const BARS_TTL_MS = 10000;
 const TABLE_TTL_MS = 4000;
 
@@ -135,76 +136,509 @@ function resolveSpellIcon(spell) {
 }
 
 const ITEM_GOLD = new Map((readJsonSafe(path.join(GAME_DATA, 'items.json'), { items: [] }).items || []).map(it => [Number(it.id), Number(it.goldTotal)]));
-function itemGoldSum(items) {
+const FREE_ITEMS = new Set([
+  2422, // Slightly Magical Footwear (300G free rune boots)
+  2420, 2421, 2423, 2424, // Stopwatch / rune freebies
+  2052, // Poro-Snax
+  3340, 3363, 3364, // Free trinkets
+]);
+const CONSUMABLE_COSTS = new Map([
+  [2003, 50],  // Health Potion
+  [2055, 75],  // Control Ward
+  [2138, 500], // Elixir of Iron
+  [2139, 500], // Elixir of Sorcery
+  [2140, 500], // Elixir of Wrath
+]);
+const STARTER_SELL_LOSS = new Map([
+  [1054, 270], // Doran's Shield (450 -> sell 180, loss 270)
+  [1055, 270], // Doran's Blade
+  [1056, 270], // Doran's Ring
+  [1083, 180], // Cull
+]);
+const SUPPORT_TIER1 = new Set([3865]);
+const SUPPORT_TIER2 = new Set([3866]);
+const SUPPORT_TIER3 = new Set([3867, 3869, 3870, 3871, 3876, 3877]);
+const GOLD_GEN_CHAMPS = new Set(['draven', 'pyke', 'gangplank', 'twistedfate', 'akshan', 'senna']);
+// Items whose numeric stack count should be OCR'd from the bottom Items tab
+const STACKABLE_ITEMS = new Set([
+  3084, // Heartsteel (Khổng Thần)
+  3070, // Tear of the Goddess
+  3004, // Manamune
+  3003, // Archangel's Staff
+  3119, // Winter's Approach
+  3121, // Fimbulwinter (Mùa Đông Vĩnh Cửu)
+  1082, // Dark Seal
+  3041, // Mejai's Soulstealer
+  6697, // Hubris
+  6657, // Rod of Ages
+  1083, // Cull
+]);
+// Stack items whose stack count only increases during a match (ignore lower glitch reads)
+const MONOTONIC_STACK_ITEMS = new Set([3084, 3070, 3004, 3003, 3119, 3121]);
+// Items with active/periodic cooldowns to check with clock-sweep vision
+const ACTIVE_ITEMS = new Set([
+  3157, // Zhonya's Hourglass
+  3152, // Hextech Rocketbelt
+  3190, // Locket of the Iron Solari
+  3107, // Redemption
+  3140, // Quicksilver Sash
+  3139, // Mercurial Scimitar
+  3222, // Mikael's Blessing
+  2065, // Shurelya's Battlesong
+  3142, // Youmuu's Ghostblade
+  6631, // Stridebreaker
+  6698, // Profane Hydra
+  3074, // Ravenous Hydra
+  3748, // Titanic Hydra
+  3026, // Guardian Angel
+  3084, // Heartsteel (per-target/proc tint)
+  6610, // Sundered Sky
+  3156, // Maw of Malmortius
+  3053, // Sterak's Gage
+  3003, // Archangel's / Seraph's shield
+  3119, // Fimbulwinter shield
+]);
+
+function itemGoldSum(items, { excludeFree = false } = {}) {
   if (!Array.isArray(items)) return 0;
   let total = 0;
   for (const it of items) {
     const id = Number(it?.itemID ?? it?.id);
+    if (excludeFree && FREE_ITEMS.has(id)) continue;
     const unit = ITEM_GOLD.has(id) ? ITEM_GOLD.get(id) : Number(it?.price || 0);
     total += Math.max(0, unit) * Math.max(1, Number(it?.count || 1));
   }
   return total;
 }
 
-// Fallback gold model borrowed from the open-source Chud/OpenForest
-// approach: Live Client Data has no total gold, so estimate earned gold from
-// game time, CS, K/D/A and held items. The item value is a lower bound.
-const GOLD_EST = {
-  start: 500,
-  passivePerSec: 2.04,
-  passiveStart: 35,
-  perCs: 21,
-  perKill: 300,
-  perAssist: 75,
+// Track consumed potions/wards and sold starter items across consecutive Live API ticks
+const inventorySink = {
+  lastGameTime: -1,
+  rosterSig: '',
+  byPlayer: new Map(), // key -> { sunkGold: number, counts: Map<id, count> }
 };
 
-function estimatePlayerGold(player, gameTime, itemGold, killGoldAdjust = 0) {
-  const t = Math.max(0, Number(gameTime) || 0);
-  const cs = Math.max(0, Number(player?.cs) || 0);
-  const kills = Math.max(0, Number(player?.kills) || 0);
-  const assists = Math.max(0, Number(player?.assists) || 0);
-  const estimate = GOLD_EST.start
-    + GOLD_EST.passivePerSec * Math.max(0, t - GOLD_EST.passiveStart)
-    + GOLD_EST.perCs * cs
-    + GOLD_EST.perKill * kills
-    + GOLD_EST.perAssist * assists;
-  return Math.round(Math.max(Number(itemGold) || 0, estimate + (Number(killGoldAdjust) || 0)));
+function updateInventorySink(allPlayers, gameTime) {
+  const sig = allPlayers.map(p => `${p?.championName || ''}:${p?.riotIdGameName || p?.summonerName || ''}`).join('|');
+  // Reset on new match or replay rewind (> 4s backward)
+  if (sig !== inventorySink.rosterSig || gameTime + 4 < inventorySink.lastGameTime) {
+    inventorySink.rosterSig = sig;
+    inventorySink.byPlayer.clear();
+    if (typeof state !== 'undefined' && state.ocr) {
+      state.ocr.itemStacks = {};
+      state.ocr.itemCds = {};
+    }
+  }
+  const dt = inventorySink.lastGameTime >= 0 ? (gameTime - inventorySink.lastGameTime) : 0;
+  inventorySink.lastGameTime = gameTime;
+
+  const sunkOut = new Array(allPlayers.length).fill(0);
+  allPlayers.forEach((p, idx) => {
+    const key = `${idx}:${p?.championName || ''}`;
+    const curCounts = new Map();
+    for (const it of (Array.isArray(p?.items) ? p.items : [])) {
+      const id = Number(it?.itemID ?? it?.id);
+      if (!id) continue;
+      curCounts.set(id, (curCounts.get(id) || 0) + Math.max(1, Number(it?.count || 1)));
+    }
+    let rec = inventorySink.byPlayer.get(key);
+    if (!rec) {
+      rec = { sunkGold: 0, counts: curCounts };
+      inventorySink.byPlayer.set(key, rec);
+    } else if (dt > 0 && dt <= 20) {
+      for (const [id, prevCnt] of rec.counts.entries()) {
+        const nowCnt = curCounts.get(id) || 0;
+        if (nowCnt < prevCnt) {
+          const lost = prevCnt - nowCnt;
+          if (CONSUMABLE_COSTS.has(id)) rec.sunkGold += lost * CONSUMABLE_COSTS.get(id);
+          else if (STARTER_SELL_LOSS.has(id)) rec.sunkGold += lost * STARTER_SELL_LOSS.get(id);
+        }
+      }
+      rec.counts = curCounts;
+    } else {
+      rec.counts = curCounts;
+    }
+    sunkOut[idx] = rec.sunkGold;
+  });
+  return sunkOut;
 }
 
-// Kill gold is not exposed by Live Client Data (only kill counts are). Model
-// the two public adjustments: shutdown gold for a victim on a kill streak,
-// and the reduced base kill gold for a victim on a long death streak.
-const BASE_KILL_GOLD = 300;
-const DEATH_STREAK_KILL_GOLD = [300, 300, 300, 274, 250, 225, 200, 175, 150, 125, 100];
-const KILL_STREAK_SHUTDOWN = [0, 0, 0, 150, 300, 450, 600, 750, 1000];
+function resolveEconomyProfile(raw) {
+  const mode = String(raw?.gameData?.gameMode || 'CLASSIC').toUpperCase();
+  const mapNum = Number(raw?.gameData?.mapNumber || 11);
+  const isAram = mode === 'ARAM' || mode === 'KIWI' || mapNum === 12;
+  if (isAram) {
+    // ARAM/KIWI passive gold + ambient proximity minion gold (~2.0 G/s extra per player
+    // for standing near dying minions without last-hitting). Calibrated against live 14:16
+    // scoreboard (66.5K vs 65.4K).
+    return {
+      isAram: true,
+      start: 1400,
+      passivePerSec: 7.6,
+      passiveStart: 20,
+      csBase: 23.0,
+      csLateBonus: 1.5,
+    };
+  }
+  // Season 2026 Summoner's Rift: minions spawn at 0:30, ambient gold starts at 1:05 (65s)
+  const spawnEv = (raw?.events?.Events || []).find(e => e?.EventName === 'MinionsSpawning' && Number(e.EventTime) > 0);
+  const passiveStart = spawnEv ? Math.max(20, Math.round(Number(spawnEv.EventTime) + 35)) : 65;
+  return {
+    isAram: false,
+    start: 500,
+    passivePerSec: 2.04,
+    passiveStart,
+    csBase: 19.5,
+    csLateBonus: 4.0,
+  };
+}
 
-function computeKillGoldAdjustments(raw, all, gameTime) {
+function supportEarnedBonus(items, gameTime) {
+  if (!Array.isArray(items) || !items.length) return 0;
+  let tier = 0;
+  for (const it of items) {
+    const id = Number(it?.itemID ?? it?.id);
+    if (SUPPORT_TIER3.has(id)) tier = Math.max(tier, 3);
+    else if (SUPPORT_TIER2.has(id)) tier = Math.max(tier, 2);
+    else if (SUPPORT_TIER1.has(id)) tier = Math.max(tier, 1);
+  }
+  if (!tier) return 0;
+  const t = Math.max(0, Number(gameTime) || 0);
+  // items.json keeps goldTotal=400 for all upgraded support items (3866..3877),
+  // hiding the +400G / +800G quest gold plus passive GP10 ticks.
+  if (tier === 1) {
+    const active = Math.max(0, t - 65);
+    return Math.min(395, Math.round(active * 1.1));
+  }
+  if (tier === 2) {
+    const active = Math.max(0, t - 420);
+    return 400 + Math.min(395, Math.round(active * 1.25)) + Math.round(Math.max(0, t - 65) * 0.4);
+  }
+  // Tier 3 completed quest: 800G tribute quest earned + passive 5G/10s (0.5G/s)
+  return 800 + Math.min(700, Math.round(Math.max(0, t - 65) * 0.5));
+}
+
+function avgCsGold(gameTime, profile) {
+  const t = Math.max(0, Number(gameTime) || 0);
+  const ramp = Math.min(1, t / 1500);
+  return profile.csBase + profile.csLateBonus * ramp;
+}
+
+function estimatePlayerGold(player, gameTime, minEarnedFloor, eventEconomy, profile) {
+  const prof = profile || { isAram: false, start: 500, passivePerSec: 2.04, passiveStart: 65, csBase: 19.5, csLateBonus: 4.0 };
+  const t = Math.max(0, Number(gameTime) || 0);
+  const cs = Math.max(0, Number(player?.cs) || 0);
+  const passiveGold = prof.passivePerSec * Math.max(0, t - prof.passiveStart);
+  const csGold = avgCsGold(t, prof) * cs;
+  const combatAndObj = eventEconomy
+    ? (eventEconomy.killGold + eventEconomy.assistGold + eventEconomy.objGold)
+    : (300 * Math.max(0, Number(player?.kills) || 0) + 75 * Math.max(0, Number(player?.assists) || 0));
+  const suppGold = supportEarnedBonus(player?.rawItems || player?.items, t);
+  const estimate = prof.start + passiveGold + csGold + combatAndObj + suppGold;
+  return Math.round(Math.max(Number(minEarnedFloor) || 0, estimate));
+}
+
+// Season 2026 + Patch 14.21+ Gold-Based Bounty & Objective Economy Replay:
+// - Positive bounties accrue +1 per 4G from kills/assists and +1 per 20G from CS
+//   (first 100 bounty gold exempt, max +700G shutdown, suppressed 10-80% when team is behind).
+// - Negative bounties accrue -1 per 4G given away on death (first 50 exempt, floor 100G base kill)
+//   and recover gradually (+1 per 4G K/A, +1 per 10G CS) instead of resetting on 1 kill.
+// - Assists split the actual 50% base kill pool across Assisters.length.
+// - Includes First Blood (+100G), FirstBrick (+300G), Turret tiers, Baron (+300G/player), Elder.
+function simulateEventEconomy(raw, all, gameTime, profile) {
+  const n = all.length;
   const idx = new Map();
-  for (let i = 0; i < all.length; i++) {
+  for (let i = 0; i < n; i++) {
     const p = all[i] || {};
     for (const key of [p.riotIdGameName, p.summonerName, p.riotId]) {
-      if (key) idx.set(String(key).toLowerCase(), i);
+      if (key) idx.set(String(key).trim().toLowerCase(), i);
     }
   }
-  const killStreak = new Array(all.length).fill(0);
-  const deathStreak = new Array(all.length).fill(0);
-  const adjust = new Array(all.length).fill(0);
+  const sideOfIdx = (i) => (all[i]?.team === 'CHAOS' ? 'red' : 'blue');
+  const teamIndices = (side) => {
+    const res = [];
+    for (let i = 0; i < n; i++) if (sideOfIdx(i) === side) res.push(i);
+    return res;
+  };
+
+  const killGold = new Array(n).fill(0);
+  const assistGold = new Array(n).fill(0);
+  const objGold = new Array(n).fill(0);
+  const bountyScore = new Array(n).fill(0);
+  const totalCsGold = all.map(p => Math.max(0, Number(p?.scores?.creepScore || 0)) * avgCsGold(gameTime, profile));
+
+  let prevT = 0;
+  const advanceFarmBounty = (toTime) => {
+    if (gameTime <= 1 || toTime <= prevT) return;
+    const frac = Math.min(1, (toTime - prevT) / Math.max(1, gameTime));
+    prevT = toTime;
+    for (let i = 0; i < n; i++) {
+      const dCs = totalCsGold[i] * frac;
+      if (dCs <= 0) continue;
+      if (bountyScore[i] < 0) {
+        // Recovering negative bounty: +1 per 10G farmed
+        const rec = dCs / 10;
+        if (bountyScore[i] + rec <= 0) {
+          bountyScore[i] += rec;
+        } else {
+          const remGold = (bountyScore[i] + rec) * 10;
+          bountyScore[i] = remGold / 20;
+        }
+      } else {
+        // Positive state: +1 per 20G farmed
+        bountyScore[i] += dCs / 20;
+      }
+    }
+  };
+
+  const teamRunningGold = (side, atT) => {
+    const members = teamIndices(side);
+    const frac = gameTime > 0 ? Math.min(1, atT / gameTime) : 0;
+    let sum = 0;
+    for (const i of members) {
+      sum += profile.start + totalCsGold[i] * frac + killGold[i] + assistGold[i] + objGold[i];
+    }
+    return sum;
+  };
+
+  const seenEventIds = new Set();
+  const seenTurrets = new Set();
+  let firstBloodDone = false;
+  let firstBrickPending = false;
+  let firstBrickKiller = null;
+
   const events = (raw?.events?.Events || [])
-    .filter(e => e?.EventName === 'ChampionKill' && Number(e.EventTime || 0) <= gameTime + 0.5)
+    .filter(e => {
+      if (!e || typeof e !== 'object') return false;
+      const t = Number(e.EventTime || 0);
+      if (gameTime > 0 && t > gameTime + 0.5) return false;
+      if (e.EventID != null) {
+        if (seenEventIds.has(e.EventID)) return false;
+        seenEventIds.add(e.EventID);
+      }
+      return true;
+    })
     .sort((a, b) => Number(a.EventTime || 0) - Number(b.EventTime || 0));
 
+  // Replay API emits duplicate events with DIFFERENT EventIDs and small
+  // timestamp jitter (e.g. 134.63s vs 134.67s). Deduplicate semantically!
+  const recentKills = [];
+  const seenObjectives = new Set();
+  const killCountCredited = new Array(n).fill(0);
+  const assistCountCredited = new Array(n).fill(0);
+  const maxKillsByPlayer = all.map(p => Math.max(0, Number(p?.scores?.kills || 0)));
+  const maxAssistsByPlayer = all.map(p => Math.max(0, Number(p?.scores?.assists || 0)));
+
   for (const ev of events) {
-    const ki = idx.get(String(ev.KillerName || '').toLowerCase());
-    const vi = idx.get(String(ev.VictimName || '').toLowerCase());
-    if (vi != null) {
-      const base = DEATH_STREAK_KILL_GOLD[Math.min(deathStreak[vi], DEATH_STREAK_KILL_GOLD.length - 1)];
-      const shutdown = KILL_STREAK_SHUTDOWN[Math.min(killStreak[vi], KILL_STREAK_SHUTDOWN.length - 1)];
-      if (ki != null) adjust[ki] += base + shutdown - BASE_KILL_GOLD;
+    const t = Math.max(0, Number(ev.EventTime || 0));
+    advanceFarmBounty(t);
+    const type = ev.EventName;
+    const ki = ev.KillerName ? idx.get(String(ev.KillerName).trim().toLowerCase()) : undefined;
+    const assisters = Array.isArray(ev.Assisters)
+      ? ev.Assisters.map(a => idx.get(String(a || '').trim().toLowerCase())).filter(x => x != null)
+      : [];
+
+    if (type === 'FirstBlood') {
+      const fbName = ev.Recipient || ev.KillerName;
+      const fbIdx = fbName ? idx.get(String(fbName).trim().toLowerCase()) : undefined;
+      if (!firstBloodDone && fbIdx != null) {
+        killGold[fbIdx] += 100;
+        bountyScore[fbIdx] += 100 / 4;
+        firstBloodDone = true;
+      }
+      continue;
     }
-    if (ki != null) { killStreak[ki]++; deathStreak[ki] = 0; }
-    if (vi != null) { killStreak[vi] = 0; deathStreak[vi]++; }
+
+    if (type === 'ChampionKill') {
+      const vi = ev.VictimName ? idx.get(String(ev.VictimName).trim().toLowerCase()) : undefined;
+      const kKey = String(ev.KillerName || '').trim().toLowerCase();
+      const vKey = String(ev.VictimName || '').trim().toLowerCase();
+      // Ignore duplicate ChampionKill for same (Killer, Victim) within 2.5s
+      if (recentKills.some(rk => rk.k === kKey && rk.v === vKey && Math.abs(t - rk.t) <= 2.5)) {
+        continue;
+      }
+      recentKills.push({ k: kKey, v: vKey, t });
+      // Hard cap against scoreboard kill count so bogus replay events can never double-pay
+      if (ki != null && maxKillsByPlayer[ki] > 0 && killCountCredited[ki] >= maxKillsByPlayer[ki]) {
+        continue;
+      }
+      let baseKill = 300;
+      let shutdown = 0;
+
+      if (vi != null) {
+        if (bountyScore[vi] >= 0) {
+          let rawPos = Math.max(0, bountyScore[vi] - 100);
+          if (rawPos > 0) {
+            const vSide = sideOfIdx(vi);
+            const eSide = vSide === 'blue' ? 'red' : 'blue';
+            const deficit = teamRunningGold(eSide, t) - teamRunningGold(vSide, t);
+            if (deficit > 1500) {
+              // Objective-bounty team deficit suppression (10% up to 80%)
+              const redFactor = Math.min(0.80, 0.10 + ((deficit - 1500) / 7500) * 0.70);
+              rawPos *= (1 - redFactor);
+            }
+            shutdown = Math.min(700, Math.floor(rawPos / 50) * 50);
+          }
+        } else {
+          const neg = Math.max(0, -bountyScore[vi] - 50);
+          baseKill = Math.max(100, Math.round(300 - neg));
+        }
+      }
+
+      let fbBonus = 0;
+      if (!firstBloodDone) {
+        fbBonus = 100;
+        firstBloodDone = true;
+      }
+
+      const assistPool = assisters.length > 0 ? Math.min(150, Math.round(baseKill * 0.5)) : 0;
+      if (ki != null) {
+        const earned = baseKill + shutdown + fbBonus;
+        killGold[ki] += earned;
+        bountyScore[ki] += earned / 4;
+        killCountCredited[ki]++;
+      }
+      if (assisters.length > 0) {
+        const share = assistPool / assisters.length;
+        for (const ai of assisters) {
+          if (maxAssistsByPlayer[ai] > 0 && assistCountCredited[ai] >= maxAssistsByPlayer[ai]) continue;
+          assistGold[ai] += share;
+          bountyScore[ai] += share / 4;
+          assistCountCredited[ai]++;
+        }
+      }
+      if (vi != null) {
+        const givenAway = baseKill + assistPool;
+        if (bountyScore[vi] > 0) bountyScore[vi] = 0;
+        else bountyScore[vi] -= givenAway / 4;
+      }
+    } else if (type === 'FirstBrick') {
+      if (seenObjectives.has('FirstBrick')) continue;
+      seenObjectives.add('FirstBrick');
+      if (ki != null) {
+        objGold[ki] += 300;
+      } else {
+        firstBrickPending = true;
+        firstBrickKiller = ev.KillerName || null;
+      }
+    } else if (type === 'TurretKilled') {
+      const tur = String(ev.TurretKilled || '').trim();
+      if (tur) {
+        if (seenTurrets.has(tur)) continue;
+        seenTurrets.add(tur);
+      }
+      const low = tur.toLowerCase();
+      let scoringSide = null;
+      if (low.includes('t200') || low.includes('chaos')) scoringSide = 'blue';
+      else if (low.includes('t100') || low.includes('order')) scoringSide = 'red';
+      else if (ki != null) scoringSide = sideOfIdx(ki);
+
+      if (scoringSide) {
+        const members = teamIndices(scoringSide);
+        // Global turret gold: 50G per teammate
+        for (const m of members) objGold[m] += 50;
+        // Local turret + remaining plate pool
+        let localPool = 250;
+        if (low.includes('_02_') || low.includes('_c_04_') || low.includes('inner')) localPool = 425;
+        else if (low.includes('_01_') || low.includes('_c_03_') || low.includes('inhib')) localPool = 375;
+        else if (low.includes('_03_') || low.includes('outer')) localPool = t < 900 ? 430 : 250;
+
+        if (firstBrickPending) {
+          localPool += 300;
+          firstBrickPending = false;
+        }
+        const participants = [...new Set([ki, ...assisters].filter(x => x != null && sideOfIdx(x) === scoringSide))];
+        if (participants.length > 0) {
+          const share = localPool / participants.length;
+          for (const pi of participants) objGold[pi] += share;
+        } else if (members.length > 0) {
+          // Minion killed turret with no credited champion: conservative spread
+          for (const m of members) objGold[m] += 30;
+        }
+      }
+    } else if (type === 'BaronKill') {
+      const ok = `Baron:${Math.round(t / 5)}`;
+      if (seenObjectives.has(ok)) continue;
+      seenObjectives.add(ok);
+      const side = ki != null ? sideOfIdx(ki) : null;
+      if (side) {
+        for (const m of teamIndices(side)) objGold[m] += 300;
+        if (ki != null) objGold[ki] += 25;
+      }
+    } else if (type === 'DragonKill') {
+      const el = normDragon(ev.DragonType);
+      const ok = `Dragon:${el}:${Math.round(t / 5)}`;
+      if (seenObjectives.has(ok)) continue;
+      seenObjectives.add(ok);
+      const side = ki != null ? sideOfIdx(ki) : null;
+      if (el === 'elder' && side) {
+        for (const m of teamIndices(side)) objGold[m] += 100;
+      }
+      if (ki != null) objGold[ki] += 25;
+    } else if (type === 'HeraldKill') {
+      const ok = `Herald:${Math.round(t / 5)}`;
+      if (seenObjectives.has(ok)) continue;
+      seenObjectives.add(ok);
+      if (ki != null) objGold[ki] += 100;
+    }
   }
-  return adjust;
+
+  advanceFarmBounty(gameTime);
+
+  return all.map((_, i) => {
+    const rawPos = bountyScore[i] >= 0 ? Math.max(0, bountyScore[i] - 100) : 0;
+    const activeBounty = rawPos >= 150 ? Math.min(700, Math.floor(rawPos / 50) * 50) : 0;
+    return {
+      killGold: Math.round(killGold[i]),
+      assistGold: Math.round(assistGold[i]),
+      objGold: Math.round(objGold[i]),
+      activeBounty,
+    };
+  });
+}
+
+// Reconcile 5 players' estimated gold against OCR Top-Bar team gold (when fresh)
+// so hidden income (turret plates, First Strike, Cash Back, Draven/Pyke passives,
+// pocket unspent gold) matches the exact team total while respecting item floors.
+function anchorTeamPlayersGold(teamPlayers, topBarTeamGold) {
+  if (!Array.isArray(teamPlayers) || !teamPlayers.length) return [];
+  const rawList = teamPlayers.map(p => Number(p.rawEstimatedGold) || 0);
+  const floorList = teamPlayers.map(p => Number(p.minEarnedFloor) || 0);
+  const sumRaw = rawList.reduce((a, b) => a + b, 0);
+  const sumFloor = floorList.reduce((a, b) => a + b, 0);
+
+  if (!(typeof topBarTeamGold === 'number' && Number.isFinite(topBarTeamGold) && topBarTeamGold >= 1500)) {
+    return rawList.map(v => Math.round(v));
+  }
+  // Reject wildly implausible OCR top-bar reads (e.g. < 75% of items already worn)
+  if (sumFloor > 0 && topBarTeamGold < sumFloor * 0.75) {
+    return rawList.map(v => Math.round(v));
+  }
+
+  const residual = topBarTeamGold - sumRaw;
+  if (Math.abs(residual) < 25) return rawList.map(v => Math.round(v));
+
+  const weights = teamPlayers.map(p => {
+    const champKey = String(p.champion || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const hasGoldRune = p.runes?.keystoneId === 8369 || p.runes?.secondaryId === 8300;
+    const mult = (GOLD_GEN_CHAMPS.has(champKey) ? 1.22 : 1.0) * (hasGoldRune ? 1.10 : 1.0);
+    const activity = 150 + (Number(p.cs) || 0) * 18 + (Number(p.kills) || 0) * 260 + (Number(p.assists) || 0) * 75;
+    return activity * mult;
+  });
+  const sumW = weights.reduce((a, b) => a + b, 0) || 1;
+
+  if (residual >= 0) {
+    return rawList.map((v, i) => Math.round(v + residual * (weights[i] / sumW)));
+  }
+
+  // Negative residual: pull down inside each player's (raw - floor) slack first
+  const slacks = rawList.map((v, i) => Math.max(0, v - floorList[i]));
+  const sumSlack = slacks.reduce((a, b) => a + b, 0);
+  if (topBarTeamGold >= sumFloor && sumSlack > 0) {
+    const keepRatio = (topBarTeamGold - sumFloor) / sumSlack;
+    return floorList.map((fl, i) => Math.round(fl + slacks[i] * keepRatio));
+  }
+  return rawList.map((v, i) => Math.max(0, Math.round(v + residual * (weights[i] / sumW))));
 }
 
 const demoFixture = readJsonSafe(DEMO_FIXTURE, null);
@@ -254,6 +688,8 @@ const state = {
     playerGoldRed: [],
     csBlue: [],
     csRed: [],
+    itemStacks: {},  // key `${idx}:${slot}` -> { value, at }
+    itemCds: {},     // key `${idx}:${slot}` -> { cd, progress, at }
     blueKills: null,
     redKills: null,
     gameClock: null,   // "17:30"
@@ -332,14 +768,14 @@ function resolveRunes(runesObj) {
 const CHAMP_RESOURCE_FALLBACK = {
   // No resource (ẩn thanh phụ)
   garen: 'none', riven: 'none', katarina: 'none', aatrox: 'none',
-  mordekaiser: 'none', zac: 'none', briar: 'none', draven: 'none',
+  mordekaiser: 'none', zac: 'none', briar: 'none',
   viego: 'none', belveth: 'none', drmundo: 'none', vladimir: 'none',
   // Energy (vàng)
   leesin: 'energy', zed: 'energy', akali: 'energy', shen: 'energy',
   kennen: 'energy', ambessa: 'energy',
   // Fury / Rage / Heat / Ferocity (cam-đỏ)
   tryndamere: 'fury', renekton: 'fury', rumble: 'fury', shyvana: 'fury',
-  kled: 'fury', gnar: 'fury', rengar: 'fury',
+  kled: 'fury', gnar: 'fury', rengar: 'fury', reksai: 'fury',
   // White / Grit / Flow / Shield
   sett: 'white', yasuo: 'white', yone: 'white',
 };
@@ -353,7 +789,9 @@ function resolveManaKind(player) {
   if (raw === 'MANA') return 'mana';
   const champKey = String(player?.championName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (CHAMP_RESOURCE_FALLBACK[champKey]) return CHAMP_RESOURCE_FALLBACK[champKey];
-  return Number(player?.resourceMax) > 0 ? 'mana' : 'none';
+  // Live Client API omits resourceType/resourceMax on spectator allPlayers;
+  // default to 'mana' since most champions not listed above use mana.
+  return 'mana';
 }
 
 // Cache startGoldDiff per live Baron/Elder event so goldGain actually grows during the buff
@@ -374,8 +812,11 @@ function parseAllGameData(raw, mode) {
   const all = Array.isArray(raw?.allPlayers) ? raw.allPlayers : [];
   const blueRaw = all.filter(p => p.team === 'ORDER').slice(0, 5);
   const redRaw = all.filter(p => p.team === 'CHAOS').slice(0, 5);
+  const orderedRaw = [...blueRaw, ...redRaw];
   const gameTime = Math.max(0, Number(raw?.gameData?.gameTime || 0));
-  const killGoldAdjust = computeKillGoldAdjustments(raw, all, gameTime);
+  const econProfile = resolveEconomyProfile(raw);
+  const eventEcon = simulateEventEconomy(raw, orderedRaw, gameTime, econProfile);
+  const sunkGoldList = updateInventorySink(orderedRaw, gameTime);
   // Live Client API only exposes current health/resource for activePlayer.
   // allPlayers has no maxHealth/currentHealth/resourceValue/resourceMax.
   const active = raw?.activePlayer || null;
@@ -392,27 +833,41 @@ function parseAllGameData(raw, mode) {
     const mainItems = items.filter(it => Number(it.slot) < 6).slice(0, 6);
     const trinket = items.find(it => Number(it.slot) === 6) || null;
     const trinketId = trinket?.itemID || DEFAULT_TRINKETS[idx % 5];
-    const gold = Number(p.currentGold || 0) + itemGoldSum(items);
-      const stats = isActive(p) ? activeStats : null;
-      const maxHealth = Number(stats?.maxHealth ?? p.maxHealth);
-      const currentHealth = Number(stats?.currentHealth ?? p.currentHealth);
-      const resourceType = stats?.resourceType ?? p.resourceType;
-      const resourceMax = Number(stats?.resourceMax ?? p.resourceMax);
-      const resourceValue = Number(stats?.resourceValue ?? p.resourceValue);
-      const manaKind = resolveManaKind({ ...p, resourceType, resourceMax });
-      const hp = maxHealth > 0 ? Math.max(0, Math.min(1, currentHealth / maxHealth)) : null;
-      const mana = (manaKind !== 'none' && resourceMax > 0)
-        ? Math.max(0, Math.min(1, resourceValue / resourceMax))
-        : null;
+    const currentPocket = Math.max(0, Number(p.currentGold || 0));
+    const itemValue = itemGoldSum(items, { excludeFree: false });
+    const paidItems = itemGoldSum(items, { excludeFree: true });
+    const minEarnedFloor = currentPocket + paidItems + (sunkGoldList[idx] || 0);
+    const econ = eventEcon[idx] || { killGold: 0, assistGold: 0, objGold: 0, activeBounty: 0 };
+    const rawEst = estimatePlayerGold(
+      { cs: Number(p.scores?.creepScore || 0), kills: Number(p.scores?.kills || 0), assists: Number(p.scores?.assists || 0), rawItems: items },
+      gameTime,
+      minEarnedFloor,
+      econ,
+      econProfile
+    );
+    const gold = Math.max(currentPocket + itemValue, rawEst);
+    const stats = isActive(p) ? activeStats : null;
+    const maxHealth = Number(stats?.maxHealth ?? p.maxHealth);
+    const currentHealth = Number(stats?.currentHealth ?? p.currentHealth);
+    const resourceType = stats?.resourceType ?? p.resourceType;
+    const resourceMax = Number(stats?.resourceMax ?? p.resourceMax);
+    const resourceValue = Number(stats?.resourceValue ?? p.resourceValue);
+    const manaKind = resolveManaKind({ ...p, resourceType, resourceMax });
+    const isDead = !!p.isDead;
+    const hp = isDead ? 0 : (maxHealth > 0 ? Math.max(0, Math.min(1, currentHealth / maxHealth)) : null);
+    const mana = (manaKind !== 'none')
+      ? (isDead ? 0 : (resourceMax > 0 ? Math.max(0, Math.min(1, resourceValue / resourceMax)) : null))
+      : null;
     return {
       idx,
       side: p.team === 'CHAOS' ? 'red' : 'blue',
+      position: String(p.position || ''),
       name: p.riotIdGameName || p.summonerName || `P${idx + 1}`,
       champion: p.championName || '',
       champIcon: resolveChampIcon(p.championName),
       ultIcon: resolveUltIcon(p.championName),
       level: Number(p.level || 1),
-      isDead: !!p.isDead,
+      isDead,
       respawnTimer: Number(p.respawnTimer || 0),
       kills: Number(p.scores?.kills || 0),
       deaths: Number(p.scores?.deaths || 0),
@@ -420,7 +875,11 @@ function parseAllGameData(raw, mode) {
       cs: Number(p.scores?.creepScore || 0),
       wardScore: Math.round(Number(p.scores?.wardScore || 0)),
       gold,
-      killGoldAdjust: killGoldAdjust[idx] || 0,
+      minEarnedFloor,
+      eventEcon: econ,
+      econProfile,
+      bounty: econ.activeBounty || 0,
+      rawItems: items,
       hp,
       mana,
       manaKind,
@@ -430,7 +889,31 @@ function parseAllGameData(raw, mode) {
         resolveSpellIcon(p.summonerSpells?.summonerSpellOne),
         resolveSpellIcon(p.summonerSpells?.summonerSpellTwo),
       ].filter(Boolean),
-      items: mainItems.map(it => ({ id: it.itemID, icon: `/game-data/icons/items/${it.itemID}.png`, name: it.displayName || '' })),
+      items: (() => {
+        const mapped = mainItems.map(it => {
+          const itemId = Number(it.itemID);
+          const price = ITEM_GOLD.has(itemId) ? ITEM_GOLD.get(itemId) : Math.max(0, Number(it.price || 0));
+          return {
+            id: it.itemID,
+            slot: Number(it.slot),
+            price,
+            icon: `/game-data/icons/items/${it.itemID}.png`,
+            name: it.displayName || '',
+            count: Math.max(1, Number(it.count || 1)),
+            consumable: !!it.consumable,
+            stackable: STACKABLE_ITEMS.has(itemId),
+            active: ACTIVE_ITEMS.has(itemId),
+          };
+        });
+        // LoL Spectator's bottom Items tab packs items toward the center sorted
+        // by goldTotal descending (most expensive item closest to KDA/CS).
+        const byPrice = [...mapped].sort((a, b) => (b.price - a.price) || (a.slot - b.slot));
+        const isBlue = p.team !== 'CHAOS';
+        byPrice.forEach((item, rank) => {
+          item.displayCol = isBlue ? (5 - rank) : rank;
+        });
+        return mapped;
+      })(),
       trinket: { id: trinketId, icon: `/game-data/icons/items/${trinketId}.png` },
     };
   };
@@ -576,8 +1059,8 @@ function buildPublicState() {
   const now = Date.now();
   const ocrFresh = state.ocr.updatedAt > 0 && (now - state.ocr.updatedAt) <= OCR_TTL_MS;
   const barsFresh = state.ocr.barsAt > 0 && (now - state.ocr.barsAt) <= BARS_TTL_MS;
-  const goldBlueFresh = state.ocr.goldBlueAt > 0 && (now - state.ocr.goldBlueAt) <= OCR_TTL_MS;
-  const goldRedFresh = state.ocr.goldRedAt > 0 && (now - state.ocr.goldRedAt) <= OCR_TTL_MS;
+  const goldBlueFresh = state.ocr.goldBlueAt > 0 && (now - state.ocr.goldBlueAt) <= GOLD_TTL_MS;
+  const goldRedFresh = state.ocr.goldRedAt > 0 && (now - state.ocr.goldRedAt) <= GOLD_TTL_MS;
   const tableFresh = state.ocr.tableAt > 0 && (now - state.ocr.tableAt) <= TABLE_TTL_MS;
   const live = state.live;
   // Some ARAM/live feeds expose creepScore in rounded blocks of 10. Treat the
@@ -586,8 +1069,19 @@ function buildPublicState() {
     live.players.some(p => Number.isFinite(p?.cs) && p.cs > 0 && p.cs % 10 !== 0);
   const me = state.manualEvents;
 
-  const blueGold = (goldBlueFresh && state.ocr.goldBlue != null) ? state.ocr.goldBlue : live.blueGold;
-  const redGold = (goldRedFresh && state.ocr.goldRed != null) ? state.ocr.goldRed : live.redGold;
+  // Guard Top-Bar OCR gold against impossible misreads:
+  //   - Low : e.g. 21.3K read as 11.3K (< 75% of items already worn)
+  //   - High: e.g. 16.6K read as 166K  (> 1.75x estimated team gold)
+  const floorBlueSum = (live.players || []).slice(0, 5).reduce((s, p) => s + (Number(p?.minEarnedFloor) || 0), 0);
+  const floorRedSum = (live.players || []).slice(5, 10).reduce((s, p) => s + (Number(p?.minEarnedFloor) || 0), 0);
+  const validOcrBlue = goldBlueFresh && state.ocr.goldBlue != null
+    && (floorBlueSum === 0 || state.ocr.goldBlue >= floorBlueSum * 0.75)
+    && (live.blueGold <= 0 || state.ocr.goldBlue <= live.blueGold * 1.75);
+  const validOcrRed = goldRedFresh && state.ocr.goldRed != null
+    && (floorRedSum === 0 || state.ocr.goldRed >= floorRedSum * 0.75)
+    && (live.redGold <= 0 || state.ocr.goldRed <= live.redGold * 1.75);
+  const blueGold = validOcrBlue ? state.ocr.goldBlue : live.blueGold;
+  const redGold = validOcrRed ? state.ocr.goldRed : live.redGold;
   /* numbers read from the game HUD (OCR) take priority while the feed is fresh */
   const blueKills = (ocrFresh && state.ocr.blueKills != null) ? state.ocr.blueKills : live.blueKills;
   const redKills = (ocrFresh && state.ocr.redKills != null) ? state.ocr.redKills : live.redKills;
@@ -612,12 +1106,12 @@ function buildPublicState() {
   const baron = makePowerplay(me.baron || live.baron);
   const elder = makePowerplay(me.elder || live.elder);
 
-  const players = Array.from({ length: 10 }, (_, i) => {
+  const rawPlayers = Array.from({ length: 10 }, (_, i) => {
     const base = live.players[i] || {
       idx: i, side: i < 5 ? 'blue' : 'red', name: `Player ${i + 1}`,
       champion: '', champIcon: '', ultIcon: '', level: 1, isDead: false, respawnTimer: 0,
       kills: 0, deaths: 0, assists: 0, cs: 0, gold: 0,
-      killGoldAdjust: 0,
+      minEarnedFloor: 0, eventEcon: null, econProfile: null, bounty: 0, rawItems: [],
       hp: null, mana: null, manaKind: 'none', ultReady: null, runes: null, spells: [], items: [], trinket: null,
     };
     const bar = barsFresh ? (state.ocr.bars[i] || null) : null;
@@ -627,15 +1121,42 @@ function buildPublicState() {
     const tableGold = tableFresh && typeof rawTableGold === 'number' ? rawTableGold : null;
     const tableCs = tableFresh && typeof rawTableCs === 'number' ? rawTableCs : null;
     const cs = tableFresh && tableCs != null && !apiCsReal ? tableCs : base.cs;
-    const estimatedGold = estimatePlayerGold({ ...base, cs }, live.gameTime, base.gold, base.killGoldAdjust || 0);
+    const rawEstimatedGold = estimatePlayerGold(
+      { ...base, cs },
+      live.gameTime,
+      base.minEarnedFloor ?? base.gold,
+      base.eventEcon,
+      base.econProfile
+    );
+    // When Live API reports the champion is dead, force HP/resource to 0 so a
+    // greyed-out portrait or respawn overlay never causes health bar flicker.
+    const isDead = !!base.isDead;
+    const resolvedHp = isDead ? 0 : (bar && typeof bar.hp === 'number' ? bar.hp : base.hp);
+    const resolvedMana = manaKind === 'none'
+      ? null
+      : (isDead ? 0 : (bar && typeof bar.mana === 'number' ? bar.mana : base.mana));
     return {
       ...base,
-      gold: tableFresh && tableGold != null ? tableGold : estimatedGold,
-      estimatedGold,
+      items: (base.items || []).map(it => {
+        const key = `${i}:${it.slot}`;
+        const stRec = state.ocr.itemStacks?.[key];
+        const cdRec = state.ocr.itemCds?.[key];
+        const stackFresh = stRec && (now - stRec.at) <= 12000;
+        const cdFresh = cdRec && (now - cdRec.at) <= 4000;
+        return {
+          ...it,
+          stacks: it.stackable && stackFresh ? stRec.value : null,
+          cd: it.active && cdFresh ? cdRec.cd : null,
+          cdProgress: it.active && cdFresh ? cdRec.progress : null,
+        };
+      }),
+      tableGold,
+      rawEstimatedGold,
+      minEarnedFloor: base.minEarnedFloor ?? 0,
       // Live Client API is authoritative while it has a real CS value; OCR is the fallback.
       cs,
-      hp: bar && typeof bar.hp === 'number' ? bar.hp : base.hp,
-      mana: bar && typeof bar.mana === 'number' ? bar.mana : (manaKind === 'none' ? null : base.mana),
+      hp: resolvedHp,
+      mana: resolvedMana,
       manaKind,
       // Before level 6 champions don't have an ultimate yet (visually locked/cd).
       ultReady: Number(base.level) > 0 && Number(base.level) < 6
@@ -650,18 +1171,29 @@ function buildPublicState() {
     };
   });
 
-  // Lane gold differences (Blue - Red for each of 5 roles)
-  const tableLaneDiffs = tableFresh
-    ? Array.from({ length: 5 }, (_, i) => {
-      const blue = state.ocr.playerGoldBlue[i];
-      const red = state.ocr.playerGoldRed[i];
-      return typeof blue === 'number' && typeof red === 'number' ? blue - red : null;
-    })
-    : [null, null, null, null, null];
-  const laneDiffsEstimated = tableLaneDiffs.some(v => v === null);
-  const laneDiffs = tableLaneDiffs.map((v, i) => v !== null
-    ? Math.round(v)
-    : Math.round((players[i]?.estimatedGold || 0) - (players[i + 5]?.estimatedGold || 0)));
+  // Tier 3: Reconcile per-player estimates with OCR Top-Bar team gold when fresh & plausible
+  const topBlueAnchor = validOcrBlue ? state.ocr.goldBlue : null;
+  const topRedAnchor = validOcrRed ? state.ocr.goldRed : null;
+  const anchoredBlue = anchorTeamPlayersGold(rawPlayers.slice(0, 5), topBlueAnchor);
+  const anchoredRed = anchorTeamPlayersGold(rawPlayers.slice(5, 10), topRedAnchor);
+
+  const players = rawPlayers.map((p, i) => {
+    const estimatedGold = i < 5 ? anchoredBlue[i] : anchoredRed[i - 5];
+    const { tableGold, rawEstimatedGold, rawItems, eventEcon, econProfile, ...clean } = p;
+    return {
+      ...clean,
+      // Always use Season 2026 estimated gold (anchored to Top-Bar OCR team gold when fresh)
+      // so the Spectator scoreboard can stay on the Items tab permanently.
+      gold: estimatedGold,
+      estimatedGold,
+    };
+  });
+
+  // Lane gold differences (Blue - Red for each of 5 roles) always use estimated gold
+  const laneDiffsEstimated = true;
+  const laneDiffs = Array.from({ length: 5 }, (_, i) =>
+    Math.round((players[i]?.estimatedGold || 0) - (players[i + 5]?.estimatedGold || 0))
+  );
 
   return {
     updatedAt: now,
@@ -701,14 +1233,28 @@ function buildPublicState() {
   };
 }
 
-// SSE clients
+// SSE clients (throttled so high-rate OCR posts never starve the browser UI)
 const sseClients = new Set();
-function broadcast() {
+let lastBroadcastAt = 0;
+let broadcastTimer = null;
+function flushBroadcast() {
+  broadcastTimer = null;
   if (!sseClients.size) return;
+  lastBroadcastAt = Date.now();
   const payload = `event: state\ndata: ${JSON.stringify(buildPublicState())}\n\n`;
   for (const res of sseClients) {
     try { res.write(payload); } catch { sseClients.delete(res); }
   }
+}
+function broadcast(immediate = false) {
+  if (!sseClients.size) return;
+  if (immediate) {
+    if (broadcastTimer) { clearTimeout(broadcastTimer); broadcastTimer = null; }
+    return flushBroadcast();
+  }
+  const wait = 100 - (Date.now() - lastBroadcastAt);
+  if (wait <= 0) flushBroadcast();
+  else if (!broadcastTimer) broadcastTimer = setTimeout(flushBroadcast, wait);
 }
 
 function sendJson(res, code, data) {
@@ -888,16 +1434,59 @@ const server = http.createServer(async (req, res) => {
     if (num(body.goldRed)) { state.ocr.goldRed = Math.round(body.goldRed); state.ocr.goldRedAt = Date.now(); }
     const arr5 = (v) => Array.isArray(v) && v.length === 5 &&
       v.every(n => n === null || (typeof n === 'number' && Number.isFinite(n) && n >= 0 && n < 1e7));
-    if (arr5(body.playerGoldBlue) && arr5(body.playerGoldRed) && arr5(body.csBlue) && arr5(body.csRed)) {
-      state.ocr.playerGoldBlue = body.playerGoldBlue.map(v => v == null ? null : Math.round(v));
-      state.ocr.playerGoldRed = body.playerGoldRed.map(v => v == null ? null : Math.round(v));
-      state.ocr.csBlue = body.csBlue.map(v => v == null ? null : Math.round(v));
-      state.ocr.csRed = body.csRed.map(v => v == null ? null : Math.round(v));
+    const hasPg = arr5(body.playerGoldBlue) && arr5(body.playerGoldRed);
+    const hasCs = arr5(body.csBlue) && arr5(body.csRed);
+    if (hasPg || hasCs) {
+      if (hasPg) {
+        state.ocr.playerGoldBlue = body.playerGoldBlue.map(v => v == null ? null : Math.round(v));
+        state.ocr.playerGoldRed = body.playerGoldRed.map(v => v == null ? null : Math.round(v));
+      } else {
+        state.ocr.playerGoldBlue = [null, null, null, null, null];
+        state.ocr.playerGoldRed = [null, null, null, null, null];
+      }
+      if (hasCs) {
+        state.ocr.csBlue = body.csBlue.map(v => v == null ? null : Math.round(v));
+        state.ocr.csRed = body.csRed.map(v => v == null ? null : Math.round(v));
+      }
       state.ocr.tableAt = Date.now();
     }
     if (num(body.blueKills) && Number.isInteger(body.blueKills)) state.ocr.blueKills = body.blueKills;
     if (num(body.redKills) && Number.isInteger(body.redKills)) state.ocr.redKills = body.redKills;
     if (typeof body.gameClock === 'string' && /^\d{1,3}:\d{2}$/.test(body.gameClock)) state.ocr.gameClock = body.gameClock;
+    const nowTs = Date.now();
+    if (Array.isArray(body.itemStacks)) {
+      for (const entry of body.itemStacks) {
+        const idx = Number(entry?.idx), slot = Number(entry?.slot), val = Number(entry?.stacks);
+        if (!Number.isInteger(idx) || idx < 0 || idx > 9) continue;
+        if (!Number.isInteger(slot) || slot < 0 || slot > 5) continue;
+        if (!Number.isFinite(val) || val < 0 || val > 99999) continue;
+        const pItem = state.live.players?.[idx]?.items?.find(x => Number(x.slot) === slot);
+        const itemId = Number(pItem?.id || 0);
+        // Heartsteel stacks are always >= 10 once stacked; ignore stray single-digit noise
+        if (itemId === 3084 && val > 0 && val < 10) continue;
+        const key = `${idx}:${slot}`;
+        const prev = state.ocr.itemStacks[key];
+        const isMono = MONOTONIC_STACK_ITEMS.has(itemId);
+        // Keep high-water mark for monotonic stack items (only overwrite if higher or stale > 45s)
+        if (isMono && prev && (nowTs - prev.at) <= 45000 && val < prev.value) {
+          prev.at = nowTs;
+          continue;
+        }
+        state.ocr.itemStacks[key] = { value: Math.round(val), at: nowTs };
+      }
+    }
+    if (Array.isArray(body.itemCds)) {
+      for (const entry of body.itemCds) {
+        const idx = Number(entry?.idx), slot = Number(entry?.slot);
+        if (!Number.isInteger(idx) || idx < 0 || idx > 9) continue;
+        if (!Number.isInteger(slot) || slot < 0 || slot > 5) continue;
+        if (typeof entry?.cd !== 'boolean') continue;
+        const prog = typeof entry?.progress === 'number' && Number.isFinite(entry.progress)
+          ? Math.max(0, Math.min(1, entry.progress))
+          : (entry.cd ? 0 : 1);
+        state.ocr.itemCds[`${idx}:${slot}`] = { cd: entry.cd, progress: prog, at: nowTs };
+      }
+    }
     broadcast();
     return sendJson(res, 200, { ok: true, count: (hasBars ? bars : state.ocr.bars).length });
   }

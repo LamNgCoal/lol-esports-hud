@@ -94,6 +94,10 @@
     $('towers-red').textContent = s.towersRed ?? 0;
     $('gold-blue').textContent = fmtK(s.blueGold);
     $('gold-red').textContent = fmtK(s.redGold);
+    const goldDiff = Math.round((Number(s.blueGold) || 0) - (Number(s.redGold) || 0));
+    const gdb = $('gold-diff-blue'), gdr = $('gold-diff-red');
+    if (gdb) gdb.textContent = goldDiff >= 100 ? `+${fmtK(goldDiff)}` : '';
+    if (gdr) gdr.textContent = goldDiff <= -100 ? `+${fmtK(-goldDiff)}` : '';
     $('game-clock').textContent = s.gameClockText || fmtClock(s.gameTime);
     $('grubs-blue').textContent = s.grubsBlue ?? 0;
     $('grubs-red').textContent = s.grubsRed ?? 0;
@@ -165,27 +169,48 @@
     lastRosterSig = sig;
 
     const renderRow = p => {
-      const items = Array.isArray(p.items) ? p.items.slice(0, 6) : [];
+      const rawItems = Array.isArray(p.items) ? p.items.slice(0, 6) : [];
+      // Match LoL Spectator's bottom Items tab order (most expensive closest to portrait/center)
+      const items = [...rawItems].sort((a, b) => ((Number(a?.price) || 0) - (Number(b?.price) || 0)) || ((Number(b?.slot) || 0) - (Number(a?.slot) || 0)));
       // Empty slots on outer side so filled items sit snugly next to the spells/portrait (matching reference)
       const pad = 6 - items.length;
       const itemSlots = Array.from({ length: 6 }, (_, i) => {
         const it = i >= pad ? items[i - pad] : null;
-        return `<span class="item-slot${it?.icon ? ' filled' : ''}">${it?.icon ? `<img src="${esc(it.icon)}" alt="" onerror="this.style.visibility='hidden'">` : ''}</span>`;
+        const hasStack = typeof it?.stacks === 'number' && it.stacks > 0;
+        const showCount = Number(it?.count) > 1 || (it?.consumable === true && Number(it?.count) >= 1);
+        const badge = hasStack
+          ? `<b class="item-stack">${it.stacks}</b>`
+          : (showCount ? `<b class="item-cnt">${Number(it.count)}</b>` : '');
+        const onCd = it?.cd === true;
+        const cdProg = typeof it?.cdProgress === 'number' ? Math.max(0, Math.min(1, it.cdProgress)) : 0;
+        const cdDeg = Math.round(cdProg * 360);
+        const cdMask = onCd ? `<i class="sweep-mask"></i>` : '';
+        return `<span class="item-slot${it?.icon ? ' filled' : ''}${onCd ? ' cooldown' : ''}"${onCd ? ` style="--sweep:${cdDeg}deg"` : ''}${it?.name ? ` title="${esc(it.name)}${hasStack ? ` (${it.stacks} stack)` : ''}"` : ''}>${it?.icon ? `<img src="${esc(it.icon)}" alt="" onerror="this.style.visibility='hidden'">${cdMask}${badge}` : ''}</span>`;
       }).join('');
       const trinketIcon = p.trinket?.icon || '/game-data/icons/items/3340.png';
       const wardHtml = `<div class="ward" title="Điểm tầm nhìn">
         <span class="ws">${p.wardScore ?? 0}</span>
         <img class="trinket" src="${esc(trinketIcon)}" alt="" onerror="this.src='/game-data/icons/items/3340.png'">
       </div>`;
-      const r = p.runes || {};
-      const runeHtml = `<div class="rune" title="${esc([r.keystoneName, r.secondaryName].filter(Boolean).join(' / ') || 'Chưa có dữ liệu ngọc bổ trợ')}">
-        ${r.keystoneIcon ? `<img class="keystone" src="${esc(r.keystoneIcon)}" alt="${esc(r.keystoneName)}" onerror="this.style.visibility='hidden'">` : '<i class="rune-ph"></i>'}
-        ${r.secondaryIcon ? `<img class="secondary" src="${esc(r.secondaryIcon)}" alt="${esc(r.secondaryName)}" onerror="this.style.visibility='hidden'">` : ''}
+      const ultReady = p.ultReady === true;
+      const ultCd = p.ultReady === false;
+      const ultProg = typeof p.ultProgress === 'number' ? Math.max(0, Math.min(1, p.ultProgress)) : (ultReady ? 1 : (ultCd ? 0 : null));
+      const ultDeg = ultProg != null ? Math.round(ultProg * 360) : 360;
+      const ultTitle = ultReady ? 'Chiêu cuối sẵn sàng' : (ultCd ? `Chiêu cuối đang hồi (${Math.round((ultProg ?? 0) * 100)}%)` : 'Chiêu cuối');
+      const ultSlotHtml = `<div class="rune ult-slot${ultReady ? ' ready' : (ultCd ? ' cooldown' : '')}" style="--sweep:${ultDeg}deg" title="${esc(ultTitle)}">
+        ${p.ultIcon ? `<img class="ult-icon" src="${esc(p.ultIcon)}" alt="${esc(p.champion)} R" onerror="this.style.visibility='hidden'">` : '<i class="rune-ph"></i>'}
+        ${ultCd && ultProg != null ? '<i class="sweep-mask"></i>' : ''}
       </div>`;
       const spellsHtml = Array.from({ length: 2 }, (_, i) => {
         const u = p.spells?.[i];
         const cd = Array.isArray(p.spellsReady) && p.spellsReady[i] === false;
-        return u ? `<img class="${cd ? 'cooldown' : ''}" src="${esc(u)}" alt="" ${cd ? 'title="Đang hồi chiêu"' : ''} onerror="this.style.visibility='hidden'">` : '<i class="spell-ph"></i>';
+        const spProg = Array.isArray(p.spellsProgress) && typeof p.spellsProgress[i] === 'number'
+          ? Math.max(0, Math.min(1, p.spellsProgress[i]))
+          : (cd ? 0 : 1);
+        const spDeg = Math.round(spProg * 360);
+        return u
+          ? `<span class="spell-wrap${cd ? ' cooldown' : ''}" style="--sweep:${spDeg}deg" ${cd ? `title="Đang hồi chiêu (${Math.round(spProg * 100)}%)"` : ''}><img class="${cd ? 'cooldown' : ''}" src="${esc(u)}" alt="" onerror="this.style.visibility='hidden'">${cd ? '<i class="sweep-mask"></i>' : ''}</span>`
+          : '<i class="spell-ph"></i>';
       }).join('');
       const hpOk = typeof p.hp === 'number';
       const manaKind = p.manaKind || (typeof p.mana === 'number' ? 'mana' : 'none');
@@ -207,12 +232,11 @@
       return `<div class="prow${p.isDead ? ' dead' : ''}">
         ${wardHtml}
         <div class="items">${itemSlots}</div>
-        ${runeHtml}
+        ${ultSlotHtml}
         <div class="spells">${spellsHtml}</div>
         <div class="portrait">
           ${p.champIcon ? `<img src="${esc(p.champIcon)}" alt="${esc(p.champion)}" onerror="this.style.visibility='hidden'">` : ''}
           <span class="lv">${p.level || 1}</span>
-          <span class="ult-dot${p.ultReady ? ' ready' : ''}"></span>
           ${p.isDead ? `<span class="respawn">${Math.max(0, Math.ceil(Number(p.respawnTimer) || 0))}</span>` : ''}
         </div>
         <div class="who">
