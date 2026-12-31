@@ -12,7 +12,8 @@ const PORT = Number(process.env.PORT || 7880);
 const HOST = process.env.HOST || '127.0.0.1';
 const LIVE_PORT = Number(process.env.LIVE_PORT || 2999);
 const OCR_TTL_MS = 2000;
-const TABLE_TTL_MS = 3000;
+const BARS_TTL_MS = 10000;
+const TABLE_TTL_MS = 4000;
 
 const GAME_DATA = path.join(PROJECT, 'game-data');
 const OBJ_ICONS = path.join(ROOT, 'public', 'obj-icons');
@@ -143,6 +144,31 @@ function itemGoldSum(items) {
     total += Math.max(0, unit) * Math.max(1, Number(it?.count || 1));
   }
   return total;
+}
+
+// Fallback gold model borrowed from the open-source Chud/OpenForest
+// approach: Live Client Data has no total gold, so estimate earned gold from
+// game time, CS, K/D/A and held items. The item value is a lower bound.
+const GOLD_EST = {
+  start: 500,
+  passivePerSec: 2.04,
+  passiveStart: 35,
+  perCs: 21,
+  perKill: 300,
+  perAssist: 75,
+};
+
+function estimatePlayerGold(player, gameTime, itemGold) {
+  const t = Math.max(0, Number(gameTime) || 0);
+  const cs = Math.max(0, Number(player?.cs) || 0);
+  const kills = Math.max(0, Number(player?.kills) || 0);
+  const assists = Math.max(0, Number(player?.assists) || 0);
+  const estimate = GOLD_EST.start
+    + GOLD_EST.passivePerSec * Math.max(0, t - GOLD_EST.passiveStart)
+    + GOLD_EST.perCs * cs
+    + GOLD_EST.perKill * kills
+    + GOLD_EST.perAssist * assists;
+  return Math.round(Math.max(Number(itemGold) || 0, estimate));
 }
 
 const demoFixture = readJsonSafe(DEMO_FIXTURE, null);
@@ -511,7 +537,7 @@ async function pollOnce() {
 function buildPublicState() {
   const now = Date.now();
   const ocrFresh = state.ocr.updatedAt > 0 && (now - state.ocr.updatedAt) <= OCR_TTL_MS;
-  const barsFresh = state.ocr.barsAt > 0 && (now - state.ocr.barsAt) <= OCR_TTL_MS;
+  const barsFresh = state.ocr.barsAt > 0 && (now - state.ocr.barsAt) <= BARS_TTL_MS;
   const goldBlueFresh = state.ocr.goldBlueAt > 0 && (now - state.ocr.goldBlueAt) <= OCR_TTL_MS;
   const goldRedFresh = state.ocr.goldRedAt > 0 && (now - state.ocr.goldRedAt) <= OCR_TTL_MS;
   const tableFresh = state.ocr.tableAt > 0 && (now - state.ocr.tableAt) <= TABLE_TTL_MS;
@@ -561,24 +587,42 @@ function buildPublicState() {
     const rawTableCs = i < 5 ? state.ocr.csBlue[i] : state.ocr.csRed[i - 5];
     const tableGold = tableFresh && typeof rawTableGold === 'number' ? rawTableGold : null;
     const tableCs = tableFresh && typeof rawTableCs === 'number' ? rawTableCs : null;
+    const cs = tableFresh && tableCs != null && !apiCsReal ? tableCs : base.cs;
+    const estimatedGold = estimatePlayerGold({ ...base, cs }, live.gameTime, base.gold);
     return {
       ...base,
-      gold: tableFresh && tableGold != null ? tableGold : base.gold,
+      gold: tableFresh && tableGold != null ? tableGold : estimatedGold,
+      estimatedGold,
       // Live Client API is authoritative while it has a real CS value; OCR is the fallback.
-      cs: tableFresh && tableCs != null && !apiCsReal ? tableCs : base.cs,
+      cs,
       hp: bar && typeof bar.hp === 'number' ? bar.hp : base.hp,
       mana: bar && typeof bar.mana === 'number' ? bar.mana : (manaKind === 'none' ? null : base.mana),
       manaKind,
-      ultReady: bar && typeof bar.ultReady === 'boolean' ? bar.ultReady : base.ultReady,
+      // Before level 6 champions don't have an ultimate yet (visually locked/cd).
+      ultReady: Number(base.level) > 0 && Number(base.level) < 6
+        ? false
+        : (bar && typeof bar.ultReady === 'boolean' ? bar.ultReady : base.ultReady),
+      ultProgress: Number(base.level) > 0 && Number(base.level) < 6
+        ? 0
+        : (bar && typeof bar.ultProgress === 'number' ? bar.ultProgress : null),
       spellsReady: bar && Array.isArray(bar.spellsReady) ? bar.spellsReady : base.spellsReady,
+      spellsProgress: bar && Array.isArray(bar.spellsProgress) ? bar.spellsProgress : [],
       ocrActive: !!bar,
     };
   });
 
   // Lane gold differences (Blue - Red for each of 5 roles)
-  const laneDiffs = tableFresh
-    ? Array.from({ length: 5 }, (_, i) => (state.ocr.playerGoldBlue[i] || 0) - (state.ocr.playerGoldRed[i] || 0))
-    : Array.from({ length: 5 }, (_, i) => (players[i]?.gold || 0) - (players[i + 5]?.gold || 0));
+  const tableLaneDiffs = tableFresh
+    ? Array.from({ length: 5 }, (_, i) => {
+      const blue = state.ocr.playerGoldBlue[i];
+      const red = state.ocr.playerGoldRed[i];
+      return typeof blue === 'number' && typeof red === 'number' ? blue - red : null;
+    })
+    : [null, null, null, null, null];
+  const laneDiffsEstimated = tableLaneDiffs.some(v => v === null);
+  const laneDiffs = tableLaneDiffs.map((v, i) => v !== null
+    ? Math.round(v)
+    : Math.round((players[i]?.estimatedGold || 0) - (players[i + 5]?.estimatedGold || 0)));
 
   return {
     updatedAt: now,
@@ -591,6 +635,7 @@ function buildPublicState() {
       ocrGoldBlueFresh: goldBlueFresh,
       ocrGoldRedFresh: goldRedFresh,
       ocrTableFresh: tableFresh,
+      laneDiffSource: laneDiffsEstimated ? 'estimate' : 'ocr',
       ocrSource: ocrFresh ? state.ocr.source : null,
       ocrAgeMs: state.ocr.updatedAt ? now - state.ocr.updatedAt : null,
     },
@@ -764,13 +809,40 @@ const server = http.createServer(async (req, res) => {
       mana: typeof b?.mana === 'number' && Number.isFinite(b.mana) ? Math.max(0, Math.min(1, b.mana)) : null,
       manaKind: validKinds.has(b?.manaKind) ? b.manaKind : 'unknown',
       ultReady: typeof b?.ultReady === 'boolean' ? b.ultReady : null,
+      ultProgress: typeof b?.ultProgress === 'number' && Number.isFinite(b.ultProgress) ? Math.max(0, Math.min(1, b.ultProgress)) : null,
       spellsReady: Array.isArray(b?.spellsReady) && b.spellsReady.length === 2 && b.spellsReady.every(v => typeof v === 'boolean') ? b.spellsReady : [],
+      spellsProgress: Array.isArray(b?.spellsProgress) && b.spellsProgress.length === 2 ? b.spellsProgress.map(v => typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : null) : [],
     })) : null;
     state.ocr.updatedAt = Date.now();
     state.ocr.source = typeof body.source === 'string' ? body.source : 'ocr';
     if (hasBars) {
-      state.ocr.bars = bars;
-      state.ocr.barsAt = Date.now();
+      if (bars.length === 0) {
+        // Explicit empty array (user toggled OCR off) clears bars immediately.
+        state.ocr.bars = [];
+        state.ocr.barsAt = 0;
+      } else {
+        // Hold-last-good per player: a single missed frame (null) must not wipe
+        // the previous valid HP/mana/ult/spell reading and cause bars to flicker.
+        const prev = Array.isArray(state.ocr.bars) ? state.ocr.bars : [];
+        const merged = Array.from({ length: 10 }, (_, i) => {
+          const cur = bars[i];
+          const p = prev[i] || {};
+          if (!cur) return p.hp != null || p.mana != null || p.ultReady != null ? p : null;
+          return {
+            hp: cur.hp != null ? cur.hp : (p.hp ?? null),
+            mana: cur.mana != null ? cur.mana : (p.mana ?? null),
+            manaKind: cur.manaKind && cur.manaKind !== 'unknown' ? cur.manaKind : (p.manaKind || 'unknown'),
+            ultReady: typeof cur.ultReady === 'boolean' ? cur.ultReady : (typeof p.ultReady === 'boolean' ? p.ultReady : null),
+            ultProgress: typeof cur.ultProgress === 'number' ? cur.ultProgress : (typeof p.ultProgress === 'number' ? p.ultProgress : null),
+            spellsReady: cur.spellsReady.length === 2 ? cur.spellsReady : (Array.isArray(p.spellsReady) ? p.spellsReady : []),
+            spellsProgress: cur.spellsProgress.length === 2 ? cur.spellsProgress : (Array.isArray(p.spellsProgress) ? p.spellsProgress : []),
+          };
+        });
+        state.ocr.bars = merged;
+        if (bars.some(b => b && (b.hp != null || b.mana != null || b.ultReady != null || b.spellsReady.length === 2))) {
+          state.ocr.barsAt = Date.now();
+        }
+      }
     }
     const num = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
     if (num(body.goldBlue)) { state.ocr.goldBlue = Math.round(body.goldBlue); state.ocr.goldBlueAt = Date.now(); }
