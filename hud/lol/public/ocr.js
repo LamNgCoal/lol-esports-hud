@@ -25,6 +25,7 @@
   let lastGoldCapture = 0;
   let prevGold = { blue: null, red: null };
   let acceptedGold = { blue: null, red: null };
+  const goldHist = { blue: [], red: [] };
   const goldAt = { blue: 0, red: 0 };
   let trackedItems = []; // [{ idx, side, row, slot, stackable, active }]
   const stackStreak = new Map(); // `${idx}:${slot}` -> { val, cnt, accepted }
@@ -211,7 +212,6 @@
     };
   }
 
-  const goldStreak = { blue: { val: null, cnt: 0 }, red: { val: null, cnt: 0 } };
   async function readTopGold() {
     if (!window.GoldReader) return;
     const vw = video.videoWidth, vh = video.videoHeight;
@@ -235,20 +235,17 @@
         out = await window.GoldReader.readGoldModel(view, side);
       } catch { out = null; }
       const val = out && Number.isFinite(out.value) && out.value >= 500 && out.value <= 200000 ? out.value : null;
+      const now = Date.now();
       if (val != null) {
-        const st = goldStreak[side];
-        if (st.val === val) st.cnt++;
-        else { st.val = val; st.cnt = 1; }
-        const cur = acceptedGold[side];
-        const plausible = cur == null || (val >= cur - 100 && val <= cur + 8000);
-        // Normal progression accepts on 2 identical reads; large jumps or drops
-        // (e.g. OCR misread 41.5k -> 4.5k) are rejected unless seen 4 times in a row.
-        if ((plausible && st.cnt >= 2) || (!plausible && st.cnt >= 4)) {
-          acceptedGold[side] = val;
-          goldAt[side] = Date.now();
+        // Median of 3 recent reads (within 4s) follows rapidly rising gold (~75 G/s)
+        // and replay seeks while still rejecting single-frame OCR misreads.
+        const h = goldHist[side];
+        h.push({ val, now });
+        while (h.length > 3 || now - h[0].now > 4000) h.shift();
+        if (h.length === 3) {
+          acceptedGold[side] = h.map(x => x.val).sort((a, b) => a - b)[1];
+          goldAt[side] = now;
         }
-      } else {
-        goldStreak[side].cnt = 0;
       }
       prevGold[side] = val;
     }
@@ -687,7 +684,7 @@
       const nowMs = performance.now();
       const textPayload = { source: sourceName };
       let shouldPost = false;
-      if (nowMs - lastGoldCapture >= 1500) {
+      if (nowMs - lastGoldCapture >= 500) {
         lastGoldCapture = nowMs;
         await readTopGold();
         if (acceptedGold.blue != null && Date.now() - goldAt.blue < 4500) { textPayload.goldBlue = acceptedGold.blue; shouldPost = true; }
@@ -794,7 +791,7 @@
 
       // Trigger slow ONNX OCR only after layout is locked so it never blocks
       // the initial HP-bar lock right after starting screen share.
-      if (window.HudVision.isLocked?.() && !ocrBusy && (nowMs - lastGoldCapture >= 1500 || nowMs - lastCsCapture >= 1500 || nowMs - lastItemStackCapture >= 1500)) {
+      if (window.HudVision.isLocked?.() && !ocrBusy && (nowMs - lastGoldCapture >= 500 || nowMs - lastCsCapture >= 1500 || nowMs - lastItemStackCapture >= 1500)) {
         runSlowOcr();
       }
     } catch (e) {

@@ -1,6 +1,7 @@
 /* Fast 16x12 L1 HUD digit recognizer + 8-neighbor glyph fragment merger.
  * Ported from JamyH/farmy (MIT License) for sub-millisecond CS reading,
  * with horizontal-overlap fragment merging (vGap <= 2) and thin-'1' preservation.
+ * See ../../../THIRD-PARTY-NOTICES.md for full MIT license text.
  */
 (function (global) {
   'use strict';
