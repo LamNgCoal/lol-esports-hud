@@ -124,6 +124,7 @@
     latestItemBoxes = [];
     latestItemCds = [];
     stackStreak.clear();
+    window.__itemStackDebug = [];
     crop = null;
     discoveryTries = 0;
     drawOverlay();
@@ -582,11 +583,12 @@
       gctx.drawImage(video, rx, sy, rw, sh, 0, 0, uw, uh);
       const img = gctx.getImageData(0, 0, uw, uh);
       let res = null;
-      // Try threshold 155 first, then 175 if touching digits merged (e.g. '144' -> '1' + wide blob)
+      // Threshold 175 drops thin glyph strokes (117 -> 11, 650 -> 5).
+      // If 155 fails, go DOWN to 140, never up.
       try {
         res = await reader({ data: img.data, width: uw, height: uh }, 155, 0.35);
         if (!res && window.GoldReader?.readStackModel) {
-          res = await window.GoldReader.readStackModel({ data: img.data, width: uw, height: uh }, 175, 0.35);
+          res = await window.GoldReader.readStackModel({ data: img.data, width: uw, height: uh }, 140, 0.35);
         }
       } catch { res = null; }
       const minValid = it.id === 3084 ? 10 : 1;
@@ -645,11 +647,23 @@
     return any;
   }
 
+  let lastApiGameTime = -1;
+  let lastApiRosterSig = '';
+
   async function refreshTrackedItems() {
     try {
       const r = await fetch('api/state', { cache: 'no-store' });
       if (!r.ok) return;
       const s = await r.json();
+      const gt = Number(s.gameTime || 0);
+      const rSig = (s.players || []).map(p => `${p.champion}:${p.name}`).join('|');
+      // Clear stale stack cache whenever match changes or replay rewinds (> 4s backward)
+      if ((lastApiRosterSig && rSig !== lastApiRosterSig) || (lastApiGameTime >= 0 && gt + 4 < lastApiGameTime)) {
+        stackStreak.clear();
+        window.__itemStackDebug = [];
+      }
+      lastApiRosterSig = rSig;
+      lastApiGameTime = gt;
       const next = [];
       for (const p of (s.players || [])) {
         const row = p.idx < 5 ? p.idx : p.idx - 5;
@@ -659,6 +673,11 @@
             getItemSig(it.id);
           }
         }
+      }
+      // Drop streak entries for items no longer owned
+      const liveKeys = new Set(next.filter(x => x.stackable).map(x => `${x.idx}:${x.id}`));
+      for (const k of stackStreak.keys()) {
+        if (!liveKeys.has(k)) stackStreak.delete(k);
       }
       trackedItems = next;
     } catch {}
