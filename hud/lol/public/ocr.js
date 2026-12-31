@@ -40,9 +40,12 @@
   let lastUtilityCapture = 0;
   let barsPostInFlight = false;
   let prevSmoothedBars = null;
+  let lastVideoObjectUrl = null;
   const LAYOUT_STORE_PREFIX = 'hudLolLayout_';
   const utilCanvas = document.createElement('canvas');
   const utilCtx = utilCanvas.getContext('2d', { willReadFrequently: true });
+  const ocrScratchCanvas = document.createElement('canvas');
+  const ocrScratchCtx = ocrScratchCanvas.getContext('2d', { willReadFrequently: true });
 
   function buildPreset1080(vw, vh) {
     const sx = vw / 1920, sy = vh / 1080;
@@ -259,27 +262,6 @@
     const sx = vw / 1920, sy = vh / 1080;
     const boxes = [];
     const out = [];
-    const stats = (x, y, w, h) => {
-      const rw = Math.max(2, Math.round(w)), rh = Math.max(2, Math.round(h));
-      const rx = Math.max(0, Math.min(vw - 1, Math.round(x)));
-      const ry = Math.max(0, Math.min(vh - 1, Math.round(y)));
-      const cw = Math.min(rw, vw - rx), ch = Math.min(rh, vh - ry);
-      utilCanvas.width = cw; utilCanvas.height = ch;
-      utilCtx.drawImage(video, rx, ry, cw, ch, 0, 0, cw, ch);
-      const d = utilCtx.getImageData(0, 0, cw, ch).data;
-      let lum = 0, sat = 0, green = 0;
-      for (let i = 0; i < d.length; i += 4) {
-        const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
-        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-        lum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        sat += mx ? (mx - mn) / mx : 0;
-        // Green-ish pixels: G clearly above R/B. Used as a secondary cue for
-        // the ultimate-ready ring (not every champion ult icon is green).
-        if (g > r + 0.08 && g > b + 0.08 && g > 0.35) green++;
-      }
-      const n = cw * ch || 1;
-      return { lum: lum / n, sat: sat / n, green: green / n };
-    };
     // Detects LoL spectator's white clock-sweep cooldown overlay directly:
     // Every cooldown icon has a crisp white vertical line at 12 o'clock plus
     // a second white hand sweeping clockwise. Works for every champion color.
@@ -329,10 +311,8 @@
       // Measure white hand peak at 12 o'clock (sectors 0, 1, 35) and elsewhere
       let topPeak = 0;
       let otherPeak = 0, otherSector = 0;
-      let whiteSectors = 0;
       for (let s = 0; s < SECTORS; s++) {
         const frac = secCnt[s] ? whiteHits[s] / secCnt[s] : 0;
-        if (frac >= 0.22) whiteSectors++;
         if (s <= 1 || s >= SECTORS - 1) {
           if (frac > topPeak) topPeak = frac;
         } else if (frac > otherPeak) {
@@ -589,12 +569,12 @@
       const sy = Math.max(0, Math.round(r.y + r.h * 0.25));
       const sh = Math.max(14, Math.round(r.h * 0.78));
       const uw = rw * 2, uh = sh * 2;
-      const c = document.createElement('canvas');
-      c.width = uw; c.height = uh;
-      const gctx = c.getContext('2d');
-      gctx.imageSmoothingEnabled = true;
-      gctx.drawImage(video, rx, sy, rw, sh, 0, 0, uw, uh);
-      const img = gctx.getImageData(0, 0, uw, uh);
+      if (ocrScratchCanvas.width !== uw || ocrScratchCanvas.height !== uh) {
+        ocrScratchCanvas.width = uw; ocrScratchCanvas.height = uh;
+      }
+      ocrScratchCtx.imageSmoothingEnabled = true;
+      ocrScratchCtx.drawImage(video, rx, sy, rw, sh, 0, 0, uw, uh);
+      const img = ocrScratchCtx.getImageData(0, 0, uw, uh);
       let res = null;
       // Threshold 175 drops thin glyph strokes (117 -> 11, 650 -> 5).
       // If 155 fails, go DOWN to 140, never up.
@@ -635,11 +615,11 @@
       for (const [side, xBase, wBase] of [['blue', 878, 38], ['red', 1018, 38]]) {
         const x = Math.round(xBase * sx);
         const w = Math.max(16, Math.round(wBase * sx));
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        const gctx = c.getContext('2d');
-        gctx.drawImage(video, x, y0, w, h, 0, 0, w, h);
-        const img = gctx.getImageData(0, 0, w, h);
+        if (ocrScratchCanvas.width !== w || ocrScratchCanvas.height !== h) {
+          ocrScratchCanvas.width = w; ocrScratchCanvas.height = h;
+        }
+        ocrScratchCtx.drawImage(video, x, y0, w, h, 0, 0, w, h);
+        const img = ocrScratchCtx.getImageData(0, 0, w, h);
         let res = null;
         try { res = await reader({ data: img.data, width: w, height: h }); } catch { res = null; }
         const val = res && Number.isFinite(res.value) && res.value >= 0 && res.value <= 999 ? Math.round(res.value) : null;
@@ -883,8 +863,10 @@
     if (!f) return;
     sourceName = f.name;
     if (!streaming) setStreaming(true);
+    if (lastVideoObjectUrl) URL.revokeObjectURL(lastVideoObjectUrl);
+    lastVideoObjectUrl = URL.createObjectURL(f);
     video.srcObject = null;
-    video.src = URL.createObjectURL(f);
+    video.src = lastVideoObjectUrl;
     resetVision();
     video.play().then(startLoop).catch(err => { $('status').textContent = 'Lỗi mở video: ' + err.message; });
   });

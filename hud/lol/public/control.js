@@ -36,9 +36,13 @@
       configLoaded = true;
       $('blueTag').value = s.config.blueTag || '';
       $('redTag').value = s.config.redTag || '';
+      $('blueSeed').value = s.config.blueSeed || '';
+      $('redSeed').value = s.config.redSeed || '';
+      $('blueLogo').value = s.config.blueLogo || '';
+      $('redLogo').value = s.config.redLogo || '';
       $('blueWins').value = s.config.blueWins ?? 0;
       $('redWins').value = s.config.redWins ?? 0;
-      $('bestOf').value = String(s.config.bestOf || 5);
+      $('bestOf').value = String(s.config.bestOf || 3);
       $('patch').value = s.config.patch || '';
       $('tournamentLogo').value = s.config.tournamentLogo || '';
     }
@@ -61,6 +65,10 @@
     await post('api/config', {
       blueTag: $('blueTag').value,
       redTag: $('redTag').value,
+      blueSeed: $('blueSeed').value,
+      redSeed: $('redSeed').value,
+      blueLogo: $('blueLogo').value,
+      redLogo: $('redLogo').value,
       blueWins: Number($('blueWins').value),
       redWins: Number($('redWins').value),
       bestOf: Number($('bestOf').value),

@@ -243,7 +243,8 @@ def iter_frames(args) -> Iterable[np.ndarray]:
             monitor = sct.monitors[args.monitor]
             while True:
                 shot = np.array(sct.grab(monitor))[:, :, :3]
-                yield cv2.cvtColor(shot, cv2.COLOR_BGR2RGB)
+                # mss returns BGRA; slicing [:3] yields BGR, matching cv2.imread/VideoCapture
+                yield shot
                 if args.once:
                     break
                 time.sleep(1.0 / max(0.1, args.fps))

@@ -69,6 +69,7 @@
   }
 
   let lastRosterSig = '';
+  let lastRosterStructSig = '';
   let lastDrakeSig = '';
 
   function renderTop(s) {
@@ -167,6 +168,87 @@
     const sig = JSON.stringify({ players, laneDiffs: s.laneDiffs });
     if (sig === lastRosterSig) return;
     lastRosterSig = sig;
+
+    const structSig = JSON.stringify(players.map(p => ({
+      name: p.name, champ: p.champion, champIcon: p.champIcon, ultIcon: p.ultIcon,
+      spells: p.spells, trinket: p.trinket?.icon, isDead: !!p.isDead,
+      ultReady: p.ultReady, spellsReady: p.spellsReady, manaKind: p.manaKind,
+      items: (p.items || []).map(it => [it?.slot, it?.icon, it?.price, it?.stacks, it?.count, it?.cd, it?.name]),
+    })));
+
+    const patchRow = (rowEl, p) => {
+      if (!rowEl || !p) return;
+      const hpOk = typeof p.hp === 'number';
+      const manaKind = p.manaKind || (typeof p.mana === 'number' ? 'mana' : 'none');
+      const manaOk = manaKind !== 'none' && typeof p.mana === 'number';
+      const hpPct = hpOk ? Math.round(Math.max(0, Math.min(1, p.hp)) * 100) : 0;
+      const manaPct = manaOk ? Math.round(Math.max(0, Math.min(1, p.mana)) * 100) : 0;
+      const hpBar = rowEl.querySelector('.bars > i:first-child');
+      if (hpBar) {
+        hpBar.classList.toggle('unknown', !hpOk);
+        const b = hpBar.firstElementChild;
+        if (b) b.style.width = `${hpPct}%`;
+      }
+      const resBar = rowEl.querySelector('.bars > i.m');
+      if (resBar) {
+        resBar.classList.toggle('unknown', manaKind === 'none' || !manaOk);
+        const b = resBar.firstElementChild;
+        if (b) b.style.width = `${manaKind === 'none' ? 0 : manaPct}%`;
+      }
+      const csEl = rowEl.querySelector('.nums .cs');
+      if (csEl) csEl.textContent = p.cs ?? 0;
+      const kdaEl = rowEl.querySelector('.nums .kda');
+      if (kdaEl) kdaEl.textContent = `${p.kills || 0}/${p.deaths || 0}/${p.assists || 0}`;
+      const lvEl = rowEl.querySelector('.portrait .lv');
+      if (lvEl) lvEl.textContent = p.level || 1;
+      const respEl = rowEl.querySelector('.portrait .respawn');
+      if (respEl) respEl.textContent = Math.max(0, Math.ceil(Number(p.respawnTimer) || 0));
+      const wsEl = rowEl.querySelector('.ward .ws');
+      if (wsEl) wsEl.textContent = p.wardScore ?? 0;
+      const ultEl = rowEl.querySelector('.ult-slot');
+      if (ultEl) {
+        const ultReady = p.ultReady === true;
+        const ultCd = p.ultReady === false;
+        const ultProg = typeof p.ultProgress === 'number' ? Math.max(0, Math.min(1, p.ultProgress)) : (ultReady ? 1 : (ultCd ? 0 : null));
+        ultEl.style.setProperty('--sweep', `${ultProg != null ? Math.round(ultProg * 360) : 360}deg`);
+      }
+      rowEl.querySelectorAll('.spells .spell-wrap').forEach((spEl, i) => {
+        const cd = Array.isArray(p.spellsReady) && p.spellsReady[i] === false;
+        const spProg = Array.isArray(p.spellsProgress) && typeof p.spellsProgress[i] === 'number'
+          ? Math.max(0, Math.min(1, p.spellsProgress[i]))
+          : (cd ? 0 : 1);
+        spEl.style.setProperty('--sweep', `${Math.round(spProg * 360)}deg`);
+      });
+    };
+
+    const patchLaneDiffs = () => {
+      const box = $('lanediff');
+      const diffs = s.laneDiffs || [0, 0, 0, 0, 0];
+      if (box.children.length !== diffs.length) {
+        box.innerHTML = diffs.map(v => {
+          const lead = v >= 100 ? 'b' : (v <= -100 ? 'r' : '');
+          const abs = Math.abs(v);
+          const txt = abs >= 1000 ? (abs / 1000).toFixed(1) + 'K' : (abs >= 50 ? String(Math.round(abs)) : '0');
+          return `<div class="ld-row ${lead}">${txt}</div>`;
+        }).join('');
+      } else {
+        diffs.forEach((v, i) => {
+          const el = box.children[i];
+          const lead = v >= 100 ? 'b' : (v <= -100 ? 'r' : '');
+          const abs = Math.abs(v);
+          el.className = `ld-row${lead ? ' ' + lead : ''}`;
+          el.textContent = abs >= 1000 ? (abs / 1000).toFixed(1) + 'K' : (abs >= 50 ? String(Math.round(abs)) : '0');
+        });
+      }
+    };
+
+    if (structSig === lastRosterStructSig && $('roster-blue').children.length === 5 && $('roster-red').children.length === 5) {
+      for (let i = 0; i < 5; i++) patchRow($('roster-blue').children[i], players[i]);
+      for (let i = 0; i < 5; i++) patchRow($('roster-red').children[i], players[i + 5]);
+      patchLaneDiffs();
+      return;
+    }
+    lastRosterStructSig = structSig;
 
     const renderRow = p => {
       const rawItems = Array.isArray(p.items) ? p.items.slice(0, 6) : [];

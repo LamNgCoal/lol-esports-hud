@@ -11,6 +11,8 @@
   let streaming = true;
   let sourceName = 'none';
   let dragStart = null;
+  let lastImgObjectUrl = null;
+  let lastVidObjectUrl = null;
 
   function renderList() {
     const box = $('roiList');
@@ -18,10 +20,18 @@
     rois.forEach(r => {
       const el = document.createElement('div');
       el.className = 'roi-item' + (r.id === activeId ? ' active' : '');
-      el.innerHTML = `
-        <span style="display:flex;align-items:center;gap:6px"><i class="roi-dot" style="background:${r.color}"></i><b>${r.label}</b></span>
-        <span style="color:#94a3b8">${r.x},${r.y} · ${r.w}×${r.h}</span>
-      `;
+      const left = document.createElement('span');
+      left.style.cssText = 'display:flex;align-items:center;gap:6px';
+      const dot = document.createElement('i');
+      dot.className = 'roi-dot';
+      dot.style.background = r.color || '#38bdf8';
+      const title = document.createElement('b');
+      title.textContent = r.label || r.id || '';
+      left.append(dot, title);
+      const right = document.createElement('span');
+      right.style.color = '#94a3b8';
+      right.textContent = `${r.x},${r.y} · ${r.w}×${r.h}`;
+      el.append(left, right);
       el.addEventListener('click', () => { activeId = r.id; renderList(); draw(); });
       box.appendChild(el);
     });
@@ -80,8 +90,8 @@
   function canvasPoint(e) {
     const rect = canvas.getBoundingClientRect();
     return {
-      x: Math.round(((e.clientX - rect.left) / rect.width) * 1920),
-      y: Math.round(((e.clientY - rect.top) / rect.height) * 1080),
+      x: Math.max(0, Math.min(1919, Math.round(((e.clientX - rect.left) / rect.width) * 1920))),
+      y: Math.max(0, Math.min(1079, Math.round(((e.clientY - rect.top) / rect.height) * 1080))),
     };
   }
 
@@ -106,14 +116,18 @@
   $('pickImg').addEventListener('click', () => $('imgInput').click());
   $('imgInput').addEventListener('change', e => {
     const f = e.target.files?.[0]; if (!f) return;
+    if (lastImgObjectUrl) URL.revokeObjectURL(lastImgObjectUrl);
+    lastImgObjectUrl = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => { bgImage = img; sourceName = f.name; draw(); };
-    img.src = URL.createObjectURL(f);
+    img.src = lastImgObjectUrl;
   });
   $('pickVideo').addEventListener('click', () => $('vidInput').click());
   $('vidInput').addEventListener('change', e => {
     const f = e.target.files?.[0]; if (!f) return;
-    sourceName = f.name; video.srcObject = null; video.src = URL.createObjectURL(f);
+    if (lastVidObjectUrl) URL.revokeObjectURL(lastVidObjectUrl);
+    lastVidObjectUrl = URL.createObjectURL(f);
+    sourceName = f.name; video.srcObject = null; video.src = lastVidObjectUrl;
     video.play().catch(() => {});
   });
   $('captureScreen').addEventListener('click', async () => {

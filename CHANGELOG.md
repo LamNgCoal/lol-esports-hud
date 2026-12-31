@@ -20,8 +20,18 @@
 - Hạ vòng quét `ocr.js` xuống `100ms` (10Hz), bỏ vẽ overlay khi tab ẩn, throttle SSE `broadcast()` `100ms`, cache layout 1080p để khoá tức thì.
 - `ocr-service/rois.json` & `worker.py`: mặc định chỉ quét 5 ô `det: false` trên thanh đỉnh (thêm cờ `--full-table` nếu cần quét đủ 27 ROI).
 
+### Rà soát & sửa lỗi toàn bộ mã nguồn
+- Sửa 4 nút mở nhanh trên Dashboard (`hud/public/index.html`) từ `open(...)` sang `openApp(...)` để không gọi nhầm `document.open()` làm trắng trang.
+- Khử trùng ngữ nghĩa `HordeKill` / `DragonKill` / `BaronKill` trong vòng lặp mục tiêu của `hud/lol/server.cjs` và xoá `eventStartGold` khi đổi trận / tua ngược replay.
+- Sửa đảo kênh BGR ↔ RGB khi bắt màn hình (`--source screen`) trong `ocr-service/worker.py`.
+- Lưu `itemStacks` / `itemCds` theo `${idx}:id:${itemId}` để không mất/lệch stack khi đổi slot đồ; đồng bộ `sources.ocrGoldFresh` với `validOcrBlue` / `validOcrRed`.
+- Bảo vệ server: giới hạn `readBody` `1 MB`, giải mã `decodeURIComponent` an toàn ở `lol`/`aov`, trả `416` cho `Range` header không hợp lệ (`lol`/`draft`).
+- Bổ sung ô chỉnh Seed & Logo 2 đội trong Control Room LMHT (`bestOf` mặc định `3`); hardening AOV OCR Binder (`textContent`, clamp toạ độ, `URL.revokeObjectURL`).
+- Tối ưu hiệu năng: tái sử dụng `ocrScratchCanvas` trong `hud/lol/public/ocr.js`, xoá code chết (`stats()`, `whiteSectors`), cập nhật DOM tại chỗ trong `renderRoster()` (`hud/lol/public/hud.js`) để tránh dựng lại `innerHTML` ở 10Hz.
+- Đồng bộ `hud/package.json` lên `1.0.0-beta.5` và thêm `ocr-training/` vào `.gitignore`.
+
 ### Kiểm thử
-- `hud/lol`: 12 test (6 server + 6 vision); `hud` gateway: 3 test (`15/15` pass).
+- `hud/draft` + `hud/lol` + `hud/aov` + `hud` gateway: **`53/53` pass** (`python -m py_compile ocr-service/worker.py` pass).
 
 ## 2026-12-30 — v1.0.0-beta.4
 

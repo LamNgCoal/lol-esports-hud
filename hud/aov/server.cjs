@@ -176,10 +176,20 @@ function sendJson(res, code, data) {
   res.end(JSON.stringify(data));
 }
 
-function readBody(req) {
+const MAX_BODY_BYTES = 1_000_000;
+function readBody(req, limit = MAX_BODY_BYTES) {
   return new Promise((resolve, reject) => {
+    let size = 0;
     const chunks = [];
-    req.on('data', c => chunks.push(c));
+    req.on('data', c => {
+      size += c.length;
+      if (size > limit) {
+        reject(new Error('body too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
     req.on('end', () => {
       try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); }
       catch { reject(new Error('invalid JSON')); }
@@ -307,12 +317,15 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, player: pl });
   }
 
-  if (p === '/' || p === '/hud') return serveFile(req, res, path.join(PUBLIC, 'index.html'));
-  if (p === '/ocr') return serveFile(req, res, path.join(PUBLIC, 'ocr.html'));
-  if (p === '/dark.css') return serveFile(req, res, path.join(ROOT, 'dark.css'));
-  if (p === '/control') return serveFile(req, res, path.join(PUBLIC, 'control.html'));
-  if (p.startsWith('/game-data/')) return serveFile(req, res, safeFile(GAME_DATA, p.slice('/game-data/'.length)));
-  return serveFile(req, res, safeFile(PUBLIC, p.replace(/^\/+/, '')));
+  let decodedPath;
+  try { decodedPath = decodeURIComponent(p); }
+  catch { res.writeHead(400); return res.end('Bad URI'); }
+  if (decodedPath === '/' || decodedPath === '/hud') return serveFile(req, res, path.join(PUBLIC, 'index.html'));
+  if (decodedPath === '/ocr') return serveFile(req, res, path.join(PUBLIC, 'ocr.html'));
+  if (decodedPath === '/dark.css') return serveFile(req, res, path.join(ROOT, 'dark.css'));
+  if (decodedPath === '/control') return serveFile(req, res, path.join(PUBLIC, 'control.html'));
+  if (decodedPath.startsWith('/game-data/')) return serveFile(req, res, safeFile(GAME_DATA, decodedPath.slice('/game-data/'.length)));
+  return serveFile(req, res, safeFile(PUBLIC, decodedPath.replace(/^\/+/, '')));
 });
 
 setInterval(() => {

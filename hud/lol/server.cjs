@@ -224,6 +224,7 @@ function updateInventorySink(allPlayers, gameTime) {
   if (sig !== inventorySink.rosterSig || gameTime + 4 < inventorySink.lastGameTime) {
     inventorySink.rosterSig = sig;
     inventorySink.byPlayer.clear();
+    if (typeof eventStartGold !== 'undefined') eventStartGold.clear();
     if (typeof state !== 'undefined' && state.ocr) {
       state.ocr.itemStacks = {};
       state.ocr.itemCds = {};
@@ -931,6 +932,7 @@ function parseAllGameData(raw, mode) {
   const evList = Array.isArray(raw?.events?.Events) ? raw.events.Events : [];
   const seenTurrets = new Set();
   const seenEventIds = new Set();
+  const seenObjWindows = new Set();
   let towersBlue = 0, towersRed = 0, grubsBlue = 0, grubsRed = 0;
   const drakesBlue = [], drakesRed = [];
   let baron = null, elder = null, soulOwner = null, soulType = null;
@@ -959,10 +961,16 @@ function parseAllGameData(raw, mode) {
       else if (killerSide === 'blue') towersBlue++;
       else if (killerSide === 'red') towersRed++;
     } else if (type === 'HordeKill') {
+      const objKey = `HordeKill:${Math.round(t / 2)}:${killerSide || ''}`;
+      if (seenObjWindows.has(objKey)) continue;
+      seenObjWindows.add(objKey);
       if (killerSide === 'blue') grubsBlue++;
       else if (killerSide === 'red') grubsRed++;
     } else if (type === 'DragonKill') {
       const el = normDragon(ev?.DragonType);
+      const objKey = `DragonKill:${Math.round(t / 5)}:${killerSide || ''}:${el}`;
+      if (seenObjWindows.has(objKey)) continue;
+      seenObjWindows.add(objKey);
       if (el === 'elder') {
         const owner = killerSide || 'blue';
         const key = `elder:${Math.round(t)}:${owner}`;
@@ -978,6 +986,9 @@ function parseAllGameData(raw, mode) {
         }
       }
     } else if (type === 'BaronKill') {
+      const objKey = `BaronKill:${Math.round(t / 5)}:${killerSide || ''}`;
+      if (seenObjWindows.has(objKey)) continue;
+      seenObjWindows.add(objKey);
       const owner = killerSide || 'blue';
       const key = `baron:${Math.round(t)}:${owner}`;
       if (!eventStartGold.has(key)) eventStartGold.set(key, blueGold - redGold);
@@ -1138,9 +1149,10 @@ function buildPublicState() {
     return {
       ...base,
       items: (base.items || []).map(it => {
-        const key = `${i}:${it.slot}`;
-        const stRec = state.ocr.itemStacks?.[key];
-        const cdRec = state.ocr.itemCds?.[key];
+        const idKey = `${i}:id:${it.id}`;
+        const slotKey = `${i}:${it.slot}`;
+        const stRec = state.ocr.itemStacks?.[idKey] || state.ocr.itemStacks?.[slotKey];
+        const cdRec = state.ocr.itemCds?.[idKey] || state.ocr.itemCds?.[slotKey];
         const stackFresh = stRec && (now - stRec.at) <= 12000;
         const cdFresh = cdRec && (now - cdRec.at) <= 4000;
         return {
@@ -1202,9 +1214,9 @@ function buildPublicState() {
       demoEnabled: state.demoEnabled,
       ocrFresh,
       ocrBarsFresh: barsFresh,
-      ocrGoldFresh: goldBlueFresh || goldRedFresh,
-      ocrGoldBlueFresh: goldBlueFresh,
-      ocrGoldRedFresh: goldRedFresh,
+      ocrGoldFresh: validOcrBlue || validOcrRed,
+      ocrGoldBlueFresh: validOcrBlue,
+      ocrGoldRedFresh: validOcrRed,
       ocrTableFresh: tableFresh,
       laneDiffSource: laneDiffsEstimated ? 'estimate' : 'ocr',
       ocrSource: ocrFresh ? state.ocr.source : null,
@@ -1266,10 +1278,20 @@ function sendJson(res, code, data) {
   res.end(JSON.stringify(data));
 }
 
-function readBody(req) {
+const MAX_BODY_BYTES = 1_000_000;
+function readBody(req, limit = MAX_BODY_BYTES) {
   return new Promise((resolve, reject) => {
+    let size = 0;
     const chunks = [];
-    req.on('data', c => chunks.push(c));
+    req.on('data', c => {
+      size += c.length;
+      if (size > limit) {
+        reject(new Error('body too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
     req.on('end', () => {
       try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); }
       catch { reject(new Error('invalid JSON')); }
@@ -1301,6 +1323,10 @@ function serveFile(req, res, filePath) {
     if (m) {
       const start = m[1] ? Number(m[1]) : 0;
       const end = m[2] ? Math.min(st.size - 1, Number(m[2])) : st.size - 1;
+      if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start >= st.size || start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${st.size}` });
+        return res.end();
+      }
       res.writeHead(206, {
         'Content-Type': type,
         'Content-Range': `bytes ${start}-${end}/${st.size}`,
@@ -1464,7 +1490,7 @@ const server = http.createServer(async (req, res) => {
         const itemId = Number(pItem?.id || 0);
         // Heartsteel stacks are always >= 10 once stacked; ignore stray single-digit noise
         if (itemId === 3084 && val > 0 && val < 10) continue;
-        const key = `${idx}:${slot}`;
+        const key = itemId ? `${idx}:id:${itemId}` : `${idx}:${slot}`;
         const prev = state.ocr.itemStacks[key];
         const isMono = MONOTONIC_STACK_ITEMS.has(itemId);
         // Keep high-water mark for monotonic stack items (only overwrite if higher or stale > 45s)
@@ -1481,10 +1507,12 @@ const server = http.createServer(async (req, res) => {
         if (!Number.isInteger(idx) || idx < 0 || idx > 9) continue;
         if (!Number.isInteger(slot) || slot < 0 || slot > 5) continue;
         if (typeof entry?.cd !== 'boolean') continue;
+        const pItem = state.live.players?.[idx]?.items?.find(x => Number(x.slot) === slot);
+        const itemId = Number(pItem?.id || 0);
         const prog = typeof entry?.progress === 'number' && Number.isFinite(entry.progress)
           ? Math.max(0, Math.min(1, entry.progress))
           : (entry.cd ? 0 : 1);
-        state.ocr.itemCds[`${idx}:${slot}`] = { cd: entry.cd, progress: prog, at: nowTs };
+        state.ocr.itemCds[itemId ? `${idx}:id:${itemId}` : `${idx}:${slot}`] = { cd: entry.cd, progress: prog, at: nowTs };
       }
     }
     broadcast();
@@ -1520,13 +1548,16 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Static routes mapping directly to existing project folders
-  if (p === '/' || p === '/hud') return serveFile(req, res, path.join(PUBLIC, 'index.html'));
-  if (p === '/control') return serveFile(req, res, path.join(PUBLIC, 'control.html'));
-  if (p === '/ocr' || p === '/video') return serveFile(req, res, path.join(PUBLIC, 'ocr.html'));
-  if (p === '/dark.css') return serveFile(req, res, path.join(ROOT, 'dark.css'));
-  if (p.startsWith('/game-data/')) return serveFile(req, res, safeFile(GAME_DATA, p.slice('/game-data/'.length)));
-  if (p.startsWith('/obj-icons/')) return serveFile(req, res, safeFile(OBJ_ICONS, p.slice('/obj-icons/'.length)));
-  return serveFile(req, res, safeFile(PUBLIC, p.replace(/^\/+/, '')));
+  let decodedPath;
+  try { decodedPath = decodeURIComponent(p); }
+  catch { res.writeHead(400); return res.end('Bad URI'); }
+  if (decodedPath === '/' || decodedPath === '/hud') return serveFile(req, res, path.join(PUBLIC, 'index.html'));
+  if (decodedPath === '/control') return serveFile(req, res, path.join(PUBLIC, 'control.html'));
+  if (decodedPath === '/ocr' || decodedPath === '/video') return serveFile(req, res, path.join(PUBLIC, 'ocr.html'));
+  if (decodedPath === '/dark.css') return serveFile(req, res, path.join(ROOT, 'dark.css'));
+  if (decodedPath.startsWith('/game-data/')) return serveFile(req, res, safeFile(GAME_DATA, decodedPath.slice('/game-data/'.length)));
+  if (decodedPath.startsWith('/obj-icons/')) return serveFile(req, res, safeFile(OBJ_ICONS, decodedPath.slice('/obj-icons/'.length)));
+  return serveFile(req, res, safeFile(PUBLIC, decodedPath.replace(/^\/+/, '')));
 });
 
 setInterval(pollOnce, 1000);
