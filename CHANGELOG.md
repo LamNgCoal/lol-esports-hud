@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-31 — v1.0.0-beta.5
+
+### Kinh tế vàng Season 2026 & Live Client API
+- Nâng cấp công thức ước tính vàng 3 tầng (SR `CLASSIC`: `500G`, `2.04 G/s` từ `65s`, giá CS tăng dần; `ARAM`/`KIWI`: `1400G`, `7.6 G/s` bao gồm vàng hưởng ké lính chết).
+- Khử trùng sự kiện `ChampionKill` (cặp killer/victim trong `2.5s`) và mục tiêu lớn khi tua replay; neo vàng từng người theo Top-Bar team gold (`goldBlue`/`goldRed`) và chặn số OCR lỗi (`< 75%` giá đồ hoặc `> 1.75×` ước tính).
+- Đọc chuẩn `FirstBlood` (`Recipient`), chia tiền Assist đúng theo `Assisters.length`, cộng vàng quest đồ Hỗ Trợ (`3865..3877`), theo dõi tiêu hao bình máu/mắt/dược phẩm.
+- Bỏ hẳn OCR bảng vàng dưới (`playerGold`); `laneDiffs` luôn dùng vàng ước tính neo theo Top-Bar OCR để bảng Spectator luôn giữ ở **tab Trang Bị**.
+- Sửa `resolveManaKind()` mặc định về `'mana'` (bỏ `draven: 'none'`, thêm `reksai: 'fury'`) và ép `hp = 0, mana = 0` khi `isDead`.
+
+### Đọc CS, stack & cooldown đồ (tab Trang Bị)
+- Port bộ nhận chữ số `16×12` L1 từ **Farmy (MIT)** sang `hud/lol/public/farmy-digits.js` (chạy 10 ô CS thật mất `~17ms`, không cần WASM; fallback sang ONNX nếu mơ hồ).
+- Nâng cấp `hud/lol/public/gold-reader.js`: nối thành phần 8-lân cận + gộp mảnh `vGap <= 2`, giữ chữ `"1"` mảnh, lọc softmax (`0.50–0.70`), thêm `readStackModel()` với gom nhóm chữ số liền kề từ phải sang trái (`maxGap`) để hỗ trợ số stack 1–4 chữ số.
+- Mở rộng vùng crop stack (`padL = 14px`, `sy = r.y + r.h * 0.25`) + fallback ngưỡng `155 → 175` (tách chữ dính như `144`) và vẽ khung crop thực tế lên `/lol/ocr`.
+- Tự động gắn cờ `stackable` (bao gồm `3084` Khổng Thần, `3070` Nước Mắt, `3119`/`3121` Mùa Đông Vĩnh Cửu...) và `active` từ API; hiển thị badge `count` (bình máu/mắt), `stacks` vàng và vòng quét cooldown `conic-gradient` trên HUD.
+- Khoá `displayCol` theo thứ tự bảng Spectator, dọn `stackStreak` & `itemStacks` khi đổi trận/tua lùi replay, thêm high-water mark cho đồ chỉ tăng stack và chặn số nhiễu `< 10` của Khổng Thần.
+
+### Tối ưu hiệu năng & OCR service
+- Hạ vòng quét `ocr.js` xuống `100ms` (10Hz), bỏ vẽ overlay khi tab ẩn, throttle SSE `broadcast()` `100ms`, cache layout 1080p để khoá tức thì.
+- `ocr-service/rois.json` & `worker.py`: mặc định chỉ quét 5 ô `det: false` trên thanh đỉnh (thêm cờ `--full-table` nếu cần quét đủ 27 ROI).
+
+### Kiểm thử
+- `hud/lol`: 12 test (6 server + 6 vision); `hud` gateway: 3 test (`15/15` pass).
+
 ## 2026-12-30 — v1.0.0-beta.4
 
 ### Ước lượng gold player

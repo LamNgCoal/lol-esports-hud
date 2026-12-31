@@ -33,7 +33,7 @@ từ ModelScope về thư mục `ocr-service/models/`.
 
 `rois.json` định nghĩa tọa độ theo frame chuẩn `1920x1080` cho 4 game:
 
-- `lol`: top gold, clock, kills, 5 hàng gold trong ngoặc, 5 hàng CS, vùng tên 2 bên
+- `lol`: mặc định chỉ quét **5 ROI nhẹ trên thanh đỉnh** (`goldBlue`, `goldRed`, `gameClock`, `blueKills`, `redKills`, toàn bộ `det: false`) để bạn giữ bảng dưới ở **tab Trang Bị** còn vàng từng người/lane diff do `hud/lol/server.cjs` tính theo công thức 3 tầng Season 2026 + neo theo Top Gold. Khi cần quét thêm 20 ô bảng dưới + 2 cột tên (`optional: true`), thêm cờ `--full-table`.
 - `aov`: clock, kills, gold, tower (theo `DEFAULT_OCR_CONFIG` của AOV)
 - `valorant`: vùng timer/score/name tạm thời — cần calibrate với frame thật
 - `tft`: vùng stage/timer/name tạm thời — cần calibrate với frame thật

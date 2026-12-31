@@ -544,7 +544,19 @@
     for (const it of trackedItems) {
       const r = findItemRect(it, vw, vh);
       if (!r) continue;
-      boxes.push({ ...r, stackable: it.stackable, active: it.active });
+      if (it.stackable) {
+        // Show the actual expanded stack OCR crop box (covers 1-4 digits growing left)
+        const sx = vw / 1920;
+        const padL = Math.max(10, Math.round(14 * sx));
+        const padR = Math.max(2, Math.round(2 * sx));
+        const rx = Math.max(0, r.x - padL);
+        const rw = Math.min(vw - rx, r.w + padL + padR);
+        const sy = Math.max(0, Math.round(r.y + r.h * 0.25));
+        const sh = Math.max(14, Math.round(r.h * 0.78));
+        boxes.push({ x: rx, y: sy, w: rw, h: sh, stackable: true, active: it.active });
+      } else {
+        boxes.push({ ...r, stackable: false, active: it.active });
+      }
       if (it.active) {
         const res = detectItemClockSweep(r);
         cds.push({ idx: it.idx, slot: it.slot, cd: res.cd, progress: res.progress });
@@ -566,10 +578,11 @@
       if (!it.stackable) continue;
       const r = findItemRect(it, vw, vh);
       if (!r) { dbg.push({ idx: it.idx, id: it.id, found: false }); continue; }
-      // 3-digit stack numbers (e.g. 337, 264) extend ~2-3px to the left of the 24px icon box.
-      // Pad left/right and upscale 2x smoothly so thin white strokes stay intact.
-      const padL = Math.max(3, Math.round(4 * sx));
-      const padR = Math.max(2, Math.round(3 * sx));
+      // 3-4 digit stack numbers (e.g. 130, 511, 1250) grow LEFT from the icon's bottom-right edge.
+      // Use a generous padL=14px (at 1080p); readStackModel walks right-to-left to stop at any gap
+      // so a neighbor item on the left never leaks into the number.
+      const padL = Math.max(10, Math.round(14 * sx));
+      const padR = Math.max(2, Math.round(2 * sx));
       const rx = Math.max(0, r.x - padL);
       const rw = Math.min(vw - rx, r.w + padL + padR);
       // Start at 25% of icon height so the tops of 0/2/5/7/9 never clip at y=0

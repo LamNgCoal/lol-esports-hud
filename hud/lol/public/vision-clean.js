@@ -216,6 +216,11 @@
   }
 
   function getLayout() { return state.layout ? JSON.parse(JSON.stringify(state.layout)) : null; }
+  function setLayout(key, layout) {
+    if (!key || !layout || !layout.blue || !layout.red) return false;
+    state = { key, locked: true, layout: JSON.parse(JSON.stringify(layout)), pending: null, count: 3 };
+    return true;
+  }
 
-  global.HudVision = { readBarsHsv, resetLayout, isLocked, getLayout };
+  global.HudVision = { readBarsHsv, resetLayout, isLocked, getLayout, setLayout };
 })(typeof window !== 'undefined' ? window : globalThis);

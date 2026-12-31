@@ -117,20 +117,46 @@ body.bg-arena { background: radial-gradient(circle at 50% 42%, rgb(24 42 58 / 85
 /* 6 ô trang bị */
 .items { display: flex; align-items: center; gap: 2px; flex: none; }
 .roster.t1 .items { flex-direction: row-reverse; }
-.item-slot { width: 27px; height: 27px; border-radius: 2px; overflow: hidden; }
+.item-slot { position: relative; width: 27px; height: 27px; border-radius: 2px; overflow: hidden; }
 .item-slot.filled { background: rgb(255 255 255 / 6%); border: 1px solid rgb(255 255 255 / 10%); }
 .item-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-slot.cooldown img { filter: saturate(.45) brightness(.75); }
+.item-slot .sweep-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(transparent 0deg var(--sweep, 0deg), rgb(4 6 12 / 78%) var(--sweep, 0deg) 360deg);
+}
+.item-slot .item-cnt, .item-slot .item-stack { position: absolute; right: 0; bottom: 0; min-width: 12px; height: 12px; padding: 0 2px; background: rgb(6 9 15 / 92%); border-top-left-radius: 2px; color: #fff; font: 800 10px/12px var(--num); text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; }
+.item-slot .item-stack { color: #facc15; font-size: 9px; letter-spacing: -0.02em; }
 
-/* Ngọc bổ trợ (Keystone + Nhánh phụ) */
-.rune { width: 28px; flex: none; display: flex; align-items: center; justify-content: center; gap: 2px; }
+/* Ô tròn Ultimate + vòng quét kim đồng hồ (conic-gradient) */
+.rune { position: relative; width: 28px; flex: none; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.rune img.ult-icon { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 14%); background: rgb(255 255 255 / 6%); object-fit: cover; display: block; transition: filter 140ms ease; }
+.rune.cooldown img.ult-icon { filter: saturate(.5) brightness(.8); }
+.rune.cooldown .sweep-mask {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(transparent 0deg var(--sweep, 0deg), rgb(4 6 12 / 78%) var(--sweep, 0deg) 360deg);
+}
 .rune img.keystone { width: 20px; height: 20px; border-radius: 50%; background: rgb(255 255 255 / 6%); object-fit: contain; display: block; }
 .rune img.secondary { width: 10px; height: 10px; border-radius: 50%; object-fit: contain; display: block; opacity: .9; }
-.rune .rune-ph { width: 18px; height: 18px; border-radius: 50%; background: rgb(255 255 255 / 8%); display: block; }
+.rune .rune-ph { width: 22px; height: 22px; border-radius: 50%; background: rgb(255 255 255 / 8%); display: block; }
 
-/* 2 phép bổ trợ */
+/* 2 phép bổ trợ + vòng quét kim đồng hồ */
 .spells { display: flex; flex-direction: column; gap: 2px; flex: none; }
-.spells img { width: 17px; height: 17px; border-radius: 2px; border: 1px solid rgb(255 255 255 / 12%); display: block; }
-.spells img.cooldown { opacity: .72; filter: grayscale(.85) brightness(.42); }
+.spell-wrap { position: relative; width: 17px; height: 17px; border-radius: 2px; overflow: hidden; display: block; }
+.spell-wrap img, .spells img { width: 17px; height: 17px; border-radius: 2px; border: 1px solid rgb(255 255 255 / 12%); display: block; }
+.spell-wrap.cooldown img { filter: saturate(.5) brightness(.85); }
+.spell-wrap .sweep-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(transparent 0deg var(--sweep, 0deg), rgb(4 6 12 / 78%) var(--sweep, 0deg) 360deg);
+}
 .spells .spell-ph { width: 17px; height: 17px; border-radius: 2px; border: 1px solid rgb(255 255 255 / 12%); background: rgb(255 255 255 / 6%); display: block; }
 
 /* Chân dung tướng lớn + level góc dưới */
@@ -139,17 +165,14 @@ body.bg-arena { background: radial-gradient(circle at 50% 42%, rgb(24 42 58 / 85
 .portrait .respawn { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; background: rgb(4 8 14 / 62%); color: #fff; font: 800 15px/1 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000; }
 .portrait .lv { position: absolute; right: 0; bottom: 0; min-width: 14px; height: 13px; padding: 0 2px; background: rgb(8 10 15 / 92%); font-size: 10px; font-weight: 700; line-height: 13px; text-align: center; color: #fff; }
 .roster.t1 .portrait .lv { right: auto; left: 0; }
-.ult-dot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #2f3746; border: 1px solid #0a0d14; }
-.roster.t1 .ult-dot { right: auto; left: -2px; }
-.ult-dot.ready { background: #34d399; box-shadow: 0 0 6px rgb(52 211 153 / 85%); }
 
-/* Tên + thanh máu & mana KÉO DÀI (chiếm toàn bộ chỗ trống sau khi bỏ vàng cá nhân) */
+/* Tên + thanh máu & mana KÉO DÀI */
 .who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .who .name { font-size: 15px; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f8fafc; }
 .bars { display: flex; flex-direction: column; gap: 2px; width: 100%; }
 .bars i { display: block; height: 5px; border-radius: 1px; background: rgb(255 255 255 / 12%); overflow: hidden; }
 .bars i.m { height: 4px; }
-.bars i b { display: block; height: 100%; background: var(--hp); transition: width 180ms linear; }
+.bars i b { display: block; height: 100%; background: var(--hp); transition: width 90ms linear; }
 .bars i.m b { background: var(--mana); }
 .bars i.m.energy b { background: #facc15; }
 .bars i.m.fury b { background: #f97316; }

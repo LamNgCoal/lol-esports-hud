@@ -9,12 +9,12 @@
         { "id": "clock", "target": "gameClock", "x": 940, "y": 74, "w": 54, "h": 26, "parser": "clock", "det": false },
         { "id": "kills_blue", "target": "blueKills", "x": 896, "y": 17, "w": 56, "h": 40, "parser": "int", "det": false },
         { "id": "kills_red", "target": "redKills", "x": 982, "y": 17, "w": 54, "h": 40, "parser": "int", "det": false },
-        { "id": "gold_blue_rows", "target": "playerGoldBlue", "x": 660, "y": 860, "w": 105, "h": 30, "rows": 5, "step": 44, "parser": "gold_paren", "det": false },
-        { "id": "gold_red_rows", "target": "playerGoldRed", "x": 1174, "y": 860, "w": 94, "h": 30, "rows": 5, "step": 44, "parser": "gold_paren", "det": false },
-        { "id": "cs_blue_rows", "target": "csBlue", "x": 878, "y": 860, "w": 36, "h": 30, "rows": 5, "step": 44, "parser": "int", "det": false },
-        { "id": "cs_red_rows", "target": "csRed", "x": 1018, "y": 860, "w": 38, "h": 30, "rows": 5, "step": 44, "parser": "int", "det": false },
-        { "id": "names_blue", "target": "namesBlue", "x": 0, "y": 120, "w": 220, "h": 520, "parser": "text", "det": true },
-        { "id": "names_red", "target": "namesRed", "x": 1700, "y": 120, "w": 220, "h": 520, "parser": "text", "det": true }
+        { "id": "gold_blue_rows", "target": "playerGoldBlue", "x": 660, "y": 860, "w": 105, "h": 30, "rows": 5, "step": 44, "parser": "gold_paren", "det": false, "optional": true },
+        { "id": "gold_red_rows", "target": "playerGoldRed", "x": 1174, "y": 860, "w": 94, "h": 30, "rows": 5, "step": 44, "parser": "gold_paren", "det": false, "optional": true },
+        { "id": "cs_blue_rows", "target": "csBlue", "x": 878, "y": 860, "w": 36, "h": 30, "rows": 5, "step": 44, "parser": "int", "det": false, "optional": true },
+        { "id": "cs_red_rows", "target": "csRed", "x": 1018, "y": 860, "w": 38, "h": 30, "rows": 5, "step": 44, "parser": "int", "det": false, "optional": true },
+        { "id": "names_blue", "target": "namesBlue", "x": 0, "y": 120, "w": 220, "h": 520, "parser": "text", "det": true, "optional": true },
+        { "id": "names_red", "target": "namesRed", "x": 1700, "y": 120, "w": 220, "h": 520, "parser": "text", "det": true, "optional": true }
       ]
     },
     "aov": {

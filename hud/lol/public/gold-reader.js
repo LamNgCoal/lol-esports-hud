@@ -22,7 +22,7 @@
 
   function components(mask, width, height) {
     const seen = new Uint8Array(width * height);
-    const out = [];
+    const raw = [];
     const stack = [];
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
@@ -35,17 +35,38 @@
           n++;
           if (cx < x0) x0 = cx; if (cx > x1) x1 = cx;
           if (cy < y0) y0 = cy; if (cy > y1) y1 = cy;
-          const nb = [[cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]];
-          for (const [nx, ny] of nb) {
-            if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-            const nk = ny * width + nx;
-            if (mask[nk] && !seen[nk]) { seen[nk] = 1; stack.push(nk); }
+          // 8-neighbor connectivity (ported from Farmy MIT) avoids breaking diagonal strokes
+          for (let dy = -1; dy <= 1; dy++) {
+            for (let dx = -1; dx <= 1; dx++) {
+              if (!dx && !dy) continue;
+              const nx = cx + dx, ny = cy + dy;
+              if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+              const nk = ny * width + nx;
+              if (mask[nk] && !seen[nk]) { seen[nk] = 1; stack.push(nk); }
+            }
           }
         }
-        if (n >= 4) out.push({ x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, area: n });
+        raw.push({ x0, y0, x1, y1, area: n });
       }
     }
-    out.sort((a, b) => a.x - b.x);
+    raw.sort((a, b) => a.x0 - b.x0);
+    // Merge horizontally overlapping fragments with vertical gap <= 2px (e.g. anti-aliased split '2'/'3')
+    const merged = [];
+    for (const b of raw) {
+      const last = merged[merged.length - 1];
+      const vGap = last ? Math.max(b.y0 - last.y1, last.y0 - b.y1) - 1 : 0;
+      if (last && b.x0 <= last.x1 && vGap <= 2) {
+        last.x1 = Math.max(last.x1, b.x1);
+        last.y0 = Math.min(last.y0, b.y0);
+        last.y1 = Math.max(last.y1, b.y1);
+        last.area += b.area;
+      } else {
+        merged.push({ ...b });
+      }
+    }
+    const out = merged
+      .filter(b => b.area >= 4)
+      .map(b => ({ x: b.x0, y: b.y0, w: b.x1 - b.x0 + 1, h: b.y1 - b.y0 + 1, area: b.area }));
     // Touching digits (e.g. "88" in a compressed video) can merge into one
     // connected component. Split unusually wide glyphs into digit-width cells.
     const split = [];
@@ -189,7 +210,7 @@
     return mask;
   }
 
-  async function runGlyphsModel(mask, width, comps) {
+  async function runGlyphsModel(mask, width, comps, minProb = 0) {
     const sess = await loadModel();
     let text = '';
     for (const c of comps) {
@@ -199,6 +220,12 @@
       if (!logits) continue;
       let best = 0;
       for (let i = 1; i < logits.length; i++) if (logits[i] > logits[best]) best = i;
+      if (minProb > 0) {
+        let maxL = logits[best], sumExp = 0;
+        for (let i = 0; i < logits.length; i++) sumExp += Math.exp(logits[i] - maxL);
+        const prob = 1 / (sumExp || 1);
+        if (prob < minProb) return null;
+      }
       if (best >= 1) text += MODEL_CHARS[best - 1];
     }
     return text;
@@ -210,7 +237,8 @@
     const mask = colorMask(crop.data, crop.width, crop.height, side);
     const comps = components(mask, crop.width, crop.height);
     if (!comps.length) return null;
-    const text = await runGlyphsModel(mask, crop.width, comps);
+    const text = await runGlyphsModel(mask, crop.width, comps, 0.55);
+    if (!text) return null;
     const m = text.match(/^(\d+(?:\.\d+)?)(k?)$/i);
     if (!m) return null;
     const value = Number(m[1]) * (m[2].toLowerCase() === 'k' ? 1000 : 1);
@@ -223,7 +251,66 @@
     const mask = whiteMask(crop.data, crop.width, crop.height, threshold);
     const comps = components(mask, crop.width, crop.height);
     if (!comps.length) return null;
-    const text = await runGlyphsModel(mask, crop.width, comps);
+    const text = await runGlyphsModel(mask, crop.width, comps, 0.50);
+    if (!text) return null;
+    const digits = text.replace(/[^0-9]/g, '');
+    if (!digits) return null;
+    return { text, value: Number(digits) };
+  }
+
+  // Sub-millisecond CS reader: tries Farmy's 16x12 L1 template matcher (MIT) first,
+  // falling back to our ONNX glyph CNN only when a glyph is ambiguous.
+  async function readCsFast(crop) {
+    if (!crop || !crop.data || !crop.width || !crop.height) return null;
+    if (global.FarmyDigits?.read) {
+      const fast = global.FarmyDigits.read(crop, global.FarmyDigits.isYellowCs, 'yellow');
+      if (fast && Number.isFinite(fast.value)) return fast;
+    }
+    return readDigitsModel(crop, 110);
+  }
+
+  // Dedicated reader for crisp white stack numbers overlaid on colored item icons
+  // (e.g. Heartsteel 164/264, Tear/Fimbulwinter 337). Rejects saturated icon glow,
+  // merges split strokes (8-neighbor + vGap<=2), preserves thin '1's, and gates by softmax.
+  async function readStackModel(crop, threshold = 155, satMax = 0.35) {
+    if (!crop || !crop.data || !crop.width || !crop.height) return null;
+    const { data, width, height } = crop;
+    const mask = new Uint8Array(width * height);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 4;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        const sat = mx ? (mx - mn) / mx : 0;
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum > threshold && sat <= satMax) mask[y * width + x] = 1;
+      }
+    }
+    const minH = Math.max(6, Math.round(height * 0.33));
+    const allComps = components(mask, width, height).filter(c => c.h >= minH);
+    if (!allComps.length) return null;
+    const tall = Math.max(...allComps.map(c => c.h));
+    // Farmy thin-'1' rule: h >= tall * 0.6 and area >= max(4, 0.9 * h)
+    const comps = allComps.filter(c => c.h >= tall * 0.6 && c.area >= Math.max(4, 0.9 * c.h));
+    if (!comps.length) return null;
+    // Stack digits always sit on one horizontal baseline near the bottom; drop stray glare above
+    const maxY = Math.max(...comps.map(c => c.y + c.h));
+    const aligned = comps.filter(c => Math.abs((c.y + c.h) - maxY) <= Math.max(4, tall * 0.35));
+    if (!aligned.length) return null;
+    // Item stack numbers are right-aligned to the icon's bottom-right corner and grow LEFT.
+    // With a wide left crop (for 4-digit late-game stacks like 1250), walk right-to-left
+    // and stop at any gap wider than normal digit spacing so a neighbor item never leaks in.
+    const maxGap = Math.max(8, tall * 0.75);
+    const group = [aligned[aligned.length - 1]];
+    for (let i = aligned.length - 2; i >= 0; i--) {
+      const prev = aligned[i];
+      const next = group[0];
+      const gap = next.x - (prev.x + prev.w);
+      if (gap <= maxGap) group.unshift(prev);
+      else break;
+    }
+    const text = await runGlyphsModel(mask, width, group, 0.70);
+    if (!text) return null;
     const digits = text.replace(/[^0-9]/g, '');
     if (!digits) return null;
     return { text, value: Number(digits) };
@@ -298,5 +385,5 @@
     return out;
   }
 
-  global.GoldReader = { readGold, readTopStrip, readGoldModel, readDigitsModel, readParenthesesGoldModel, loadModel };
+  global.GoldReader = { readGold, readTopStrip, readGoldModel, readDigitsModel, readCsFast, readStackModel, readParenthesesGoldModel, loadModel };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -165,12 +165,14 @@ def ocr_region(engine, image: np.ndarray, roi: dict[str, Any], ref: list[int]) -
     return values if rows > 1 else values[0]
 
 
-def build_payload(game: str, image: np.ndarray, cfg: dict[str, Any], engine, source: str) -> dict[str, Any]:
+def build_payload(game: str, image: np.ndarray, cfg: dict[str, Any], engine, source: str, include_optional: bool = False) -> dict[str, Any]:
     ref = cfg["reference"]
     parsed: dict[str, Any] = {}
     raw: list[dict[str, Any]] = []
 
     for roi in cfg.get("regions", []):
+        if roi.get("optional") and not include_optional:
+            continue
         value = ocr_region(engine, image, roi, ref)
         target = roi.get("target") or roi.get("id")
         parsed[target] = value
@@ -260,6 +262,7 @@ def main() -> int:
     ap.add_argument("--rois", type=Path, default=DEFAULT_ROIS)
     ap.add_argument("--models", type=Path, default=DEFAULT_MODELS)
     ap.add_argument("--api", default=None, help="override target API URL")
+    ap.add_argument("--full-table", action="store_true", help="also OCR optional bottom-table gold/CS and side names (27 inferences/frame instead of 5)")
     ap.add_argument("--dry-run", action="store_true", help="print payload, do not POST")
     args = ap.parse_args()
 
@@ -268,7 +271,7 @@ def main() -> int:
     api = args.api or cfg.get("api") or DEFAULT_APIS.get(args.game)
 
     for i, frame in enumerate(iter_frames(args)):
-        payload = build_payload(args.game, frame, cfg, engine, "ocr-service")
+        payload = build_payload(args.game, frame, cfg, engine, "ocr-service", include_optional=args.full_table)
         if args.dry_run:
             print(json.dumps(payload, ensure_ascii=False))
         elif api:
